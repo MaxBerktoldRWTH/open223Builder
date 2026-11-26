@@ -44,7 +44,7 @@ class AddPropertyDialog(QDialog):
             self.aspect.addItem(to_label(aspect), userData=aspect)
 
         self.medium = QComboBox()
-        from src.library import medium_library
+        from open223Builder.library import medium_library
         for medium_uri in medium_library:
             self.medium.addItem(to_label(medium_uri), userData=medium_uri)
 

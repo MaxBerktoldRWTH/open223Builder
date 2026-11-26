@@ -377,12 +377,17 @@ class AddConnectionCommand(Command):
         self.connection = connection
 
     def _execute(self):
-        if self.connection not in self.scene.items():
+        if self.connection.scene() is None:
             self.scene.addItem(self.connection)
+        self.connection.source.connected_to = self.connection
+        self.connection.target.connected_to = self.connection
+        self.connection.update_path()
 
     def _undo(self):
-        if self.connection in self.scene.items():
+        if self.connection.scene() is self.scene:
             self.scene.removeItem(self.connection)
+        self.connection.source.connected_to = None
+        self.connection.target.connected_to = None
 
 
 class RemoveConnectionCommand(Command):
@@ -587,11 +592,118 @@ class CompoundCommand(Command):
             command.undo()
 
 
+class MoveItemsCommand(Command):
+    """Records a finished drag of several items (positions are already applied)."""
+
+    def __init__(self, items, old_positions, new_positions):
+        self.items = list(items)
+        self.old_positions = list(old_positions)
+        self.new_positions = list(new_positions)
+
+    def _execute(self):
+        for item, pos in zip(self.items, self.new_positions):
+            if item.pos() != pos:
+                item.setPos(pos)
+
+    def _undo(self):
+        for item, pos in zip(self.items, self.old_positions):
+            item.setPos(pos)
+
+
+class GeometryCommand(Command):
+    """Position + size change of a resizable item (PhysicalSpace, DomainSpace)."""
+
+    def __init__(self, item, old_geometry, new_geometry):
+        self.item = item
+        self.old_geometry = old_geometry  # (QPointF pos, width, height)
+        self.new_geometry = new_geometry
+
+    def _execute(self):
+        self.item.set_geometry(*self.new_geometry)
+
+    def _undo(self):
+        self.item.set_geometry(*self.old_geometry)
+
+
+def move_into_room(item, room):
+    """
+    Re-parent a DomainSpace into a PhysicalSpace (room=None: back to top level) while keeping
+    its position on the canvas, and keep s223:encloses in sync.
+    """
+    old_room = item.parentItem()
+    scene_pos = item.scenePos()
+    if old_room is not None and hasattr(old_room, 'remove_enclosed_domain_space'):
+        old_room.remove_enclosed_domain_space(item)
+    item.setParentItem(room)
+    item.setPos(room.mapFromScene(scene_pos) if room is not None else scene_pos)
+    if room is not None:
+        room.encloses_domain_space(item)
+    if hasattr(item, 'update_connection_points'):
+        item.update_connection_points()
+
+
+class SetRoomCommand(Command):
+    """Put a DomainSpace into a PhysicalSpace (s223:encloses) or take it out (room=None)."""
+
+    def __init__(self, item, room):
+        self.item = item
+        self.new_room = room
+        parent = item.parentItem()
+        self.old_room = parent if hasattr(parent, 'encloses_domain_space') else None
+
+    def _execute(self):
+        move_into_room(self.item, self.new_room)
+
+    def _undo(self):
+        move_into_room(self.item, self.old_room)
+
+
+class InsertItemsCommand(Command):
+    """Adds a group of already created top-level items (imported file, template) in one undo step."""
+
+    def __init__(self, scene, items, name="Insert Items"):
+        self.scene = scene
+        self.items = list(items)
+        self.name = name
+
+    def _execute(self):
+        for item in self.items:
+            if item.scene() is None:
+                self.scene.addItem(item)
+        for item in self.items:
+            if hasattr(item, 'source') and hasattr(item, 'target'):
+                item.source.connected_to = item
+                item.target.connected_to = item
+                item.update_path()
+
+    def _undo(self):
+        for item in self.items:
+            if hasattr(item, 'source') and hasattr(item, 'target'):
+                item.source.connected_to = None
+                item.target.connected_to = None
+        for item in self.items:
+            if item.scene() is self.scene:
+                self.scene.removeItem(item)
+
+
 class CommandHistory:
     def __init__(self, max_history=100):
         self.undo_stack = []
         self.redo_stack = []
         self.max_history = max_history
+        # Callables invoked after every change (push/undo/redo/clear), e.g. dirty flag, live validation
+        self.listeners = []
+
+    def _notify(self):
+        for listener in list(self.listeners):
+            try:
+                listener()
+            except Exception as e:
+                print(f"CommandHistory listener failed: {e}")
+
+    def state(self):
+        """Identifies the current position in the history (used to detect unsaved changes)."""
+        return id(self.undo_stack[-1]) if self.undo_stack else None
 
     def push(self, command):
         if command.execute():
@@ -600,6 +712,7 @@ class CommandHistory:
 
             if len(self.undo_stack) > self.max_history:
                 self.undo_stack.pop(0)
+            self._notify()
             return True
         return False
 
@@ -610,6 +723,7 @@ class CommandHistory:
         command = self.undo_stack.pop()
         if command.undo():
             self.redo_stack.append(command)
+            self._notify()
             return True
 
         self.undo_stack.append(command)
@@ -622,6 +736,7 @@ class CommandHistory:
         command = self.redo_stack.pop()
         if command.execute():
             self.undo_stack.append(command)
+            self._notify()
             return True
 
         self.redo_stack.append(command)
@@ -630,3 +745,4 @@ class CommandHistory:
     def clear(self):
         self.undo_stack.clear()
         self.redo_stack.clear()
+        self._notify()

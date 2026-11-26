@@ -1,2 +1,3 @@
 rdflib
 PyQt5
+pyshifty[rdflib]>=0.6

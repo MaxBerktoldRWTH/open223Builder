@@ -357,6 +357,61 @@ svg_library = {
     """,
 }
 
+
+# --- Additional symbols (added for the BOPTEST multizone_office_complex_air model) ---
+def _letter_sensor_svg(letter: str) -> str:
+    return f"""
+        <svg width="25" height="25" version="1.1" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12.5" cy="12.5" r="12" fill="white" stroke="black"/>
+          <text x="12.5" y="18" style="font-size:15px;font-family:Arial;text-anchor:middle">{letter}</text>
+        </svg>
+    """
+
+
+svg_library.update({
+    S223.FlowSensor: _letter_sensor_svg("F"),
+    S223.PressureSensor: _letter_sensor_svg("P"),
+    S223.HumiditySensor: _letter_sensor_svg("H"),
+    S223.ConcentrationSensor: _letter_sensor_svg("C"),
+    S223.Chiller: """
+        <svg width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="79" height="79" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,40 L 79.5,40" stroke="black" stroke-width="1"/>
+          <path d="M 10,20 L 25,12 L 40,20 L 55,12 L 70,20" fill="none" stroke="#2596be" stroke-width="2"/>
+          <path d="M 10,60 L 25,52 L 40,60 L 55,52 L 70,60" fill="none" stroke="#4142e5" stroke-width="2"/>
+          <text x="40" y="45" style="font-size:9px;font-family:Arial;text-anchor:middle">CH</text>
+        </svg>
+    """,
+    S223.CoolingTower: """
+        <svg width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 10,59.5 L 50,59.5 L 44,10 L 16,10 Z" fill="white" stroke="black" stroke-width="1"/>
+          <circle cx="30" cy="6" r="5" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 18,30 L 42,30 M 17,40 L 43,40" stroke="#2596be" stroke-width="1" stroke-dasharray="3,2"/>
+        </svg>
+    """,
+    S223.ElectricResistanceElement: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 5,25 L 10,15 L 17,35 L 24,15 L 31,35 L 38,15 L 45,25" fill="none" stroke="#d74542" stroke-width="2"/>
+        </svg>
+    """,
+})
+
+
+# --- Additional symbols (added for the BOPTEST multizone_office_simple_air model) ---
+svg_library.update({
+    S223.Sensor: _letter_sensor_svg("S"),  # generic sensor (wind, irradiation, sky cover, ...)
+    S223.HeatPump: """
+        <svg width="80" height="100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="79" height="99" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,50 L 79.5,50" stroke="black" stroke-width="1"/>
+          <path d="M 10,25 L 25,17 L 40,25 L 55,17 L 70,25" fill="none" stroke="#d74542" stroke-width="2"/>
+          <path d="M 10,75 L 25,67 L 40,75 L 55,67 L 70,75" fill="none" stroke="#abdbe3" stroke-width="2"/>
+          <text x="40" y="55" style="font-size:9px;font-family:Arial;text-anchor:middle">HP</text>
+        </svg>
+    """,
+})
+
 connectable_library = {
     'Connectable': {
         'Equipment': {
@@ -366,6 +421,9 @@ connectable_library = {
             },
             'Pump': S223.Pump,
             'Boiler': S223.Boiler,
+            'Chiller': S223.Chiller,
+            'CoolingTower': S223.CoolingTower,
+            'ElectricResistanceElement': S223.ElectricResistanceElement,
             'HeatPump': S223.HeatPump,
             'Radiator': S223.Radiator,
             'Fan': S223.Fan,
@@ -380,6 +438,8 @@ connectable_library = {
                 'OccupancySensor': S223.OccupancySensor,
                 'FlowSensor': S223.FlowSensor,
                 'HumiditySensor': S223.HumiditySensor,
+                'ConcentrationSensor': S223.ConcentrationSensor,
+                'Sensor': S223.Sensor,
             },
         },
         'Junction': S223.Junction,
@@ -459,6 +519,25 @@ port_library = {
         {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (0, 0.5)},
         {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (1, 0.5)},
     ],
+    S223.Chiller: [  # evaporator (chilled water) bottom, condenser (condenser water) top
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Water-ChilledWater'], 'position': (1, 0.75)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Water-ChilledWater'], 'position': (1, 0.25)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0, 0.25)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0, 0.75)},
+    ],
+    S223.CoolingTower: [
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0.2, 0.5)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0.8, 0.5)},
+    ],
+    S223.ElectricResistanceElement: [
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (0, 0.5)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (1, 0.5)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Electricity-AC'], 'position': (0.5, 0)},
+    ],
+    S223.HeatPump: [  # air-to-water: hot water supply (top) and return (bottom) on the right side
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 0.25)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 0.75)},
+    ],
 }
 
 connection_point_library: dict = {
@@ -498,7 +577,7 @@ medium_library = {
         'color': (171, 219, 227),
         'size': 5,
         'width': 2,
-        'connection_type': S223.Pipe,
+        'connection_type': S223.Duct,
     },
     S223['Water-ChilledWater']: {
         'color': (65, 66, 229),
@@ -511,6 +590,24 @@ medium_library = {
         'size': 5,
         'width': 2,
         'connection_type': S223.Pipe,
+    },
+    S223['Electricity-AC']: {
+        'color': (240, 190, 40),
+        'size': 5,
+        'width': 2,
+        'connection_type': S223.Conductor,
+    },
+    S223['Constituent-Electricity']: {
+        'color': (240, 190, 40),
+        'size': 5,
+        'width': 2,
+        'connection_type': S223.Conductor,
+    },
+    S223['EM-Light']: {
+        'color': (250, 220, 90),
+        'size': 5,
+        'width': 2,
+        'connection_type': S223.Connection,
     },
 }
 
@@ -530,3 +627,28 @@ qudt_quantity_kinds = {
     # Add more
 }
 
+
+
+# Look of DomainSpaces / Zones per s223 domain: (RGB color, short name)
+domain_styles = {
+    S223['Domain-HVAC']: ((52, 120, 200), 'HVAC'),
+    S223['Domain-Lighting']: ((225, 175, 20), 'Lighting'),
+    S223['Domain-Electrical']: ((230, 120, 30), 'Electrical'),
+    S223['Domain-Plumbing']: ((30, 150, 150), 'Plumbing'),
+    S223['Domain-Occupancy']: ((140, 90, 190), 'Occupancy'),
+    S223['Domain-Refrigeration']: ((60, 180, 220), 'Refrigeration'),
+    S223['Domain-FireProtection']: ((210, 50, 50), 'Fire Protection'),
+    S223['Domain-Networking']: ((90, 110, 140), 'Networking'),
+    S223['Domain-PhysicalSecurity']: ((80, 80, 80), 'Security'),
+    S223['Domain-ConveyanceSystems']: ((140, 100, 60), 'Conveyance'),
+}
+NO_DOMAIN_STYLE = ((150, 150, 150), 'no domain')
+
+# Medium suggested for new connection points on a DomainSpace of a domain
+domain_default_media = {
+    S223['Domain-HVAC']: S223['Fluid-Air'],
+    S223['Domain-Lighting']: S223['EM-Light'],
+    S223['Domain-Electrical']: S223['Constituent-Electricity'],
+    S223['Domain-Plumbing']: S223['Fluid-Water'],
+    S223['Domain-Refrigeration']: S223['Fluid-Air'],
+}

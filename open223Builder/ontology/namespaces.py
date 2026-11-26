@@ -140,6 +140,9 @@ class VISU(DefinedNamespace):
     width: URIRef  # The width of a domain space or physical space.
     height: URIRef  # The height of a domain space or physical space.
 
+    routing: URIRef  # Routing style of a connection ("orthogonal" or "straight").
+    routeMid: URIRef  # Scene coordinate of the movable middle segment of an orthogonal connection.
+
 
 if __name__ == "__main__":
 

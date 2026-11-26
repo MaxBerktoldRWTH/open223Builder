@@ -19,9 +19,10 @@ domains: List[URIRef] = [
     S223['Domain-Occupancy'],
     S223['Domain-Plumbing'],
     S223['Domain-Refrigeration'],
-    S223['Domain-Electrical'],
     S223['Domain-FireProtection'],
-    S223['Domain-Plumbing'],
+    S223['Domain-Networking'],
+    S223['Domain-PhysicalSecurity'],
+    S223['Domain-ConveyanceSystems'],
 ]
 
 roles: List[URIRef] = [
@@ -48,24 +49,24 @@ roles: List[URIRef] = [
 ]
 
 aspects: List[URIRef] = [
-    S223['s223.Aspect-Alarm'],
-    S223['s223.Aspect-CatalogNumber'],
-    S223['s223.Aspect-Deadband'],
-    S223['s223.Aspect-Delta'],
-    S223['s223.Aspect-Fault'],
-    S223['s223.Aspect-HighLimit'],
-    S223['s223.Aspect-LowLimit'],
-    S223['s223.Aspect-Manufacturer'],
-    S223['s223.Aspect-Maximum'],
-    S223['s223.Aspect-Minimum'],
-    S223['s223.Aspect-Model'],
-    S223['s223.Aspect-Nominal'],
-    S223['s223.Aspect-OperatingMode'],
-    S223['s223.Aspect-OperatingStatus'],
-    S223['s223.Aspect-Rated'],
-    S223['s223.Aspect-SerialNumber'],
-    S223['s223.Aspect-Setpoint'],
-    S223['s223.Aspect-Threshold'],
+    S223['Aspect-Alarm'],
+    S223['Aspect-CatalogNumber'],
+    S223['Aspect-Deadband'],
+    S223['Aspect-Delta'],
+    S223['Aspect-Fault'],
+    S223['Aspect-HighLimit'],
+    S223['Aspect-LowLimit'],
+    S223['Aspect-Manufacturer'],
+    S223['Aspect-Maximum'],
+    S223['Aspect-Minimum'],
+    S223['Aspect-Model'],
+    S223['Aspect-Nominal'],
+    S223['Aspect-OperatingMode'],
+    S223['Aspect-OperatingStatus'],
+    S223['Aspect-Rated'],
+    S223['Aspect-SerialNumber'],
+    S223['Aspect-Setpoint'],
+    S223['Aspect-Threshold'],
 ]
 
 units: List[URIRef] = [
@@ -77,9 +78,9 @@ units: List[URIRef] = [
     QUDTU.KiloW,         # Kilowatt
     QUDTU.PA,            # Pascal
     QUDTU.V,             # Volt
-    QUDTU.Percent,       # Percent
+    QUDTU.PERCENT,       # Percent
     QUDTU['KiloW-HR'],   # Kilowatt-hour
-    QUDTU.Watt,          # Watt
+    QUDTU.W,             # Watt
 ]
 
 quantity_kinds: List[URIRef] = [
@@ -103,7 +104,7 @@ quantity_kinds: List[URIRef] = [
     QUDTQK.Energy,
     QUDTQK.EnergyPerUnitArea,
 
-    QUDTQK.Lenghth,
+    QUDTQK.Length,
     QUDTQK.Area,
     QUDTQK.Volume,
 ]
@@ -111,5 +112,5 @@ quantity_kinds: List[URIRef] = [
 
 if __name__ == '__main__':
 
-    print(QUDT.DeG_C)
+    print(units)
 

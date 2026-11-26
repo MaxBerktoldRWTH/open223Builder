@@ -1,4 +1,5 @@
 import math
+import re
 import rdflib
 
 from typing import List, Optional
@@ -11,7 +12,7 @@ from PyQt5.QtWidgets import (
 )
 
 from PyQt5.QtGui import (
-    QPen, QBrush, QColor, QPainter, QPainterPath, QFont
+    QPen, QBrush, QColor, QPainter, QPainterPath, QPainterPathStroker, QFont
 )
 
 from open223Builder.ontology.namespaces import (
@@ -19,10 +20,48 @@ from open223Builder.ontology.namespaces import (
 )
 
 from open223Builder.library import (
-    port_library, svg_library, medium_library, connection_library
+    port_library, svg_library, medium_library, connection_library, domain_styles, NO_DOMAIN_STYLE
 )
 
+from open223Builder.ontology.media import media_compatible, more_specific_medium
+from open223Builder.ontology.catalog import load_catalog, default_ports
 from open223Builder.app.commands import *
+
+
+def split_camel_case(name: str) -> str:
+    """'FanCoilUnit' -> 'Fan Coil Unit'."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name).replace("-", " ")
+
+
+def resolve_svg(type_uri) -> Optional[str]:
+    """Symbol of the class, or of its nearest superclass that has one (e.g. GaugePressureSensor)."""
+    if type_uri in svg_library:
+        return svg_library[type_uri]
+    for ancestor in load_catalog().ancestors(type_uri):
+        if ancestor in ('Equipment', 'Connectable'):
+            break
+        if S223[ancestor] in svg_library:
+            return svg_library[S223[ancestor]]
+    return None
+
+
+def resolve_ports(type_uri) -> list:
+    """
+    Default connection points: hand-made port_library entry, else the connection points required
+    by the 223P shapes of the class, else the port_library entry of the nearest superclass.
+    """
+    if type_uri in port_library:
+        return port_library[type_uri]
+    catalog = load_catalog()
+    derived = default_ports(type_uri, catalog)
+    if derived:
+        return derived
+    for ancestor in catalog.ancestors(type_uri):
+        if ancestor in ('Equipment', 'Connectable'):
+            break
+        if S223[ancestor] in port_library:
+            return port_library[S223[ancestor]]
+    return []
 
 
 def push_command_to_scene(scene, command: 'Command'):
@@ -95,8 +134,8 @@ class Selection(list):
 
 
 class CanvasProperties:
-    width: int = 1500
-    height: int = 1000
+    width: int = 3000
+    height: int = 2000
     grid_size: int = 25
     frame_width = 2
     frame_color = Qt.black
@@ -114,7 +153,108 @@ class CanvasProperties:
         return QPointF(snapped_x, snapped_y)
 
 
-class PhysicalSpace(QGraphicsItem):
+class EdgeResizeMixin:
+    """
+    Resize by dragging the border or a corner of the item (no handle needed).
+    Edges snap to the grid; the change is one undoable GeometryCommand.
+    Expects: self.width, self.height, self.MIN_SIZE, self.resizing.
+    """
+    EDGE_MARGIN = 6
+
+    _EDGE_CURSORS = {
+        't': Qt.SizeVerCursor, 'b': Qt.SizeVerCursor,
+        'l': Qt.SizeHorCursor, 'r': Qt.SizeHorCursor,
+        'tl': Qt.SizeFDiagCursor, 'br': Qt.SizeFDiagCursor,
+        'tr': Qt.SizeBDiagCursor, 'bl': Qt.SizeBDiagCursor,
+    }
+
+    def _edges_at(self, pos: QPointF) -> str:
+        m = self.EDGE_MARGIN
+        if not QRectF(-m, -m, self.width + 2 * m, self.height + 2 * m).contains(pos):
+            return ''
+        edges = ''
+        if abs(pos.y()) <= m:
+            edges += 't'
+        elif abs(pos.y() - self.height) <= m:
+            edges += 'b'
+        if abs(pos.x()) <= m:
+            edges += 'l'
+        elif abs(pos.x() - self.width) <= m:
+            edges += 'r'
+        return edges
+
+    def set_geometry(self, pos: QPointF, width: float, height: float):
+        was_resizing = self.resizing
+        self.resizing = True  # bypass position snapping in itemChange
+        self.prepareGeometryChange()
+        self.width = width
+        self.height = height
+        self.setPos(pos)
+        self.resizing = was_resizing
+        if hasattr(self, 'setTransformOriginPoint'):
+            self.setTransformOriginPoint(width / 2, height / 2)
+        if hasattr(self, 'update_connection_points'):
+            self.update_connection_points()
+        self.update()
+
+    def _resize_hover(self, event):
+        cursor = self._EDGE_CURSORS.get(self._edges_at(event.pos()))
+        if cursor is not None:
+            self.setCursor(cursor)
+        else:
+            self.unsetCursor()
+
+    def _resize_press(self, event) -> bool:
+        if event.button() != Qt.LeftButton:
+            return False
+        edges = self._edges_at(event.pos())
+        if not edges:
+            return False
+        self.resizing = True
+        self._resize_edges = edges
+        self._resize_start = (QPointF(self.pos()), self.width, self.height)
+        if not self.isSelected():
+            if self.scene():
+                self.scene().clearSelection()
+            self.setSelected(True)
+        event.accept()
+        return True
+
+    def _resize_move(self, event) -> bool:
+        if not self.resizing:
+            return False
+        # use the scene position: item coordinates shift while the left/top edge moves
+        parent = self.parentItem()
+        p = parent.mapFromScene(event.scenePos()) if parent is not None else event.scenePos()
+        p = CanvasProperties.snap_to_grid(p)
+        pos0, w0, h0 = self._resize_start
+        left, top, right, bottom = pos0.x(), pos0.y(), pos0.x() + w0, pos0.y() + h0
+        edges, min_size = self._resize_edges, self.MIN_SIZE
+        if 'l' in edges:
+            left = min(p.x(), right - min_size)
+        if 'r' in edges:
+            right = max(p.x(), left + min_size)
+        if 't' in edges:
+            top = min(p.y(), bottom - min_size)
+        if 'b' in edges:
+            bottom = max(p.y(), top + min_size)
+        self.set_geometry(QPointF(left, top), right - left, bottom - top)
+        event.accept()
+        return True
+
+    def _resize_release(self, event) -> bool:
+        if not self.resizing or event.button() != Qt.LeftButton:
+            return False
+        self.resizing = False
+        old = self._resize_start
+        new = (QPointF(self.pos()), self.width, self.height)
+        if (old[0] != new[0] or old[1] != new[1] or old[2] != new[2]) and self.scene():
+            push_command_to_scene(self.scene(), GeometryCommand(self, old, new))
+        event.accept()
+        return True
+
+
+class PhysicalSpace(EdgeResizeMixin, QGraphicsItem):
     HANDLE_SIZE = 10
     MIN_SIZE = 50
     PADDING = 10
@@ -123,9 +263,10 @@ class PhysicalSpace(QGraphicsItem):
     COLOR_SELECTED = QColor(200, 200, 220)
     COLOR_BORDER = Qt.black
 
-    def __init__(self, inst_uri: rdflib.URIRef = None):
+    def __init__(self, inst_uri: rdflib.URIRef = None, type_uri: rdflib.URIRef = None):
         super().__init__()
 
+        self.type_uri = type_uri or S223.PhysicalSpace
         self.inst_uri = inst_uri if inst_uri else BLDG[short_uuid()]
         self.label: str = to_label(self.inst_uri)
         self.comment: str = str()
@@ -230,10 +371,12 @@ class PhysicalSpace(QGraphicsItem):
         info_text = ""
 
         if self.contained_items: info_text += f"C:{len(self.contained_items)} "
-        if self.enclosed_domain_spaces: info_text += f"E:{len(self.enclosed_domain_spaces)}"
+        enclosed_elsewhere = [uri for uri in self.enclosed_domain_spaces
+                              if not any(getattr(c, 'inst_uri', None) == uri for c in self.childItems())]
+        if enclosed_elsewhere: info_text += f"encloses {len(enclosed_elsewhere)} more"
         if info_text:
             info_font = QFont()
-            info_font.setPointSize(8)
+            info_font.setPixelSize(11)
             painter.setFont(info_font)
 
             painter.setPen(Qt.black)
@@ -243,11 +386,18 @@ class PhysicalSpace(QGraphicsItem):
                                rect.width() - self.PADDING - 10, 15)
             painter.drawText(text_rect, Qt.AlignLeft | Qt.AlignBottom, info_text.strip())
 
-        if self.isSelected():
-            handle_rect = self.get_handle_rect()
-            painter.setPen(QPen(Qt.black, 1))
-            painter.setBrush(QBrush(Qt.white))
-            painter.drawRect(handle_rect)
+        # room name in the top-left corner
+        name_font = QFont()
+        name_font.setPixelSize(12)
+        name_font.setBold(True)
+        painter.setFont(name_font)
+        painter.setPen(QColor(60, 60, 60))
+        name = self.label or "Physical Space"
+        if self.type_uri != S223.PhysicalSpace:
+            name += f"  ({str(self.type_uri).split('#')[-1]})"
+        painter.drawText(QRectF(rect.left() + 6, rect.top() + 3, rect.width() - 12, 16),
+                         Qt.AlignLeft | Qt.AlignVCenter,
+                         painter.fontMetrics().elidedText(name, Qt.ElideRight, int(rect.width() - 12)))
 
     def boundingRect(self) -> QRectF:
 
@@ -255,7 +405,8 @@ class PhysicalSpace(QGraphicsItem):
 
     def shape(self) -> QPainterPath:
         path = QPainterPath()
-        path.addRect(self.boundingRect())
+        m = self.EDGE_MARGIN
+        path.addRect(QRectF(-m, -m, self.width + 2 * m, self.height + 2 * m))
         return path
 
     def itemChange(self, change, value):
@@ -273,79 +424,26 @@ class PhysicalSpace(QGraphicsItem):
         return super().itemChange(change, value)
 
     def mousePressEvent(self, event):
-        handle_rect = self.get_handle_rect()
-        pos_in_item = event.pos()
-
-        if self.isSelected() and handle_rect.contains(pos_in_item) and event.button() == Qt.LeftButton:
-            self.resizing = True
-            self.resize_start_pos = pos_in_item
-            self.resize_start_rect = self.boundingRect()
-            self.setCursor(Qt.SizeFDiagCursor)
-            event.accept()
-        elif event.button() == Qt.LeftButton:
-            self.initial_position = self.pos()
-            super().mousePressEvent(event)
-        else:
-            super().mousePressEvent(event)
+        if self._resize_press(event):
+            return
+        super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event):
-        if self.resizing:
-            delta = event.pos() - self.resize_start_pos
-            new_width = self.resize_start_rect.width() + delta.x()
-            new_height = self.resize_start_rect.height() + delta.y()
-
-            new_width = max(self.MIN_SIZE, new_width)
-            new_height = max(self.MIN_SIZE, new_height)
-
-            if new_width != self.width or new_height != self.height:
-                self.prepareGeometryChange()
-                self.width = new_width
-                self.height = new_height
-
-                self.update()
-            event.accept()
-        else:
-            super().mouseMoveEvent(event)
+        if self._resize_move(event):
+            return
+        super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
-        if self.resizing and event.button() == Qt.LeftButton:
-            self.resizing = False
-            self.setCursor(Qt.ArrowCursor)
-            if self.boundingRect() != self.resize_start_rect:
-                scene = self.scene()
-                if scene:
-                    old_size = (self.resize_start_rect.width(), self.resize_start_rect.height())
-                    new_size = (self.width, self.height)
-
-                    command = ResizeCommand(self, old_size, new_size)
-                    push_command_to_scene(scene, command)
-            self.resize_start_pos = None
-            self.resize_start_rect = None
-            event.accept()
-        elif event.button() == Qt.LeftButton and self.initial_position is not None and not self.resizing:
-
-            if self.pos() != self.initial_position:
-                scene = self.scene()
-                if scene:
-                    items_to_move = [self]
-
-                    command = MoveCommand(items_to_move, self.initial_position, self.pos())
-                    push_command_to_scene(scene, command)
-            self.initial_position = None
-            super().mouseReleaseEvent(event)
-        else:
-            super().mouseReleaseEvent(event)
+        if self._resize_release(event):
+            return
+        super().mouseReleaseEvent(event)
 
     def hoverMoveEvent(self, event):
-        handle_rect = self.get_handle_rect()
-        if self.isSelected() and handle_rect.contains(event.pos()):
-            self.setCursor(Qt.SizeFDiagCursor)
-        else:
-            self.setCursor(Qt.ArrowCursor)
+        self._resize_hover(event)
         super().hoverMoveEvent(event)
 
     def hoverLeaveEvent(self, event):
-        self.setCursor(Qt.ArrowCursor)
+        self.unsetCursor()
         super().hoverLeaveEvent(event)
 
     def dragEnterEvent(self, event):
@@ -443,15 +541,17 @@ class Property(QGraphicsItem):
         except KeyError:
             raise KeyError(prop_data)
 
-        prop_data.aspect = prop_data.get('aspect')
-        prop_data.external_reference = prop_data.get('external_reference', "")
-        prop_data.internal_reference = prop_data.get('internal_reference')
+        property.label = prop_data.get('label') or ""
+        property.comment = prop_data.get('comment') or ""
+        property.aspect = prop_data.get('aspect')
+        property.external_reference = prop_data.get('external_reference') or ""
+        property.internal_reference = prop_data.get('internal_reference')
 
-        prop_data.unit = prop_data.get('unit')
-        prop_data.quantity_kind = prop_data.get('quantity_kind')
+        property.unit = prop_data.get('unit')
+        property.quantity_kind = prop_data.get('quantity_kind')
 
-        prop_data.value = prop_data.get('value', "")
-        prop_data.medium = prop_data.get('medium')
+        property.value = prop_data.get('value', "")
+        property.medium = prop_data.get('medium')
 
         return property
 
@@ -478,8 +578,8 @@ class Property(QGraphicsItem):
 
         self._aspect = None
         self._external_reference = str()
-        self._internal_reference = None
-        self._value = int()
+        self._internal_reference = str()
+        self._value = str()
         self._medium = None
 
         self._unit: Optional[rdflib.URIRef] = unit
@@ -538,7 +638,7 @@ class Property(QGraphicsItem):
 
     @external_reference.setter
     def external_reference(self, value):
-        self._external_reference = str(value)
+        self._external_reference = "" if value is None else str(value)
 
     @property
     def internal_reference(self):
@@ -546,7 +646,7 @@ class Property(QGraphicsItem):
 
     @internal_reference.setter
     def internal_reference(self, value):
-        self._internal_reference = str(value)
+        self._internal_reference = "" if value is None else str(value)
 
     @property
     def value(self):
@@ -554,7 +654,7 @@ class Property(QGraphicsItem):
 
     @value.setter
     def value(self, value):
-        self._value = str(value)
+        self._value = "" if value is None else str(value)
 
     @property
     def medium(self):
@@ -644,7 +744,7 @@ class Property(QGraphicsItem):
         painter.drawEllipse(ellipse_rect)
 
         font = painter.font()
-        font.setPointSize(int(current_size * 0.6))
+        font.setPixelSize(max(1, int(current_size * 0.8)))
         painter.setFont(font)
         painter.setPen(Qt.black)
         painter.drawText(ellipse_rect, Qt.AlignCenter, self.identifier)
@@ -727,13 +827,12 @@ class ConnectableItem(QGraphicsSvgItem):
 
         super().__init__()
 
-        svg_data = svg_library.get(self.type_uri)
+        svg_data = resolve_svg(self.type_uri)
         if not svg_data:
-            print(f"Warning: No SVG data found for {self.type_uri}. Using fallback.")
-
+            # Generic symbol for classes without a drawing (e.g. taken from the ontology)
             self.renderer = None
-            self.width = 50
-            self.height = 50
+            self.width = 60
+            self.height = 60
 
             self.setElementId("")
         else:
@@ -770,17 +869,21 @@ class ConnectableItem(QGraphicsSvgItem):
             super().paint(painter, option, widget)
         else:
 
-            rect = self.boundingRect()
-            painter.setPen(QPen(Qt.black))
-            painter.setBrush(QBrush(Qt.lightGray))
-            painter.drawRect(rect)
+            rect = self.boundingRect().adjusted(0.5, 0.5, -0.5, -0.5)
+            painter.setPen(QPen(Qt.black, 1))
+            painter.setBrush(QBrush(Qt.white))
+            painter.drawRoundedRect(rect, 6, 6)
 
-            painter.drawText(rect, Qt.AlignCenter, self.label or to_label(self.type_uri))
+            font = QFont()
+            font.setPixelSize(9)
+            painter.setFont(font)
+            painter.drawText(rect.adjusted(3, 3, -3, -3), Qt.AlignCenter | Qt.TextWordWrap,
+                             split_camel_case(str(self.type_uri).split('#')[-1]))
 
     def load_default_connection_points(self):
         print('Loading default connection points for', self.inst_uri)
 
-        ports_data = port_library.get(self.type_uri, [])
+        ports_data = resolve_ports(self.type_uri)
 
         for cp in list(self.connection_points):
             self.remove_connection_point(cp)
@@ -947,14 +1050,9 @@ class ConnectableItem(QGraphicsSvgItem):
             scene.removeItem(self)
 
 
-class DomainSpace(ConnectableItem):
-    HANDLE_SIZE = 10
-    MIN_SIZE = 40
-    PADDING = 5
-    COLOR = QColor(200, 240, 200)
-    COLOR_ALPHA = 180
-    COLOR_SELECTED = QColor(100, 180, 100)
-    COLOR_BORDER = QColor(128, 200, 128)
+class DomainSpace(EdgeResizeMixin, ConnectableItem):
+    MIN_SIZE = 50
+    HEADER_HEIGHT = 20
 
     def __init__(self, type_uri=S223.DomainSpace, inst_uri=None):
 
@@ -977,151 +1075,141 @@ class DomainSpace(ConnectableItem):
         self.setZValue(2.5)
 
         self.resizing = False
-        self.resize_handle_corner = Qt.BottomRightCorner
-        self.resize_start_pos = None
-        self.resize_start_rect = None
-
         self.update_connection_points()
 
-    def get_handle_rect(self) -> QRectF:
-        """Calculate the rectangle for the resize handle."""
+    @property
+    def domain(self):
+        return getattr(self, '_domain', None)
 
-        handle_x = self.width - self.HANDLE_SIZE - self.PADDING
-        handle_y = self.height - self.HANDLE_SIZE - self.PADDING
-        return QRectF(handle_x, handle_y, self.HANDLE_SIZE, self.HANDLE_SIZE)
+    @domain.setter
+    def domain(self, value):
+        self._domain = value
+        self.update()
+
+    @property
+    def style(self):
+        return domain_styles.get(self.domain, NO_DOMAIN_STYLE)
 
     def boundingRect(self) -> QRectF:
-
         return QRectF(0, 0, self.width, self.height)
 
     def shape(self) -> QPainterPath:
-
         path = QPainterPath()
-        path.addRect(self.boundingRect())
+        m = self.EDGE_MARGIN
+        path.addRect(QRectF(-m, -m, self.width + 2 * m, self.height + 2 * m))
         return path
 
     def paint(self, painter: QPainter, option, widget=None):
+        (r, g, b), domain_name = self.style
+        color = QColor(r, g, b)
+        rect = self.boundingRect().adjusted(1, 1, -1, -1)
 
-        rect = self.boundingRect().adjusted(self.PADDING, self.PADDING, -self.PADDING, -self.PADDING)
-
-        pen_color = self.COLOR_BORDER
-        pen_width = 2
-        fill_color = QColor(self.COLOR)
-        fill_color.setAlpha(self.COLOR_ALPHA)
-
-        if self.isSelected():
-            pen_color = self.COLOR_SELECTED
-            pen_width = 3
-
-            fill_color = QColor(self.COLOR_SELECTED)
-            fill_color.setAlpha(self.COLOR_ALPHA + 20)
-
-        pen = QPen(pen_color, pen_width)
+        fill = QColor(color)
+        fill.setAlpha(55 if self.isSelected() else 30)
+        pen = QPen(color, 3 if self.isSelected() else 1.5, Qt.DashLine if self.domain is None else Qt.SolidLine)
         painter.setPen(pen)
-        painter.setBrush(QBrush(fill_color))
-        painter.drawRect(rect)
+        painter.setBrush(QBrush(fill))
+        painter.drawRoundedRect(rect, 6, 6)
 
+        # Header: label left, domain badge right
         font = QFont()
-        font.setBold(True)
-        font.setPointSize(10)
+        font.setPixelSize(11)
         painter.setFont(font)
-        painter.setPen(Qt.black)
+        metrics = painter.fontMetrics()
+        badge_w = metrics.horizontalAdvance(domain_name) + 12
+        badge = QRectF(rect.right() - badge_w - 4, rect.top() + 4, badge_w, 15)
+        if badge.left() > rect.left() + 20:
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QBrush(color if self.domain is not None else QColor(225, 225, 225)))
+            painter.drawRoundedRect(badge, 7, 7)
+            painter.setPen(Qt.white if self.domain is not None else QColor(90, 90, 90))
+            painter.drawText(badge, Qt.AlignCenter, domain_name)
+            label_right = badge.left() - 4
+        else:
+            label_right = rect.right() - 4
 
-        text_rect = rect.adjusted(5, 5, -5, -5)
-        label_text = self.label if self.label else "Domain Space"
-        painter.drawText(text_rect, Qt.AlignCenter | Qt.TextWordWrap, label_text)
+        font.setBold(True)
+        font.setPixelSize(12)
+        painter.setFont(font)
+        painter.setPen(QColor(30, 30, 30))
+        label = self.label if self.label else "Domain Space"
+        label_rect = QRectF(rect.left() + 6, rect.top() + 3, max(0.0, label_right - rect.left() - 6), 17)
+        painter.drawText(label_rect, Qt.AlignLeft | Qt.AlignVCenter,
+                         painter.fontMetrics().elidedText(label, Qt.ElideRight, int(label_rect.width())))
 
-        if self.isSelected():
-            handle_rect = self.get_handle_rect()
-            painter.setPen(QPen(Qt.black, 1))
-            painter.setBrush(QBrush(Qt.white))
-            painter.drawRect(handle_rect)
+    # --- interaction: border resize -------------------------------------------------
 
     def mousePressEvent(self, event):
-        handle_rect = self.get_handle_rect()
-        pos_in_item = event.pos()
-
-        if self.isSelected() and handle_rect.contains(pos_in_item) and event.button() == Qt.LeftButton:
-            self.resizing = True
-            self.resize_start_pos = pos_in_item
-            self.resize_start_rect = self.boundingRect()
-            self.setCursor(Qt.SizeFDiagCursor)
-            event.accept()
-        else:
-
-            super().mousePressEvent(event)
+        if self._resize_press(event):
+            return
+        super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event):
-        if self.resizing:
-            delta = event.pos() - self.resize_start_pos
-
-            new_width = self.resize_start_rect.width() + delta.x()
-            new_height = self.resize_start_rect.height() + delta.y()
-
-            new_width = max(self.MIN_SIZE, new_width)
-            new_height = max(self.MIN_SIZE, new_height)
-
-            if new_width != self.width or new_height != self.height:
-                self.prepareGeometryChange()
-                self.width = new_width
-                self.height = new_height
-                self.setTransformOriginPoint(self.width / 2, self.height / 2)
-                self.update_connection_points()
-                self.update()
-
-            event.accept()
-        else:
-            super().mouseMoveEvent(event)
+        if self._resize_move(event):
+            return
+        super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
-        if self.resizing and event.button() == Qt.LeftButton:
-            self.resizing = False
-            self.setCursor(Qt.ArrowCursor)
-
-            if self.boundingRect() != self.resize_start_rect:
-                scene = self.scene()
-                if scene:
-                    old_size = (self.resize_start_rect.width(), self.resize_start_rect.height())
-                    new_size = (self.width, self.height)
-                    command = ResizeCommand(self, old_size, new_size)
-                    push_command_to_scene(scene, command)
-
-            self.resize_start_pos = None
-            self.resize_start_rect = None
-            event.accept()
-        else:
-
-            super().mouseReleaseEvent(event)
+        if self._resize_release(event):
+            return
+        super().mouseReleaseEvent(event)
 
     def hoverMoveEvent(self, event):
-        handle_rect = self.get_handle_rect()
-        if self.isSelected() and handle_rect.contains(event.pos()):
-            self.setCursor(Qt.SizeFDiagCursor)
-        else:
-            self.setCursor(Qt.ArrowCursor)
+        self._resize_hover(event)
         super().hoverMoveEvent(event)
 
     def hoverLeaveEvent(self, event):
-        self.setCursor(Qt.ArrowCursor)
+        self.unsetCursor()
         super().hoverLeaveEvent(event)
 
     def itemChange(self, change, value):
-        if change == QGraphicsItem.ItemPositionChange and not self.resizing:
-
-            return super().itemChange(change, value)
-        elif change == QGraphicsItem.ItemPositionHasChanged:
-
+        if change == QGraphicsItem.ItemPositionChange and self.scene() and not self.resizing:
+            # snap the top-left corner (not the center) so the borders stay on the grid
+            return CanvasProperties.snap_to_grid(value)
+        elif change in (QGraphicsItem.ItemPositionHasChanged, QGraphicsItem.ItemParentHasChanged) and self.scene():
             self.update_connection_points()
+            for item in self.scene().items():
+                if isinstance(item, SystemItem) and self in item.members:
+                    QTimer.singleShot(0, item.update_bounding_rect)
+        return QGraphicsItem.itemChange(self, change, value)
 
-        return super(ConnectableItem, self).itemChange(change, value)
+    # --- ports ------------------------------------------------------------------------
+
+    def nearest_edge_position(self, scene_pos: QPointF) -> tuple:
+        """Relative (x, y) of the point on the border closest to scene_pos."""
+        p = self.mapFromScene(scene_pos)
+        x = min(max(p.x() / self.width, 0.0), 1.0)
+        y = min(max(p.y() / self.height, 0.0), 1.0)
+        distances = {'l': x, 'r': 1 - x, 't': y, 'b': 1 - y}
+        side = min(distances, key=distances.get)
+        x, y = min(max(x, 0.1), 0.9), min(max(y, 0.1), 0.9)  # keep ports off the corners
+        if side == 'l':
+            return 0.0, y
+        if side == 'r':
+            return 1.0, y
+        if side == 't':
+            return x, 0.0
+        return x, 1.0
+
+    def port_position_for(self, drop_pos: QPointF, source_pos: QPointF) -> tuple:
+        """Where a new port goes: at the border if dropped close to it, else on the side facing the source."""
+        p = self.mapFromScene(drop_pos)
+        distance_to_border = min(p.x(), self.width - p.x(), p.y(), self.height - p.y())
+        return self.nearest_edge_position(drop_pos if distance_to_border <= 20 else source_pos)
+
+    def free_edge_position(self, side: str) -> tuple:
+        """A free slot on the given side ('l', 'r', 't', 'b') for a new connection point."""
+        used = {(round(cp.relative_x, 2), round(cp.relative_y, 2)) for cp in self.connection_points}
+        for t in (0.5, 0.25, 0.75, 0.125, 0.375, 0.625, 0.875):
+            pos = {'l': (0.0, t), 'r': (1.0, t), 't': (t, 0.0), 'b': (t, 1.0)}[side]
+            if (round(pos[0], 2), round(pos[1], 2)) not in used:
+                return pos
+        return {'l': (0.0, 0.5), 'r': (1.0, 0.5), 't': (0.5, 0.0), 'b': (0.5, 1.0)}[side]
 
     def add_item(self, item: Union['PhysicalSpace', 'ConnectableItem']) -> bool:
-        print(f"Error: DomainSpace cannot contain other items.")
-
         return False
 
     def remove_item(self, item: Union['PhysicalSpace', 'ConnectableItem']) -> bool:
-
         return False
 
     def dragEnterEvent(self, event):
@@ -1281,7 +1369,11 @@ class ConnectionPoint(QGraphicsEllipseItem):
             if target and target is not self:
                 self.finalize_connection(target)
             else:
-                self.cancel_connection()
+                domain_space = self.find_domain_space_at(scene_pos)
+                if domain_space is not None:
+                    self.connect_to_domain_space(domain_space, scene_pos)
+                else:
+                    self.cancel_connection()
 
             event.accept()
         else:
@@ -1341,9 +1433,49 @@ class ConnectionPoint(QGraphicsEllipseItem):
 
         return None
 
-    def _connection_is_possible(self, target_point):
-        if target_point.medium != self.medium:
+    def find_domain_space_at(self, scene_pos):
+        if not self.scene():
+            return None
+        for item in self.scene().items(scene_pos):
+            if isinstance(item, DomainSpace) and item is not self.connectable:
+                return item
+        return None
+
+    def connect_to_domain_space(self, domain_space: 'DomainSpace', scene_pos: QPointF):
+        """
+        Dropping a new connection on a DomainSpace creates a matching connection point on its
+        nearest border (outlet -> inlet, inlet -> outlet, bidirectional -> bidirectional) and connects it.
+        """
+        self.cancel_connection()
+        if self.connected_to is not None or not self.scene():
             return
+        counterpart = {
+            S223.OutletConnectionPoint: S223.InletConnectionPoint,
+            S223.InletConnectionPoint: S223.OutletConnectionPoint,
+        }.get(self.type_uri, S223.BidirectionalConnectionPoint)
+
+        scene = self.scene()
+        new_point = ConnectionPoint(
+            connectable=domain_space,
+            medium=self.medium,
+            type_uri=counterpart,
+            position=domain_space.port_position_for(scene_pos, self.mapToScene(QPointF(self.pos_x, self.pos_y))),
+        )
+        compound = CompoundCommand("Connect to DomainSpace")
+        compound.add_command(AddConnectionPointCommand(connection_point=new_point))
+        connection = Connection(source=self, target=new_point, type_uri=self._default_connection_type())
+        compound.add_command(AddConnectionCommand(connection, scene))
+        push_command_to_scene(scene, compound)
+
+    def _default_connection_type(self):
+        try:
+            return medium_library[self.medium].get('connection_type', S223.Pipe)
+        except KeyError:
+            return S223.Connection
+
+    def _connection_is_possible(self, target_point):
+        if not media_compatible(target_point.medium, self.medium):
+            return False
 
         source_bidirectional = str(self.type_uri) == str(S223.BidirectionalConnectionPoint)
         target_bidirectional = str(target_point.type_uri) == str(S223.BidirectionalConnectionPoint)
@@ -1367,7 +1499,7 @@ class ConnectionPoint(QGraphicsEllipseItem):
         connection = Connection(
             source=self,
             target=target_point,
-            type_uri=S223.Pipe,
+            type_uri=self._default_connection_type(),
         )
 
         command = AddConnectionCommand(connection, scene)
@@ -1387,8 +1519,43 @@ class ConnectionPoint(QGraphicsEllipseItem):
         scene.removeItem(self)
 
 
+ROUTE_STUB = 15  # length of the straight stub leaving/entering a connection point
+
+
+def _port_direction(cp: 'ConnectionPoint') -> QPointF:
+    """Unit vector (scene coordinates, axis aligned) pointing out of the connectable at this port."""
+    rx, ry = cp.relative_x, cp.relative_y
+    distances = {(-1, 0): rx, (1, 0): 1 - rx, (0, -1): ry, (0, 1): 1 - ry}
+    dx, dy = min(distances, key=distances.get)
+    local = QPointF(cp.pos_x, cp.pos_y)
+    vector = cp.mapToScene(local + QPointF(dx, dy)) - cp.mapToScene(local)
+    if abs(vector.x()) >= abs(vector.y()):
+        return QPointF(1 if vector.x() > 0 else -1, 0)
+    return QPointF(0, 1 if vector.y() > 0 else -1)
+
+
+def _simplify_polyline(points: List[QPointF]) -> List[QPointF]:
+    """Drop duplicate and collinear intermediate points."""
+    result: List[QPointF] = []
+    for p in points:
+        if result and abs(result[-1].x() - p.x()) < 0.01 and abs(result[-1].y() - p.y()) < 0.01:
+            continue
+        if len(result) >= 2:
+            a, b = result[-2], result[-1]
+            if (abs(a.x() - b.x()) < 0.01 and abs(b.x() - p.x()) < 0.01) or \
+                    (abs(a.y() - b.y()) < 0.01 and abs(b.y() - p.y()) < 0.01):
+                result[-1] = p
+                continue
+        result.append(p)
+    return result
+
+
 class Connection(QGraphicsPathItem):
     allowed_types = [S223.Connection, S223.Pipe, S223.Duct, S223.Conductor]
+
+    ROUTING_ORTHOGONAL = "orthogonal"
+    ROUTING_STRAIGHT = "straight"
+    HANDLE_SIZE = 8
 
     def __init__(
             self,
@@ -1409,6 +1576,15 @@ class Connection(QGraphicsPathItem):
         self.source = source
         self.target = target
 
+        # Routing: orthogonal (default) with one movable middle segment, or a straight line
+        self.routing: str = self.ROUTING_ORTHOGONAL
+        self.route_mid: Optional[float] = None  # None = automatic (centered)
+        self._mid_vertical = True
+        self._handle_pos: Optional[QPointF] = None
+        self._points: List[QPointF] = []
+        self._dragging_mid = False
+        self._mid_before_drag: Optional[float] = None
+
         self.setFlag(QGraphicsItem.ItemIsSelectable)
         self.setZValue(1)
         self.setAcceptHoverEvents(True)
@@ -1423,7 +1599,7 @@ class Connection(QGraphicsPathItem):
 
     @property
     def medium(self):
-        return self.source.medium
+        return more_specific_medium(self.source.medium, self.target.medium)
 
     @medium.setter
     def medium(self, new_medium):
@@ -1431,75 +1607,119 @@ class Connection(QGraphicsPathItem):
         self.target.medium = new_medium
         self.update_path()
 
+    # --- Routing -------------------------------------------------------------------
+
+    def _endpoints(self):
+        source_pos = self.source.mapToScene(QPointF(self.source.pos_x, self.source.pos_y))
+        target_pos = self.target.mapToScene(QPointF(self.target.pos_x, self.target.pos_y))
+        return source_pos, target_pos
+
+    def route_points(self) -> List[QPointF]:
+        """Polyline (scene coordinates) from source to target."""
+        source_pos, target_pos = self._endpoints()
+
+        if self.routing == self.ROUTING_STRAIGHT:
+            self._handle_pos = None
+            return [source_pos, target_pos]
+
+        source_dir = _port_direction(self.source)
+        target_dir = _port_direction(self.target)
+        a = source_pos + source_dir * ROUTE_STUB
+        b = target_pos + target_dir * ROUTE_STUB
+
+        # A horizontal exit normally gets a vertical middle segment (and vice versa). If the target
+        # lies behind the exit direction, detour around the items with a middle segment parallel
+        # to the exit instead of running back through the symbol.
+        horizontal_exit = source_dir.x() != 0
+        if horizontal_exit:
+            target_ahead = (b.x() - a.x()) * source_dir.x() >= 0
+        else:
+            target_ahead = (b.y() - a.y()) * source_dir.y() >= 0
+        self._mid_vertical = horizontal_exit == target_ahead
+
+        if target_ahead:
+            default_mid = (a.x() + b.x()) / 2 if horizontal_exit else (a.y() + b.y()) / 2
+        else:
+            default_mid = self._detour_coordinate(vertical_detour=horizontal_exit)
+
+        m = self.route_mid if self.route_mid is not None else default_mid
+        if self._mid_vertical:
+            c1, c2 = QPointF(m, a.y()), QPointF(m, b.y())
+        else:
+            c1, c2 = QPointF(a.x(), m), QPointF(b.x(), m)
+
+        self._handle_pos = (c1 + c2) / 2
+        return _simplify_polyline([source_pos, a, c1, c2, b, target_pos])
+
+    def _detour_coordinate(self, vertical_detour: bool) -> float:
+        """y (or x) of a detour segment that passes between or around both connected items."""
+        r1 = self.source.connectable.sceneBoundingRect()
+        r2 = self.target.connectable.sceneBoundingRect()
+        gap = ROUTE_STUB * 2
+        if vertical_detour:
+            if r1.bottom() < r2.top() or r2.bottom() < r1.top():  # separated vertically
+                upper, lower = (r1, r2) if r1.bottom() < r2.top() else (r2, r1)
+                return (upper.bottom() + lower.top()) / 2
+            return max(r1.bottom(), r2.bottom()) + gap
+        if r1.right() < r2.left() or r2.right() < r1.left():
+            left, right = (r1, r2) if r1.right() < r2.left() else (r2, r1)
+            return (left.right() + right.left()) / 2
+        return max(r1.right(), r2.right()) + gap
+
+    def _flow_direction(self) -> int:
+        """+1: flow source->target, -1: target->source, 0: bidirectional/unknown."""
+        s, t = self.source.type_uri, self.target.type_uri
+        if s == S223.OutletConnectionPoint and t == S223.InletConnectionPoint:
+            return 1
+        if s == S223.InletConnectionPoint and t == S223.OutletConnectionPoint:
+            return -1
+        return 0
+
     def update_path(self, width: Optional[int] = None):
         try:
-            color = medium_library[self.source.medium].get('color', None)
+            color = medium_library[self.medium].get('color', None)
         except KeyError:
-            print(f'Unknown medium {self.source.medium} using default color')
             color = (200, 200, 200)
         if width is None:
             width = connection_library[self.type_uri].get('width')
 
-        self.setPen(QPen(QColor(*color), width))
+        self.prepareGeometryChange()
+        self.setPen(QPen(QColor(*color), width, Qt.SolidLine, Qt.FlatCap, Qt.MiterJoin))
 
-        source_pos = self.source.mapToScene(QPointF(self.source.pos_x, self.source.pos_y))
-        target_pos = self.target.mapToScene(QPointF(self.target.pos_x, self.target.pos_y))
+        points = self.route_points()
+        self._points = points
 
-        path = QPainterPath(source_pos)
-        path.lineTo(target_pos)
+        path = QPainterPath(points[0])
+        for p in points[1:]:
+            path.lineTo(p)
 
-        self._draw_arrow(path, source_pos, target_pos)
+        self._draw_arrow(path, points)
         self.setPath(path)
 
-    def hoverEnterEvent(self, event):
-        width = connection_library[self.type_uri].get('width') + 2
-        self.update_path(width)
-
-    def hoverLeaveEvent(self, event):
-        self.update_path()
-
-    def _draw_arrow(self, path, source_pos, target_pos):
-        source_is_outlet = self.source.type_uri == S223.OutletConnectionPoint
-        source_is_inlet = self.source.type_uri == S223.InletConnectionPoint
-        source_is_bidirectional = self.source.type_uri == S223.BidirectionalConnectionPoint
-        target_is_outlet = self.target.type_uri == S223.OutletConnectionPoint
-        target_is_inlet = self.target.type_uri == S223.InletConnectionPoint
-        target_is_bidirectional = self.target.type_uri == S223.BidirectionalConnectionPoint
-
-        if source_is_outlet and target_is_inlet:
-            draw_arrow_towards_target = True
-        elif source_is_inlet and target_is_outlet:
-            draw_arrow_towards_target = False
-        elif source_is_bidirectional and target_is_bidirectional:
+    def _draw_arrow(self, path: QPainterPath, points: List[QPointF]):
+        direction = self._flow_direction()
+        if direction == 0 or len(points) < 2:
             return
-        else:
-            raise ValueError(
-                f"Invalid connection between {self.source.type_uri} and {self.target.type_uri}")
+
+        # Put the arrow in the middle of the longest segment
+        segments = list(zip(points[:-1], points[1:]))
+        start, end = max(segments, key=lambda seg: math.hypot(seg[1].x() - seg[0].x(), seg[1].y() - seg[0].y()))
+        if direction < 0:
+            start, end = end, start
 
         arrow_size = 10
         arrow_angle = 45
-
-        dx = target_pos.x() - source_pos.x()
-        dy = target_pos.y() - source_pos.y()
-        angle = math.atan2(dy, dx)
-
-        if not draw_arrow_towards_target:
-            angle += math.pi
-
-        midpoint_x = (source_pos.x() + target_pos.x()) / 2
-        midpoint_y = (source_pos.y() + target_pos.y()) / 2
-        midpoint = QPointF(midpoint_x, midpoint_y)
+        angle = math.atan2(end.y() - start.y(), end.x() - start.x())
+        midpoint = (start + end) / 2
 
         arrow_point1 = QPointF(
             midpoint.x() + arrow_size * math.cos(angle + math.radians(180 - arrow_angle / 2)),
             midpoint.y() + arrow_size * math.sin(angle + math.radians(180 - arrow_angle / 2))
         )
-
         arrow_point2 = QPointF(
             midpoint.x() + arrow_size * math.cos(angle + math.radians(180 + arrow_angle / 2)),
             midpoint.y() + arrow_size * math.sin(angle + math.radians(180 + arrow_angle / 2))
         )
-
         arrow_tip = QPointF(
             midpoint.x() + (arrow_size / 2) * math.cos(angle),
             midpoint.y() + (arrow_size / 2) * math.sin(angle)
@@ -1508,6 +1728,92 @@ class Connection(QGraphicsPathItem):
         path.moveTo(arrow_point1)
         path.lineTo(arrow_tip)
         path.lineTo(arrow_point2)
+
+    def set_routing(self, routing: str):
+        self.routing = routing
+        self.update_path()
+
+    def set_route_mid(self, value: Optional[float]):
+        self.route_mid = value
+        self.update_path()
+
+    # --- Painting & interaction ---------------------------------------------------
+
+    def shape(self) -> QPainterPath:
+        stroker = QPainterPathStroker()
+        stroker.setWidth(max(self.pen().widthF(), 10))
+        return stroker.createStroke(self.path())
+
+    def boundingRect(self) -> QRectF:
+        margin = self.HANDLE_SIZE + self.pen().widthF()
+        return super().boundingRect().adjusted(-margin, -margin, margin, margin)
+
+    def paint(self, painter, option, widget=None):
+        option.state &= ~QStyle.State_Selected  # no dashed bounding box
+        if self.isSelected():
+            halo = QPen(QColor(0, 120, 215, 90), self.pen().widthF() + 6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+            painter.setPen(halo)
+            painter.drawPath(self.path())
+        super().paint(painter, option, widget)
+
+        if self.isSelected() and self._handle_pos is not None:
+            s = self.HANDLE_SIZE
+            painter.setPen(QPen(QColor(0, 120, 215), 1))
+            painter.setBrush(QBrush(Qt.white))
+            painter.drawRect(QRectF(self._handle_pos.x() - s / 2, self._handle_pos.y() - s / 2, s, s))
+
+    def _on_handle(self, scene_pos: QPointF) -> bool:
+        return (self.isSelected() and self._handle_pos is not None and
+                abs(scene_pos.x() - self._handle_pos.x()) <= self.HANDLE_SIZE and
+                abs(scene_pos.y() - self._handle_pos.y()) <= self.HANDLE_SIZE)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton and self._on_handle(event.scenePos()):
+            self._dragging_mid = True
+            self._mid_before_drag = self.route_mid
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self._dragging_mid:
+            pos = CanvasProperties.snap_to_grid(event.scenePos())
+            self.route_mid = pos.x() if self._mid_vertical else pos.y()
+            self.update_path()
+            event.accept()
+            return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if self._dragging_mid:
+            self._dragging_mid = False
+            new_value = self.route_mid
+            if new_value != self._mid_before_drag and self.scene():
+                self.route_mid = self._mid_before_drag
+                command = ChangeAttributeCommand([self], 'route_mid', new_value, update_func=lambda c: c.update_path())
+                push_command_to_scene(self.scene(), command)
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        # Double click resets the route to automatic
+        if self.route_mid is not None and self.scene():
+            command = ChangeAttributeCommand([self], 'route_mid', None, update_func=lambda c: c.update_path())
+            push_command_to_scene(self.scene(), command)
+        event.accept()
+
+    def hoverEnterEvent(self, event):
+        width = connection_library[self.type_uri].get('width') + 2
+        self.update_path(width)
+
+    def hoverMoveEvent(self, event):
+        self.setCursor(Qt.SizeHorCursor if self._mid_vertical else Qt.SizeVerCursor) \
+            if self._on_handle(event.scenePos()) else self.unsetCursor()
+
+    def hoverLeaveEvent(self, event):
+        self.unsetCursor()
+        self.update_path()
 
     def itemChange(self, change, value):
         if change == QGraphicsItem.ItemSceneHasChanged and self.scene():
@@ -1644,6 +1950,7 @@ class SystemItem(QGraphicsItem):
         )
 
         font = QFont()
+        font.setPixelSize(13)
         painter.setFont(font)
         painter.setPen(Qt.black)
         painter.drawText(label_rect, Qt.AlignLeft | Qt.AlignVCenter, self.label)
@@ -1671,3 +1978,74 @@ class SystemItem(QGraphicsItem):
     def remove(self, scene):
         if self.scene():
             scene.removeItem(self)
+
+
+class ZoneItem(SystemItem):
+    """
+    s223:Zone - a logical group of DomainSpaces of one domain (s223:hasDomainSpace, s223:hasDomain).
+    Drawn as a colored outline around its DomainSpaces; only the outline is clickable so the
+    spaces inside stay selectable.
+    """
+    PADDING = 12
+
+    def __init__(self, members: List['DomainSpace'], inst_uri: rdflib.URIRef = None, domain=None):
+        QGraphicsItem.__init__(self)
+        self.inst_uri = inst_uri if inst_uri else BLDG[short_uuid()]
+        self.label: str = "Zone"
+        self.comment: str = str()
+        self.members: set = set()
+        self.role = None
+        self.domain = domain
+        self._bounding_rect = QRectF()
+        self._setup()
+        self.setZValue(2.8)
+        for member in members or []:
+            self.add_member(member)
+        if self.domain is None:
+            domains = {m.domain for m in self.members if m.domain is not None}
+            if len(domains) == 1:
+                self.domain = domains.pop()
+
+    def add_member(self, item) -> bool:
+        if isinstance(item, DomainSpace) and item not in self.members:
+            self.members.add(item)
+            self.update_bounding_rect()
+            return True
+        return False
+
+    def paint(self, painter: QPainter, option, widget=None):
+        if not self.members or self._bounding_rect.isEmpty():
+            return
+        (r, g, b), domain_name = domain_styles.get(self.domain, NO_DOMAIN_STYLE)
+        color = QColor(r, g, b)
+        selected = bool(option.state & QStyle.State_Selected)
+        painter.setPen(QPen(color, 3 if selected else 2, Qt.DashDotLine))
+        painter.setBrush(Qt.NoBrush)
+        painter.drawRoundedRect(self._bounding_rect, 10, 10)
+
+        # label as a small tag on the bottom border, so it doesn't collide with room names
+        font = QFont()
+        font.setPixelSize(11)
+        font.setBold(True)
+        painter.setFont(font)
+        text = self.label or f"{domain_name} Zone"
+        width = painter.fontMetrics().horizontalAdvance(text) + 14
+        tag = QRectF(self._bounding_rect.left() + 10, self._bounding_rect.bottom() - 8, width, 16)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QBrush(color))
+        painter.drawRoundedRect(tag, 8, 8)
+        painter.setPen(Qt.white)
+        painter.drawText(tag, Qt.AlignCenter, text)
+
+    def shape(self) -> QPainterPath:
+        outline = QPainterPath()
+        outline.addRoundedRect(self._bounding_rect, 10, 10)
+        stroker = QPainterPathStroker()
+        stroker.setWidth(10)
+        path = stroker.createStroke(outline)
+        label = QPainterPath()
+        label.addRect(QRectF(self._bounding_rect.left() + 10, self._bounding_rect.bottom() - 8, 160, 16))
+        return path.united(label)
+
+    def boundingRect(self) -> QRectF:
+        return self._bounding_rect.adjusted(-3, -3, 200, 12)
