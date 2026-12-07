@@ -1,0 +1,2017 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#> a owl:Ontology ;
+    rdfs:label "" ;
+    owl:imports <http://data.ashrae.org/standard223/1.0/model/all> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Oa Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-temp> ;
+    visu:positionX "912.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Ra Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-temp> ;
+    visu:positionX "612.5"^^xsd:float ;
+    visu:positionY "362.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Sa Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-temp> ;
+    visu:positionX "1012.5"^^xsd:float ;
+    visu:positionY "337.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-supply-duct-static-pressure-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Supply Duct Static Pressure Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#mzahu-connection-to-SupplyAirJunction> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-supply-duct-static-pressure> ;
+    visu:positionX "1012.5"^^xsd:float ;
+    visu:positionY "312.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101> a s223:PhysicalSpace ;
+    rdfs:label "Room 101"^^xsd:string ;
+    s223:encloses <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain> ;
+    visu:height "175.0"^^xsd:float ;
+    visu:positionX "100.0"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:width "300.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102> a s223:PhysicalSpace ;
+    rdfs:label "Room 102"^^xsd:string ;
+    s223:encloses <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain> ;
+    visu:height "175.0"^^xsd:float ;
+    visu:positionX "100.0"^^xsd:float ;
+    visu:positionY "100.0"^^xsd:float ;
+    visu:width "300.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-flow-sensor> a s223:Sensor ;
+    rdfs:label "Vav 701 Discharge Air Flow Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-flow> ;
+    visu:positionX "462.5"^^xsd:float ;
+    visu:positionY "512.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vav 701 Discharge Air Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-temp> ;
+    visu:positionX "487.5"^^xsd:float ;
+    visu:positionY "512.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-flow-sensor> a s223:Sensor ;
+    rdfs:label "Vav 702 Discharge Air Flow Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-flow> ;
+    visu:positionX "487.5"^^xsd:float ;
+    visu:positionY "62.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vav 702 Discharge Air Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-temp> ;
+    visu:positionX "462.5"^^xsd:float ;
+    visu:positionY "62.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-101> a s223:Zone ;
+    rdfs:label "Zone 101"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-101-co2-concentration>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-101-temp> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-102> a s223:Zone ;
+    rdfs:label "Zone 102"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-102-co2-concentration>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-102-temp> .
+
+visu:canvas visu:gridSize 25 ;
+    visu:height 675 ;
+    visu:width 1225 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-return-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Clg Coil Return Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-return-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1037.5"^^xsd:float ;
+    visu:positionY "462.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-supply-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Clg Coil Supply Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-supply-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1012.5"^^xsd:float ;
+    visu:positionY "462.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-actuator> a s223:Actuator ;
+    rdfs:label "Multiplezoneahu Clg Coil Valve Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1237.5"^^xsd:float ;
+    visu:positionY "712.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Clg Coil Valve Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-chilled-water-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Clg Coil Valve Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-actuator> a s223:Actuator ;
+    rdfs:label "Multiplezoneahu Ea Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "262.5"^^xsd:float ;
+    visu:positionY "312.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ea Damper Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ea Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-actuator> a s223:Actuator ;
+    rdfs:label "Multiplezoneahu Economizer Oa Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "637.5"^^xsd:float ;
+    visu:positionY "462.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Economizer Oa Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-differential-pressure-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Filter Differential Pressure Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-in> ;
+    s223:hasReferenceLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-differential-pressure> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "612.5"^^xsd:float ;
+    visu:positionY "637.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-heat-coil-air-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Heat Coil Air Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-htg-coil> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-heat-coil-air-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "687.5"^^xsd:float ;
+    visu:positionY "437.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-return-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Htg Coil Return Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-return-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "712.5"^^xsd:float ;
+    visu:positionY "437.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-supply-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Htg Coil Supply Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-supply-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "737.5"^^xsd:float ;
+    visu:positionY "437.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-actuator> a s223:Actuator ;
+    rdfs:label "Multiplezoneahu Htg Coil Valve Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "837.5"^^xsd:float ;
+    visu:positionY "712.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Htg Coil Valve Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-hot-water-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Htg Coil Valve Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ma-temp-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Ma Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ma-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "562.5"^^xsd:float ;
+    visu:positionY "637.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-actuator> a s223:Actuator ;
+    rdfs:label "Multiplezoneahu Minimum Oa Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "462.5"^^xsd:float ;
+    visu:positionY "462.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Minimum Oa Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-37.5"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-flow-measurement-station> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Oa Flow Measurement Station"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-flow> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "462.5"^^xsd:float ;
+    visu:positionY "412.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Air Junction In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-in> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-actuator> a s223:Actuator ;
+    rdfs:label "Multiplezoneahu Ra Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "412.5"^^xsd:float ;
+    visu:positionY "637.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ra Fan In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-in> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-power> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Fan Power"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:ElectricPower ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/W> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-speed-cmd> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Ra Fan Speed Cmd"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-speed-status> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Fan Speed Status"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-start-cmd> a s223:EnumeratedActuatableProperty ;
+    rdfs:label "Multiplezoneahu Ra Fan Start Cmd"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-start-status> a s223:EnumeratedObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Fan Start Status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-static-pressure-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Ra Fan Static Pressure Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-fan> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-discharge-static-pressure> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "662.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-flow-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Ra Flow Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-flow> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "262.5"^^xsd:float ;
+    visu:positionY "662.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Sa Fan Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-power> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Sa Fan Power"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:ElectricPower ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/W> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-speed-cmd> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Sa Fan Speed Cmd"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-speed-status> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Sa Fan Speed Status"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-start-cmd> a s223:EnumeratedActuatableProperty ;
+    rdfs:label "Multiplezoneahu Sa Fan Start Cmd"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-start-status> a s223:EnumeratedObservableProperty ;
+    rdfs:label "Multiplezoneahu Sa Fan Start Status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-flow-sensor> a s223:Sensor ;
+    rdfs:label "Multiplezoneahu Sa Flow Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-flow> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1162.5"^^xsd:float ;
+    visu:positionY "462.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-temp-setpoint> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Sa Temp Setpoint"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "275.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-supply-duct-static-pressure-setpoint> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Supply Duct Static Pressure Setpoint"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "275.0"^^xsd:float ;
+    visu:positionY "175.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/IN_H2O> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-actuator> a s223:Actuator ;
+    rdfs:label "Vav 701 Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "362.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 701 Damper In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-in> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 701 Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 701 Reheat Coil Air Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-return-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vav 701 Reheat Coil Return Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-return-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "787.5"^^xsd:float ;
+    visu:positionY "337.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-supply-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vav 701 Reheat Coil Supply Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-supply-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "737.5"^^xsd:float ;
+    visu:positionY "337.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-actuator> a s223:Actuator ;
+    rdfs:label "Vav 701 Reheat Coil Valve Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "862.5"^^xsd:float ;
+    visu:positionY "612.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 701 Reheat Coil Valve Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-hot-water-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 701 Reheat Coil Valve Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-actuator> a s223:Actuator ;
+    rdfs:label "Vav 702 Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "387.5"^^xsd:float ;
+    visu:positionY "512.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 702 Damper In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-in> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 702 Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 702 Reheat Coil Air Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-return-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vav 702 Reheat Coil Return Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-return-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "887.5"^^xsd:float ;
+    visu:positionY "312.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-supply-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vav 702 Reheat Coil Supply Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-supply-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "937.5"^^xsd:float ;
+    visu:positionY "312.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-actuator> a s223:Actuator ;
+    rdfs:label "Vav 702 Reheat Coil Valve Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "1087.5"^^xsd:float ;
+    visu:positionY "637.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 702 Reheat Coil Valve Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-hot-water-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 702 Reheat Coil Valve Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-101-co2-concentration> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Zone 101 Co2 Concentration" ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PPM> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-101-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Zone 101 Temp" ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-102-co2-concentration> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Zone 102 Co2 Concentration" ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PPM> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#zone-102-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Zone 102 Temp" ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-chilled-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Chilled Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "0.7291666666666666"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-chilled-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Chilled Water Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "0.875"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Clg Coil Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-htg-coil> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-return-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Clg Coil Return Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-supply-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Clg Coil Supply Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Clg Coil Valve Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Clg Coil Valve In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-pipe-chilled-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Clg Coil Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-chilled-water-in> ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-clg-coil> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Clg Coil"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-economizer-oa-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Economizer Oa Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-3> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 475"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-filter> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Filter"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-minimum-oa-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Minimum Oa Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-2> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 475"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Ra Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-1>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-ea-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct Before Ea Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-1> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 350"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-1> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-economizer-oa-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct Before Economizer Oa Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-2> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 575"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-2> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-filter> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct Before Filter"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 250"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-minimum-oa-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct Before Minimum Oa Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-1> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 400"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-1> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-ra-damper> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct Before Ra Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-2> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "h 575"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-2> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Ea Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ea Damper In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-ea-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ea Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.21428571428571427"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Economizer Oa Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Economizer Oa Damper In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-economizer-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-differential-pressure> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Filter Differential Pressure"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/IN_H2O> ;
+    qudt:isDeltaQuantity true .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-heat-coil-air-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Heat Coil Air Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-hot-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Hot Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "0.375"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-hot-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Hot Water Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "0.5416666666666666"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Htg Coil Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-filter> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-return-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Htg Coil Return Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-supply-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Htg Coil Supply Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Htg Coil Valve Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Htg Coil Valve In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Htg Coil Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-hot-water-in> ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ma-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ma Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Minimum Oa Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "12.5"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Minimum Oa Damper In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-minimum-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-flow> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Oa Flow"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-12.5"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/FT3-PER-MIN> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Oa In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.32142857142857145"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Oa Temp"^^xsd:string ;
+    s223:hasAspect s223:Role-OutdoorAirIntake ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "50.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-1> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Supply Junction In 1"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-2> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Supply Junction In 2"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-minimum-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-3> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Supply Junction In 3"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-economizer-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-pipe-chilled-water-return-before-valve> a s223:Pipe ;
+    rdfs:label "Multiplezoneahu Pipe Chilled Water Return Before Valve"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-out> ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "h 662.5"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-pipe-hot-water-return-before-valve> a s223:Pipe ;
+    rdfs:label "Multiplezoneahu Pipe Hot Water Return Before Valve"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-out> ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Multiplezoneahu Ra Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ra Damper In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-ra-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-discharge-static-pressure> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Fan Discharge Static Pressure"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/IN_H2O> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-flow> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Flow"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/FT3-PER-MIN> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Ra Temp"^^xsd:string ;
+    s223:hasAspect s223:Role-Return ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-25.0"^^xsd:float ;
+    visu:positionY "175.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Return Exhaust Junction In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-fan> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Sa Fan In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-clg-coil> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-flow> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Sa Flow"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/FT3-PER-MIN> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Sa Temp"^^xsd:string ;
+    s223:hasAspect s223:Role-Supply ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "275.0"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-supply-duct-static-pressure> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Multiplezoneahu Supply Duct Static Pressure"^^xsd:string ;
+    s223:hasAspect s223:Role-Supply ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "275.0"^^xsd:float ;
+    visu:positionY "150.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/IN_H2O> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-connection-to-mzahu> a s223:Duct ;
+    rdfs:label "Returnairjunction Connection To Mzahu"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "h 325"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-in-from-room-101> a s223:InletConnectionPoint ;
+    rdfs:label "Returnairjunction In From Room 101"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-connection-to-ReturnAirJunction> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-in-from-room-102> a s223:InletConnectionPoint ;
+    rdfs:label "Returnairjunction In From Room 102"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-connection-to-ReturnAirJunction> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-connection-to-vav-701> a s223:Duct ;
+    rdfs:label "Supplyairjunction Connection To Vav 701"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-701>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "h 450 768.75"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-701> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-connection-to-vav-702> a s223:Duct ;
+    rdfs:label "Supplyairjunction Connection To Vav 702"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-702>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "h 125 768.75"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-702> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-in> a s223:InletConnectionPoint ;
+    rdfs:label "Supplyairjunction In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#mzahu-connection-to-SupplyAirJunction> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-connection-to-ReturnAirJunction> a s223:Connection ;
+    rdfs:label "Room 101 Connection To Returnairjunction"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-in-from-room-101>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "v 432.5 375"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-in> a s223:InletConnectionPoint ;
+    rdfs:label "Room 101 Hvac Domain In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-connection-to-room-101> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.6666666666666666"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-connection-to-ReturnAirJunction> a s223:Connection ;
+    rdfs:label "Room 102 Connection To Returnairjunction"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-in-from-room-102>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "v 432.5 200"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-in> a s223:InletConnectionPoint ;
+    rdfs:label "Room 102 Hvac Domain In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-connection-to-room-102> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.3333333333333333"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-connection-to-room-101> a s223:Duct ;
+    rdfs:label "Vav 701 Connection To Room 101"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "v 425"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Vav 701 Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-flow> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 701 Discharge Air Flow"^^xsd:string ;
+    s223:hasAspect s223:Role-Discharge ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/FT3-PER-MIN> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 701 Discharge Air Temp"^^xsd:string ;
+    s223:hasAspect s223:Role-Discharge ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-duct-after-damper> a s223:Duct ;
+    rdfs:label "Vav 701 Duct After Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-hot-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 701 Hot Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:relativeX "0.4791666666666667"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-hot-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 701 Hot Water Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:relativeX "0.6041666666666666"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-pipe-hot-water-return-before-valve> a s223:Pipe ;
+    rdfs:label "Vav 701 Pipe Hot Water Return Before Valve"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-out> ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 701 Reheat Coil Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-duct-after-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-return-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 701 Reheat Coil Return Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-supply-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 701 Reheat Coil Supply Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Vav 701 Reheat Coil Valve Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 701 Reheat Coil Valve In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 701 Reheat Coil Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-hot-water-in> ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-connection-to-room-102> a s223:Duct ;
+    rdfs:label "Vav 702 Connection To Room 102"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "v 425"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Vav 702 Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-flow> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 702 Discharge Air Flow"^^xsd:string ;
+    s223:hasAspect s223:Role-Discharge ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/FT3-PER-MIN> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 702 Discharge Air Temp"^^xsd:string ;
+    s223:hasAspect s223:Role-Discharge ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-duct-after-damper> a s223:Duct ;
+    rdfs:label "Vav 702 Duct After Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-hot-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 702 Hot Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:relativeX "0.6458333333333334"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-hot-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 702 Hot Water Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:relativeX "0.7708333333333334"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-pipe-hot-water-return-before-valve> a s223:Pipe ;
+    rdfs:label "Vav 702 Pipe Hot Water Return Before Valve"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-out> ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 702 Reheat Coil Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-duct-after-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-return-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 702 Reheat Coil Return Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-supply-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vav 702 Reheat Coil Supply Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Vav 702 Reheat Coil Valve Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 702 Reheat Coil Valve In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 702 Reheat Coil Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-hot-water-in> ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Clg Coil Air Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-clg-coil> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-htg-coil> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Htg Coil"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-fan> a s223:Duct ;
+    rdfs:label "Multiplezoneahu Duct After Ra Fan"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:routeBends "v 225"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Economizer Oa Damper Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-economizer-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter> a s223:Filter ;
+    rdfs:label "Multiplezoneahu Filter"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-differential-pressure> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "600.0"^^xsd:float ;
+    visu:positionY "550.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Htg Coil Air Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-htg-coil> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-heat-coil-air-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-1> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Air Junction Out 1"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-minimum-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-2> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Air Junction Out 2"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-economizer-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Outside Supply Junction Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-filter> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ra Damper Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ra Fan Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-ra-fan> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-discharge-static-pressure> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-1> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Return Exhaust Junction Out 1"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-ea-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-2> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Return Exhaust Junction Out 2"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-ra-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction> a s223:Junction ;
+    rdfs:label "Returnairjunction"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-in-from-room-101>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-in-from-room-102>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "490.0"^^xsd:float ;
+    visu:positionY "315.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Returnairjunction Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-connection-to-mzahu> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction> a s223:Junction ;
+    rdfs:label "Supplyairjunction"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-701>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-702> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "1065.0"^^xsd:float ;
+    visu:positionY "265.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-701> a s223:OutletConnectionPoint ;
+    rdfs:label "Supplyairjunction Out To Vav 701"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-connection-to-vav-701> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-out-to-vav-702> a s223:OutletConnectionPoint ;
+    rdfs:label "Supplyairjunction Out To Vav 702"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-connection-to-vav-702> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#mzahu-connection-to-SupplyAirJunction> a s223:Duct ;
+    rdfs:label "Mzahu Connection To Supplyairjunction"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Room 101 Hvac Domain Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-connection-to-ReturnAirJunction> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.3333333333333333"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Room 102 Hvac Domain Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-connection-to-ReturnAirJunction> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.6666666666666666"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 701 Damper Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-duct-after-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 702 Damper Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-duct-after-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve> a s223:Valve ;
+    rdfs:label "Multiplezoneahu Clg Coil Valve"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1125.0"^^xsd:float ;
+    visu:positionY "700.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Clg Coil Water Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-pipe-chilled-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil> ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper> a s223:Damper ;
+    rdfs:label "Multiplezoneahu Ea Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-position> ;
+    s223:hasRole s223:Role-Exhaust ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "262.5"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper> a s223:Damper ;
+    rdfs:label "Multiplezoneahu Economizer Oa Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-position> ;
+    s223:hasRole s223:Role-Economizer ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "562.5"^^xsd:float ;
+    visu:positionY "450.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Filter In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-before-filter> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ma-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Filter Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-filter> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve> a s223:Valve ;
+    rdfs:label "Multiplezoneahu Htg Coil Valve"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "725.0"^^xsd:float ;
+    visu:positionY "700.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Htg Coil Water Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil> ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper> a s223:Damper ;
+    rdfs:label "Multiplezoneahu Minimum Oa Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-position> ;
+    s223:hasRole s223:Role-OutdoorAirIntake ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "387.5"^^xsd:float ;
+    visu:positionY "450.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction> a s223:Junction ;
+    rdfs:label "Multiplezoneahu Outside Air Junction"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-1>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction-out-2> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "940.0"^^xsd:float ;
+    visu:positionY "315.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper> a s223:Damper ;
+    rdfs:label "Multiplezoneahu Ra Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-position> ;
+    s223:hasRole s223:Role-Return ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "412.5"^^xsd:float ;
+    visu:positionY "550.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan> a s223:Fan ;
+    rdfs:label "Multiplezoneahu Ra Fan"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-power>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-speed-cmd>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-speed-status>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-start-cmd>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-start-status>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-flow> ;
+    s223:hasRole s223:Role-Return ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "250.0"^^xsd:float ;
+    visu:positionY "550.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-in> a s223:InletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Ra In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#ReturnAirJunction-connection-to-mzahu> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.6785714285714286"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction> a s223:Junction ;
+    rdfs:label "Multiplezoneahu Return Exhaust Junction"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-1>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction-out-2> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "340.0"^^xsd:float ;
+    visu:positionY "565.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan> a s223:Fan ;
+    rdfs:label "Multiplezoneahu Sa Fan"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-power>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-speed-cmd>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-speed-status>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-start-cmd>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan-start-status>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-flow> ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1150.0"^^xsd:float ;
+    visu:positionY "550.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain> a s223:DomainSpace ;
+    rdfs:label "Room 101 Hvac Domain"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-101-hvac-domain-out> ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "350.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain> a s223:DomainSpace ;
+    rdfs:label "Room 102 Hvac Domain"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#room-102-hvac-domain-out> ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "150.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 701 Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-connection-to-vav-701> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper> a s223:Damper ;
+    rdfs:label "Vav 701 Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "425.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve> a s223:Valve ;
+    rdfs:label "Vav 701 Reheat Coil Valve"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "800.0"^^xsd:float ;
+    visu:positionY "600.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 701 Reheat Coil Water Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil> ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vav 702 Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#SupplyAirJunction-connection-to-vav-702> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper> a s223:Damper ;
+    rdfs:label "Vav 702 Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "387.5"^^xsd:float ;
+    visu:positionY "425.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve> a s223:Valve ;
+    rdfs:label "Vav 702 Reheat Coil Valve"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "1000.0"^^xsd:float ;
+    visu:positionY "625.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 702 Reheat Coil Water Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil> ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil> a s223:CoolingCoil ;
+    rdfs:label "Multiplezoneahu Clg Coil"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-water-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-return-water-temp>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-supply-water-temp> ;
+    s223:hasRole s223:Role-Cooling ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "1025.0"^^xsd:float ;
+    visu:positionY "525.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil> a s223:HeatingCoil ;
+    rdfs:label "Multiplezoneahu Htg Coil"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-water-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-return-water-temp>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-supply-water-temp> ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "700.0"^^xsd:float ;
+    visu:positionY "525.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Minimum Oa Damper Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-duct-after-minimum-oa-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-flow> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction> a s223:Junction ;
+    rdfs:label "Multiplezoneahu Outside Supply Junction"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-1>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-2>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-in-3>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:positionX "465.0"^^xsd:float ;
+    visu:positionY "565.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Multiplezoneahu Sa Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#mzahu-connection-to-SupplyAirJunction> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-temp>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-temp-setpoint>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-supply-duct-static-pressure>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-supply-duct-static-pressure-setpoint> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.6785714285714286"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 701 Air Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-connection-to-room-101> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-flow>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-discharge-air-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil> a s223:HeatingCoil ;
+    rdfs:label "Vav 701 Reheat Coil"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-water-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-return-water-temp>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-supply-water-temp> ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> ;
+    visu:positionX "750.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vav 702 Air Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-connection-to-room-102> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-flow>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-discharge-air-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil> a s223:HeatingCoil ;
+    rdfs:label "Vav 702 Reheat Coil"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-water-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-return-water-temp>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-supply-water-temp> ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> ;
+    visu:positionX "900.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701> a s223:SingleDuctTerminal ;
+    rdfs:label "Vav 701"^^xsd:string ;
+    s223:contains <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-return-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-supply-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-reheat-coil-valve-actuator> ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-hot-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-701-hot-water-out> ;
+    visu:positionX "462.5"^^xsd:float ;
+    visu:positionY "425.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702> a s223:SingleDuctTerminal ;
+    rdfs:label "Vav 702"^^xsd:string ;
+    s223:contains <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-return-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-supply-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-reheat-coil-valve-actuator> ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-hot-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#vav-702-hot-water-out> ;
+    visu:positionX "462.5"^^xsd:float ;
+    visu:positionY "100.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu> a s223:AirHandlingUnit ;
+    rdfs:label "Multiplezoneahu"^^xsd:string ;
+    s223:contains <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-return-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-supply-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-clg-coil-valve-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-economizer-oa-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-filter-differential-pressure-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-heat-coil-air-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-return-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-supply-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-htg-coil-valve-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ma-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-minimum-oa-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-flow-measurement-station>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-air-junction>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-outside-supply-junction>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-fan-static-pressure-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-flow-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-return-exhaust-junction>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-fan>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-flow-sensor> ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-chilled-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-chilled-water-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ea-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-hot-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-hot-water-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-oa-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-ra-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-9#MultipleZoneAhu-sa-out> ;
+    visu:positionX "700.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 .
+

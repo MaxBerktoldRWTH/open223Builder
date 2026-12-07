@@ -1,0 +1,4165 @@
+# Source: https://models.open223.info/nist-bdg1-1
+# Added for open223 Builder: connection-point links derived from s223:cnx and rough visu: layout (positions guessed).
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix psm: <http://data.ashrae.org/standard223/1.0/data/pd-sr-mp-pritoni#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.ashrae.org/standard223/1.0/data/pd-sr-mp-pritoni> a owl:Ontology ;
+    rdfs:comment "This graph is a sample population of the so-called Pritoni Office Building (suggested by Marco Pritoni) and is used for testing and demonstration." ;
+    owl:imports <http://data.ashrae.org/standard223/1.0/model/all> ;
+    owl:versionInfo "Created with TopBraid Composer" .
+
+psm:BreakerPanel1 a s223:System ;
+    rdfs:label "Breaker panel1"^^xsd:string ;
+    s223:hasBoundaryConnectionPoint psm:BR1OutletConnectionPoint,
+        psm:BR2OutletConnectionPoint,
+        psm:BR3OutletConnectionPoint,
+        psm:BR4OutletConnectionPoint,
+        psm:BR5OutletConnectionPoint,
+        psm:MainBreakerInletCP ;
+    s223:hasMember psm:ElectricBreaker1,
+        psm:ElectricBreaker2,
+        psm:ElectricBreaker3,
+        psm:ElectricBreaker4,
+        psm:ElectricBreaker5,
+        psm:MainBreaker ;
+    s223:hasOptionalConnectionPoint psm:BR4OutletConnectionPoint,
+        psm:BR5OutletConnectionPoint .
+
+psm:ChilledWaterTemperatureSensor_13 a s223:TemperatureSensor ;
+    rdfs:label "S13"^^xsd:string ;
+    s223:hasObservationLocation psm:i00039 ;
+    s223:observes psm:ChilledWaterInletTemp ;
+    visu:positionX "2187.5"^^xsd:float ;
+    visu:positionY "137.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:CoolingCoilValveActuator a s223:Actuator ;
+    rdfs:label "A5"^^xsd:string ;
+    s223:actuatedByProperty psm:CoolingCoilValvePosition ;
+    s223:hasProperty psm:CoolingCoilValvePosition ;
+    visu:positionX "487.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:DaylightSensor1 a s223:IlluminanceSensor ;
+    rdfs:label "D1"^^xsd:string ;
+    s223:hasObservationLocation psm:LightingSpace1 ;
+    s223:hasPhysicalLocation psm:OpenOffice ;
+    s223:observes psm:OpenOfficeDaylightLevel ;
+    visu:positionX "2237.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ExhaustAirDamperActuator a s223:Actuator ;
+    rdfs:label "A1"^^xsd:string ;
+    s223:actuatedByProperty psm:ExhaustAirDamperPosition ;
+    s223:hasProperty psm:ExhaustAirDamperPosition ;
+    visu:positionX "187.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ExteriorPhysicalSpace a s223:OutdoorPhysicalSpace ;
+    rdfs:label "Exterior physical space"^^xsd:string ;
+    s223:encloses psm:ExteriorAir,
+        psm:ExteriorAmbientLight ;
+    visu:height "325.0"^^xsd:float ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "850.0"^^xsd:float ;
+    visu:width "450.0"^^xsd:float .
+
+psm:Floor1 a s223:PhysicalSpace ;
+    rdfs:label "Floor1"^^xsd:string ;
+    s223:contains psm:Bathroom,
+        psm:Corridor,
+        psm:Kitchenette,
+        psm:OpenOffice,
+        psm:PrivateOffice ;
+    visu:height "750.0"^^xsd:float ;
+    visu:positionX "50.0"^^xsd:float ;
+    visu:positionY "50.0"^^xsd:float ;
+    visu:width "3075.0"^^xsd:float .
+
+psm:FlowSensor1 a s223:FlowSensor ;
+    rdfs:label "S1"^^xsd:string ;
+    s223:hasObservationLocation psm:i00053 ;
+    s223:observes psm:ReturnAirFlowRate ;
+    visu:positionX "2137.5"^^xsd:float ;
+    visu:positionY "137.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HVACSpace6TempSensor a s223:TemperatureSensor ;
+    rdfs:label "HVACSpace6Temp sensor"^^xsd:string ;
+    s223:hasObservationLocation psm:HVACSpace6 ;
+    s223:observes psm:HVACSpaceTemp ;
+    visu:positionX "1437.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HVACZone1 a s223:Zone ;
+    rdfs:label "HVACZone1"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace psm:HVACSpace1,
+        psm:HVACSpace2,
+        psm:HVACSpace3,
+        psm:HVACSpace4 .
+
+psm:HVACZone2 a s223:Zone ;
+    rdfs:label "HVACZone2"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace psm:HVACSpace5,
+        psm:HVACSpace6 .
+
+psm:HVACZone2Thermostat a s223:TemperatureSensor ;
+    rdfs:label "TH2"^^xsd:string ;
+    s223:hasObservationLocation psm:HVACSpace5 ;
+    s223:hasPhysicalLocation psm:Corridor ;
+    s223:observes psm:HVACZone2Temperature ;
+    visu:positionX "937.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HeatingCoilValveActuator a s223:Actuator ;
+    rdfs:label "A4"^^xsd:string ;
+    s223:actuatedByProperty psm:HeatingCoilValvePosition ;
+    s223:hasProperty psm:HeatingCoilValvePosition ;
+    visu:positionX "437.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:KitchenetteLightingSystem a s223:System ;
+    rdfs:label "Kitchenette lighting system"^^xsd:string ;
+    s223:hasMember psm:Luminaire11,
+        psm:Luminaire12,
+        psm:OccSensor5 .
+
+psm:LightingZone1 a s223:Zone ;
+    rdfs:label "LightingZone1"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasDomainSpace psm:LightingSpace1 .
+
+psm:LightingZone2 a s223:Zone ;
+    rdfs:label "LightingZone2"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasDomainSpace psm:LightingSpace2 .
+
+psm:LightingZone3 a s223:Zone ;
+    rdfs:label "LightingZone3"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasDomainSpace psm:LightingSpace3 .
+
+psm:LightingZone4 a s223:Zone ;
+    rdfs:label "LightingZone4"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasDomainSpace psm:LightingSpace4 .
+
+psm:LightingZone5 a s223:Zone ;
+    rdfs:label "LightingZone5"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasDomainSpace psm:LightingSpace5 .
+
+psm:LightingZone6 a s223:Zone ;
+    rdfs:label "LightingZone6"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasDomainSpace psm:LightingSpace6 .
+
+psm:Luminaire1Function a s223:Function ;
+    rdfs:label "Luminaire1function block" ;
+    s223:hasInput psm:OccupancyProp1,
+        psm:OpenOfficeDaylightLevel ;
+    s223:hasOutput psm:Luminaire1CCT,
+        psm:Luminaire1Intensity,
+        psm:Luminaire1OnOff .
+
+psm:Luminaire2Function a s223:Function ;
+    rdfs:label "Luminaire2 function block" ;
+    s223:hasInput psm:OccupancyProp1,
+        psm:OpenOfficeDaylightLevel ;
+    s223:hasOutput psm:Luminaire2CCT,
+        psm:Luminaire2Intensity,
+        psm:Luminaire2OnOff .
+
+psm:MixedAirDamperActuator a s223:Actuator ;
+    rdfs:label "A2"^^xsd:string ;
+    s223:actuatedByProperty psm:MixedAirDamperPosition ;
+    s223:hasProperty psm:MixedAirDamperPosition ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:MixedAirPressureSensor a s223:PressureSensor ;
+    rdfs:label "S5"^^xsd:string ;
+    s223:hasObservationLocation psm:i00024 ;
+    s223:observes psm:MixedAirPressure ;
+    visu:positionX "2287.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OccSensor1 a s223:OccupantCountSensor ;
+    rdfs:label "O1"^^xsd:string ;
+    s223:hasObservationLocation psm:OccupancySpace1 ;
+    s223:hasPhysicalLocation psm:OpenOffice ;
+    s223:observes psm:OccupancyProp1 ;
+    visu:positionX "1987.5"^^xsd:float ;
+    visu:positionY "437.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OccSensor2 a s223:OccupantMotionSensor ;
+    rdfs:label "O2"^^xsd:string ;
+    s223:hasObservationLocation psm:OccupancySpace2 ;
+    s223:hasPhysicalLocation psm:Bathroom ;
+    s223:observes psm:OccupancyProp2 ;
+    visu:positionX "387.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OccSensor3 a s223:OccupantPresenceSensor ;
+    rdfs:label "O3"^^xsd:string ;
+    s223:hasObservationLocation psm:OccupancySpace3 ;
+    s223:observes psm:OccupancyProp3 ;
+    visu:positionX "2887.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OccSensor4 a s223:OccupantMotionSensor ;
+    rdfs:label "O4"^^xsd:string ;
+    s223:hasObservationLocation psm:OccupancySpace4 ;
+    s223:observes psm:OccupancyProp4 ;
+    visu:positionX "887.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OutsideAirDamperActuator a s223:Actuator ;
+    rdfs:label "A3"^^xsd:string ;
+    s223:actuatedByProperty psm:OutsideAirDamperPosition ;
+    s223:hasProperty psm:OutsideAirDamperPosition ;
+    visu:positionX "337.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ReturnFanActuator a s223:Actuator ;
+    rdfs:label "A8"^^xsd:string ;
+    s223:actuatedByProperty psm:ReturnFanSpeed ;
+    s223:hasProperty psm:ReturnFanSpeed ;
+    visu:positionX "737.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ReturnSystem a s223:System ;
+    rdfs:label "Return System"^^xsd:string ;
+    s223:hasMember psm:i00051,
+        psm:i00056 ;
+    s223:hasRole s223:Role-Return .
+
+psm:SupplyFanActuator a s223:Actuator ;
+    rdfs:label "A9"^^xsd:string ;
+    s223:actuatedByProperty psm:SupplyFanSpeed ;
+    s223:hasProperty psm:SupplyFanSpeed ;
+    visu:positionX "787.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:SupplySystem a s223:System ;
+    rdfs:label "Supply System"^^xsd:string ;
+    s223:hasBoundaryConnectionPoint psm:CPToGround ;
+    s223:hasMember psm:ExternalLoop,
+        psm:i00007,
+        psm:i00011,
+        psm:i00016,
+        psm:i00021,
+        psm:i00025,
+        psm:i00036,
+        psm:i00047 ;
+    s223:hasRole s223:Role-Supply .
+
+psm:TempSensor_1 a s223:TemperatureSensor ;
+    rdfs:label "S7"^^xsd:string ;
+    s223:hasObservationLocation psm:i00050 ;
+    s223:observes psm:CoolingCoilOutletTemperature ;
+    visu:positionX "1087.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:TempSensor_2 a s223:TemperatureSensor ;
+    rdfs:label "S6"^^xsd:string ;
+    s223:hasObservationLocation psm:i00046 ;
+    s223:observes psm:HeatingCoilOutletTemperature ;
+    visu:positionX "1037.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAV1InletTemperatureFunction a s223:Function ;
+    rdfs:label "VAV1Inlet temperature function" ;
+    s223:hasInput psm:VAV1OutletTemperature ;
+    s223:hasOutput psm:VAV1InletTemperature .
+
+psm:VAVBox1DamperActuator a s223:Actuator ;
+    rdfs:label "A10"^^xsd:string ;
+    s223:actuatedByProperty psm:VAVBox1DamperPosition ;
+    s223:hasProperty psm:VAVBox1DamperPosition ;
+    visu:positionX "37.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox1ReheatValveActuator a s223:Actuator ;
+    rdfs:label "A11"^^xsd:string ;
+    s223:actuatedByProperty psm:VAVBox1ReheatValvePosition ;
+    s223:hasProperty psm:VAVBox1ReheatValvePosition ;
+    visu:positionX "137.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2DamperActuator a s223:Actuator ;
+    rdfs:label "A6"^^xsd:string ;
+    s223:actuatedByProperty psm:VAVBox2DamperPosition ;
+    s223:hasProperty psm:VAVBox2DamperPosition ;
+    visu:positionX "587.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2ReheatValveActuator a s223:Actuator ;
+    rdfs:label "A7"^^xsd:string ;
+    s223:actuatedByProperty psm:VAVBox2ReheatValvePosition ;
+    s223:hasProperty psm:VAVBox2ReheatValvePosition ;
+    visu:positionX "637.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:masen a s223:Sensor ;
+    rdfs:label "S4"^^xsd:string ;
+    s223:observes psm:mxtmp ;
+    visu:positionX "937.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:oasen a s223:TemperatureSensor ;
+    rdfs:label "S3"^^xsd:string ;
+    s223:hasObservationLocation psm:i00013 ;
+    s223:observes psm:oatmp ;
+    visu:positionX "2187.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:rasen a s223:TemperatureSensor ;
+    rdfs:label "S2"^^xsd:string ;
+    s223:hasObservationLocation psm:i00052 ;
+    s223:observes psm:ratmp ;
+    visu:positionX "2237.5"^^xsd:float ;
+    visu:positionY "137.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:sasen a s223:PressureSensor ;
+    rdfs:label "S8"^^xsd:string ;
+    s223:hasObservationLocation psm:i00049 ;
+    s223:observes psm:sap ;
+    visu:positionX "2137.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+visu:canvas visu:gridSize 25 ;
+    visu:height 1400 ;
+    visu:width 4450 .
+
+visu:page_main visu:mainPage true ;
+    visu:order 0 ;
+    visu:pageLabel "Air" .
+
+psm:Driver1Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Driver1Inlet"^^xsd:string ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Driver1 ;
+    s223:mapsTo psm:Luminaire1Inlet ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ExhaustFanStatus a s223:EnumerableProperty ;
+    rdfs:label "Exhaust fan status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-On ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:HVACZone1TemperatureSensor a s223:TemperatureSensor ;
+    rdfs:label "TH1"^^xsd:string ;
+    s223:hasObservationLocation psm:HVACSpace1 ;
+    s223:hasPhysicalLocation psm:OpenOffice ;
+    s223:observes psm:HVACZone1Temperature ;
+    visu:onSheet psm:HVACZone1Thermostat ;
+    visu:positionX "187.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HVACZone1Thermostat a s223:Thermostat ;
+    rdfs:label "HVACZone1Thermostat"^^xsd:string ;
+    s223:contains psm:HVACZone1TemperatureSensor ;
+    s223:executes psm:TerminalUnit1Function ;
+    s223:hasProperty psm:HVACZone1TemperatureSetpoint ;
+    visu:positionX "887.5"^^xsd:float ;
+    visu:positionY "87.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:JunctionIn a s223:InletConnectionPoint ;
+    rdfs:label "Junction in"^^xsd:string ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:InternalAHUElectricJunction ;
+    s223:mapsTo psm:AHUElectricityInlet ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:LightEngine1Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Light Engine 1 Outlet"^^xsd:string ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightEngine1 ;
+    s223:mapsTo psm:Luminaire1Outlet ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire10OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire10On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire11OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire11On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire12OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire12On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire2OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire2On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire3OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire3On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire4OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire4On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire5OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire5On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire6OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire6On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire7OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire7On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire8OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire8On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire9OnOffStatus a s223:EnumerableProperty ;
+    rdfs:label "Luminaire9On off status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:MainGridPowerSource a s223:Generator ;
+    rdfs:label "Main grid power source"^^xsd:string ;
+    s223:hasConnectionPoint psm:MainGridConnectionPoint ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "245.0"^^xsd:float ;
+    visu:positionY "695.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OAJunctionInlet a s223:InletConnectionPoint ;
+    rdfs:label "OAJunction inlet"^^xsd:string ;
+    s223:isConnectionPointOf psm:OutsideAirJunction ;
+    s223:mapsTo psm:AHUOAInlet ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OccSensor5 a s223:OccupantPresenceSensor ;
+    rdfs:label "O5"^^xsd:string ;
+    s223:hasObservationLocation psm:OccupancySpace5 ;
+    s223:observes psm:OccupancyProp5 ;
+    visu:positionX "1487.5"^^xsd:float ;
+    visu:positionY "187.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:PrivateOffice a s223:PhysicalSpace ;
+    rdfs:label "Private office"^^xsd:string ;
+    s223:encloses psm:HVACSpace3,
+        psm:LightingSpace4,
+        psm:OccupancySpace3 ;
+    visu:height "425.0"^^xsd:float ;
+    visu:positionX "2575.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "500.0"^^xsd:float .
+
+psm:ReturnFanStatus a s223:EnumerableProperty ;
+    rdfs:label "Return fan status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-On ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:SupplyFanStatus a s223:EnumerableProperty ;
+    rdfs:label "Supply fan status"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-On ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:TU1ReheatValveICP a s223:InletConnectionPoint ;
+    rdfs:label "TU1Reheat valve ICP"^^xsd:string ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:TU1ReheatValve ;
+    s223:mapsTo psm:VAV1BoxSupplyFluidInlet ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:TerminalUnit1Function a s223:Function ;
+    rdfs:label "Terminal Unit1 Function Block" ;
+    s223:hasInput psm:HVACZone1Temperature,
+        psm:HVACZone1TemperatureSetpoint,
+        psm:OccupancyProp1 ;
+    s223:hasOutput psm:TU1DamperPositionCommand,
+        psm:TU1ReheatValvePositionCommand .
+
+psm:VAV1DamperInletCP a s223:InletConnectionPoint ;
+    rdfs:label "VAV1Damper inlet CP"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox1MotorizedDamper ;
+    s223:mapsTo psm:VAVBox1Inlet ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV1InletTemperature a s223:QuantifiableProperty ;
+    rdfs:label "VAV1 Inlet Temperature (estimated)" ;
+    s223:hasValue 70.2 ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:VAV1ReheatCoilSupplyFluidOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "VAV1Reheat coil supply fluid outlet"^^xsd:string ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox1HeatingCoil ;
+    s223:mapsTo psm:VAV1BoxSupplyFluidOutlet ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:VAV2ReheatCoilSupplyFluidInlet a s223:InletConnectionPoint ;
+    rdfs:label "VAV2Reheat coil supply fluid inlet"^^xsd:string ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox2HeatingCoil ;
+    s223:mapsTo psm:VAV2SupplyFluidInlet ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:VAV2ReheatCoilSupplyFluidOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "VAV2Reheat coil supply fluid outlet"^^xsd:string ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox2HeatingCoil ;
+    s223:mapsTo psm:VAV2SupplyFluidOutlet ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:VAVBox1InletFlowSensor a s223:FlowSensor ;
+    rdfs:label "S9"^^xsd:string ;
+    s223:hasObservationLocation psm:VAV2DamperInletCP ;
+    s223:observes psm:VAV1InletFlow ;
+    visu:onSheet psm:VAVBox1 ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "537.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox1OutletTemperatureSensor a s223:TemperatureSensor ;
+    rdfs:label "S10"^^xsd:string ;
+    s223:hasObservationLocation psm:VAV1OuletReheatCoilCP ;
+    s223:observes psm:VAV1OutletTemperature ;
+    visu:onSheet psm:VAVBox1 ;
+    visu:positionX "187.5"^^xsd:float ;
+    visu:positionY "537.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2InletFlowSensor a s223:FlowSensor ;
+    rdfs:label "S11"^^xsd:string ;
+    s223:hasObservationLocation psm:VAV2DamperInletCP ;
+    s223:observes psm:VAV2InletFlow ;
+    visu:onSheet psm:VAVBox2 ;
+    visu:positionX "187.5"^^xsd:float ;
+    visu:positionY "387.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2OutletTemperatureSensor a s223:TemperatureSensor ;
+    rdfs:label "S12"^^xsd:string ;
+    s223:hasObservationLocation psm:VAV2OuletReheatCoilCP ;
+    s223:observes psm:VAV2OutletTemperature ;
+    visu:onSheet psm:VAVBox2 ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "387.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00012 a s223:QuantifiableProperty ;
+    rdfs:label "Outdoor air flow"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit unit:FT3-PER-MIN .
+
+psm:i00022 a s223:QuantifiableProperty ;
+    rdfs:label "Mixed air temperature"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:i00028 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.hot_water_coil.hotWaterInlet"^^xsd:string ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:i00025 ;
+    s223:mapsTo psm:AHUHotWaterInlet ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:i00031 a s223:QuantifiableProperty ;
+    rdfs:label "Hot water valve command"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:i00033 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.hot_water_coil.hw_valve.hotWaterOutlet"^^xsd:string ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:i00030 ;
+    s223:mapsTo psm:AHUHotWaterOutlet ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00040 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.chilled_water_coil.chilledWaterReturn"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf psm:i00036 ;
+    s223:mapsTo psm:AHUChilledWaterOutlet ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:i00042 a s223:QuantifiableProperty ;
+    rdfs:label "Chilled water valve command"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:i00043 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.chilled_water_coil.chilled_water_valve.chilledWaterInlet"^^xsd:string ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf psm:i00041 ;
+    s223:mapsTo psm:AHUChilledWaterInlet ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00059 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.exhaust_air_damper.airOutlet"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00056 ;
+    s223:mapsTo psm:AHUExhaustOutlet ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR1InletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "BR1Inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit1 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR2InletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "BR2Inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker2 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR3InletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "BR3Inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit3 ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker3 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR4InletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "BR4Inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit4 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker4 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR5InletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "BR5Inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker5 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:Bathroom a s223:PhysicalSpace ;
+    rdfs:label "Bathroom"^^xsd:string ;
+    s223:encloses psm:HVACSpace2,
+        psm:LightingSpace3,
+        psm:OccupancySpace2 ;
+    visu:height "425.0"^^xsd:float ;
+    visu:positionX "100.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "425.0"^^xsd:float .
+
+psm:BathroomExhaustDuct a s223:Connection ;
+    rdfs:label "Bathroom exhaust duct"^^xsd:string ;
+    s223:connectsAt psm:BathroomOutletConnectionPoint,
+        psm:FanInletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:BathroomOutletConnectionPoint .
+
+psm:BathroomExhaustFan a s223:Fan ;
+    rdfs:label "Bathroom exhaust fan"^^xsd:string ;
+    s223:hasConnectionPoint psm:FanInletConnectionPoint,
+        psm:FanOutletConnectionPoint ;
+    s223:hasProperty psm:ExhaustFanStatus ;
+    s223:hasRole s223:Role-Exhaust ;
+    visu:positionX "350.0"^^xsd:float ;
+    visu:positionY "925.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:BathroomExhaustToExteriorAir a s223:InletConnectionPoint ;
+    rdfs:label "Bathroom exhaust to exterior air"^^xsd:string ;
+    s223:connectsThrough psm:BathroomFanExhaustDuct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:ExteriorAir ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.6666666666666666"^^xsd:float .
+
+psm:BathroomFanExhaustDuct a s223:Duct ;
+    rdfs:label "Bathroom fan exhaust duct"^^xsd:string ;
+    s223:connectsAt psm:BathroomExhaustToExteriorAir,
+        psm:FanOutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:FanOutletConnectionPoint .
+
+psm:BathroomLight1 a s223:Connection ;
+    rdfs:label "Bathroom light1"^^xsd:string ;
+    s223:connectsAt psm:BathroomLight1-junction-cp1,
+        psm:BathroomLightInletCP ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:BathroomLight1-junction-cp1 .
+
+psm:BathroomLight1-2 a s223:Connection ;
+    rdfs:label "Bathroom light1 2"^^xsd:string ;
+    s223:connectsAt psm:BathroomLight1-junction-cp2,
+        psm:Luminaire5Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire5Outlet .
+
+psm:BathroomLight1-3 a s223:Connection ;
+    rdfs:label "Bathroom light1 3"^^xsd:string ;
+    s223:connectsAt psm:BathroomLight1-junction-cp3,
+        psm:Luminaire6Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire6Outlet .
+
+psm:BathroomLight1-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "Bathroom light1 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:BathroomLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:BathroomLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BathroomLight1-junction-cp3 a s223:InletConnectionPoint ;
+    rdfs:label "Bathroom light1 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:BathroomLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:BathroomLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BathroomLightInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Bathroom light inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:BathroomLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace3 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CPToGround a s223:BidirectionalConnectionPoint ;
+    rdfs:label "CPTo ground"^^xsd:string ;
+    s223:hasMedium s223:Medium-ThermalContact ;
+    s223:isConnectionPointOf psm:ExternalLoop ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:ChilledWaterInletTemp a s223:QuantifiableObservableProperty ;
+    rdfs:label "Chilled water inlet temp"^^xsd:string ;
+    s223:ofMedium s223:Water-ChilledWater ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:CoolingCoilOutletTemperature a s223:QuantifiableObservableProperty ;
+    rdfs:label "Cooling coil outlet temperature"^^xsd:string ;
+    s223:hasValue 65.0 ;
+    visu:anchor "0.555556"^^xsd:float ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:CoolingCoilValvePosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Cooling coil valve position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:Corridor a s223:PhysicalSpace ;
+    rdfs:label "Corridor"^^xsd:string ;
+    s223:encloses psm:HVACSpace4,
+        psm:HVACSpace5,
+        psm:LightingSpace5,
+        psm:OccupancySpace4 ;
+    visu:height "525.0"^^xsd:float ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "500.0"^^xsd:float .
+
+psm:CorridorInletConnectionPointK a s223:InletConnectionPoint ;
+    rdfs:label "Corridor inlet connection point k"^^xsd:string ;
+    s223:connectsThrough psm:OpeningKC ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace5 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CorridorInletConnectionPointPO a s223:InletConnectionPoint ;
+    rdfs:label "Corridor inlet connection point po"^^xsd:string ;
+    s223:connectsThrough psm:OpeningPOC ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace4 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.3333333333333333"^^xsd:float .
+
+psm:CorridorLight1 a s223:Connection ;
+    rdfs:label "Corridor light1"^^xsd:string ;
+    s223:connectsAt psm:CorridorLight1-junction-cp1,
+        psm:CorridorLightInletCP ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:CorridorLight1-junction-cp1 .
+
+psm:CorridorLight1-2 a s223:Connection ;
+    rdfs:label "Corridor light1 2"^^xsd:string ;
+    s223:connectsAt psm:CorridorLight1-junction-cp2,
+        psm:Luminaire10Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire10Outlet .
+
+psm:CorridorLight1-3 a s223:Connection ;
+    rdfs:label "Corridor light1 3"^^xsd:string ;
+    s223:connectsAt psm:CorridorLight1-junction-cp3,
+        psm:Luminaire9Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire9Outlet .
+
+psm:CorridorLight1-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "Corridor light1 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:CorridorLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:CorridorLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CorridorLight1-junction-cp3 a s223:InletConnectionPoint ;
+    rdfs:label "Corridor light1 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:CorridorLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:CorridorLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CorridorLightInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Corridor light inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:CorridorLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace5 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CorridorOutletConnectionPointB a s223:BidirectionalConnectionPoint ;
+    rdfs:label "Corridor outlet connection point b"^^xsd:string ;
+    s223:connectsThrough psm:OpeningCB ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace4 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.6666666666666666"^^xsd:float .
+
+psm:DLightPath1 a s223:Connection ;
+    rdfs:label "DLight Path1"^^xsd:string ;
+    s223:connectsAt psm:LIghtingSpace1DLInlet,
+        psm:OfficeWindowDaylightCP ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:OfficeWindowDaylightCP .
+
+psm:ELightPath1 a s223:Connection ;
+    rdfs:label "ELight Path1"^^xsd:string ;
+    s223:connectsAt psm:ELightPath1-junction-cp1,
+        psm:LightingSpace1ELInlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:ELightPath1-junction-cp1 .
+
+psm:ELightPath1-2 a s223:Connection ;
+    rdfs:label "ELight Path1 2"^^xsd:string ;
+    s223:connectsAt psm:ELightPath1-junction-cp2,
+        psm:Luminaire1Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire1Outlet .
+
+psm:ELightPath1-3 a s223:Connection ;
+    rdfs:label "ELight Path1 3"^^xsd:string ;
+    s223:connectsAt psm:ELightPath1-junction-cp3,
+        psm:Luminaire2Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire2Outlet .
+
+psm:ELightPath1-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "ELight Path1 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ELightPath1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ELightPath1-junction-cp3 a s223:InletConnectionPoint ;
+    rdfs:label "ELight Path1 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ELightPath1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ELightPath2 a s223:Connection ;
+    rdfs:label "ELight Path2"^^xsd:string ;
+    s223:connectsAt psm:ELightPath2-junction-cp1,
+        psm:LightingSpace2ELInlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:ELightPath2-junction-cp1 .
+
+psm:ELightPath2-2 a s223:Connection ;
+    rdfs:label "ELight Path2 2"^^xsd:string ;
+    s223:connectsAt psm:ELightPath2-junction-cp2,
+        psm:Luminaire3Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire3Outlet .
+
+psm:ELightPath2-3 a s223:Connection ;
+    rdfs:label "ELight Path2 3"^^xsd:string ;
+    s223:connectsAt psm:ELightPath2-junction-cp3,
+        psm:Luminaire4Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire4Outlet .
+
+psm:ELightPath2-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "ELight Path2 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath2-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ELightPath2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ELightPath2-junction-cp3 a s223:InletConnectionPoint ;
+    rdfs:label "ELight Path2 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath2-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ELightPath2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit1 a s223:Conductor ;
+    rdfs:label "Electric Circuit 1"^^xsd:string ;
+    s223:connectsAt psm:BR1OutletConnectionPoint,
+        psm:ElectricCircuit1-junction-cp1 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:routeSource psm:BR1OutletConnectionPoint .
+
+psm:ElectricCircuit1-2 a s223:Conductor ;
+    rdfs:label "Electric Circuit 1 2"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit1-junction-cp2,
+        psm:Luminaire1Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit1-junction-cp2 .
+
+psm:ElectricCircuit1-3 a s223:Conductor ;
+    rdfs:label "Electric Circuit 1 3"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit1-junction-cp3,
+        psm:Luminaire2Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit1-junction-cp3 .
+
+psm:ElectricCircuit1-4 a s223:Conductor ;
+    rdfs:label "Electric Circuit 1 4"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit1-junction-cp4,
+        psm:Luminaire3Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit1-junction-cp4 .
+
+psm:ElectricCircuit1-5 a s223:Conductor ;
+    rdfs:label "Electric Circuit 1 5"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit1-junction-cp5,
+        psm:Luminaire4Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit1-junction-cp5 .
+
+psm:ElectricCircuit1-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "Electric Circuit 1 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2"^^xsd:string ;
+    s223:connectsAt psm:BR2OutletConnectionPoint,
+        psm:ElectricCircuit2-junction-cp1 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:routeSource psm:BR2OutletConnectionPoint .
+
+psm:ElectricCircuit2-2 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 2"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp2,
+        psm:Luminaire10Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp2 .
+
+psm:ElectricCircuit2-3 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 3"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp3,
+        psm:Luminaire11Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp3 .
+
+psm:ElectricCircuit2-4 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 4"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp4,
+        psm:Luminaire12Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp4 .
+
+psm:ElectricCircuit2-5 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 5"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp5,
+        psm:Luminaire5Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp5 .
+
+psm:ElectricCircuit2-6 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 6"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp6,
+        psm:Luminaire6Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp6 .
+
+psm:ElectricCircuit2-7 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 7"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp7,
+        psm:Luminaire7Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp7 .
+
+psm:ElectricCircuit2-8 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 8"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp8,
+        psm:Luminaire8Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp8 .
+
+psm:ElectricCircuit2-9 a s223:Conductor ;
+    rdfs:label "Electric Circuit 2 9"^^xsd:string ;
+    s223:connectsAt psm:ElectricCircuit2-junction-cp9,
+        psm:Luminaire9Inlet ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:ElectricCircuit2-junction-cp9 .
+
+psm:ElectricCircuit2-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit3 a s223:Conductor ;
+    rdfs:label "Electric Circuit 3"^^xsd:string ;
+    s223:connectsAt psm:AHUElectricityInlet,
+        psm:BR3OutletConnectionPoint ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    visu:routeSource psm:BR3OutletConnectionPoint .
+
+psm:ElectricInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Electric inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:PowerToCoil ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:i00036 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:ExhaustAirDamperPosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Exhaust air damper position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:ExhaustToExteriorAir a s223:InletConnectionPoint ;
+    rdfs:label "Exhaust to exterior air"^^xsd:string ;
+    s223:connectsThrough psm:i00060 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:ExteriorAir ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.3333333333333333"^^xsd:float .
+
+psm:ExteriorAmbientLight a s223:DomainSpace ;
+    rdfs:label "Exterior ambient light"^^xsd:string ;
+    s223:hasConnectionPoint psm:ExteriorAmbientLightCP ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "100.0"^^xsd:float ;
+    visu:positionY "1025.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:ExteriorAmbientLightPath a s223:Connection ;
+    rdfs:label "Exterior ambient light path"^^xsd:string ;
+    s223:connectsAt psm:ExteriorAmbientLightCP,
+        psm:OfficeWindowExteriorLightInletCP ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:ExteriorAmbientLightCP .
+
+psm:ExternalBoiler a s223:Boiler ;
+    rdfs:label "External boiler"^^xsd:string ;
+    s223:hasConnectionPoint psm:ExternalBoilerInletCP,
+        psm:ExternalBoilerOutletCP ;
+    visu:onPage visu:page_HFnrhhkZ ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "85.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ExternalBoilerInletCP a s223:InletConnectionPoint ;
+    rdfs:label "External boiler inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler-2 ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf psm:ExternalBoiler ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:FanInletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "Fan inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:BathroomExhaustDuct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:BathroomExhaustFan ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:GridConnection a s223:Conductor ;
+    rdfs:label "Grid connection"^^xsd:string ;
+    s223:connectsAt psm:MainBreakerInletCP,
+        psm:MainGridConnectionPoint ;
+    s223:hasMedium s223:Electricity-AC ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:routeSource psm:MainGridConnectionPoint .
+
+psm:HVAC4-5Connection a s223:Connection ;
+    rdfs:label "HVAC4-5Connection"^^xsd:string ;
+    s223:connectsAt psm:InletIntraCorridor4CP,
+        psm:OutletIntraCorridor5CP ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:OutletIntraCorridor5CP .
+
+psm:HVACSpaceTemp a s223:QuantifiableObservableProperty ;
+    rdfs:label "HVACSpace temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:HVACZone2Temperature a s223:QuantifiableObservableProperty ;
+    rdfs:label "HVACZone2Temperature"^^xsd:string ;
+    s223:hasValue 73.2 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:HeatingCoilOutletTemperature a s223:QuantifiableObservableProperty ;
+    rdfs:label "Heating coil outlet temperature"^^xsd:string ;
+    s223:hasValue 80.0 ;
+    visu:anchor "0.5"^^xsd:float ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-25.0"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:HeatingCoilValvePosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Heating coil valve position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:InletIntraCorridor4CP a s223:InletConnectionPoint ;
+    rdfs:label "Inlet intra corridor4CP"^^xsd:string ;
+    s223:connectsThrough psm:HVAC4-5Connection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace4 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.6666666666666666"^^xsd:float .
+
+psm:KitchenetteInletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "Kitchenette inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:RoomSupply2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace6 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:KitchenetteLight1 a s223:Connection ;
+    rdfs:label "Kitchenette light1"^^xsd:string ;
+    s223:connectsAt psm:KitchenetteLight1-junction-cp1,
+        psm:KitchenetteLightInletCP ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:KitchenetteLight1-junction-cp1 .
+
+psm:KitchenetteLight1-2 a s223:Connection ;
+    rdfs:label "Kitchenette light1 2"^^xsd:string ;
+    s223:connectsAt psm:KitchenetteLight1-junction-cp2,
+        psm:Luminaire11Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire11Outlet .
+
+psm:KitchenetteLight1-3 a s223:Connection ;
+    rdfs:label "Kitchenette light1 3"^^xsd:string ;
+    s223:connectsAt psm:KitchenetteLight1-junction-cp3,
+        psm:Luminaire12Outlet ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire12Outlet .
+
+psm:KitchenetteLight1-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "Kitchenette light1 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:KitchenetteLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:KitchenetteLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:KitchenetteLight1-junction-cp3 a s223:InletConnectionPoint ;
+    rdfs:label "Kitchenette light1 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:KitchenetteLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:KitchenetteLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:KitchenetteLightInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Kitchenette light inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:KitchenetteLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace6 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:LIghtingSpace1DLInlet a s223:InletConnectionPoint ;
+    rdfs:label "Lighting Space1 DL Inlet"^^xsd:string ;
+    s223:connectsThrough psm:DLightPath1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.3333333333333333"^^xsd:float .
+
+psm:LightEngine1Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Light engine1Inlet"^^xsd:string ;
+    s223:connectsThrough psm:Luminaire1InternalWire ;
+    s223:hasMedium s223:Constituent-Electricity ;
+    s223:isConnectionPointOf psm:LightEngine1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:LightingSpace1ELInlet a s223:InletConnectionPoint ;
+    rdfs:label "Lighting Space1 EL Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.6666666666666666"^^xsd:float .
+
+psm:LightingSpace2ELInlet a s223:InletConnectionPoint ;
+    rdfs:label "Lighting Space2 EL Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace2 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:LoopInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Loop inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:i00045 ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf psm:ExternalLoop ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:LoopToValve a s223:Pipe ;
+    rdfs:label "Loop to Valve"^^xsd:string ;
+    s223:connectsAt psm:AHUChilledWaterInlet,
+        psm:LoopOutletCP ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    visu:routeSource psm:LoopOutletCP .
+
+psm:Luminaire10 a s223:Luminaire ;
+    rdfs:label "Luminaire10"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire10Inlet,
+        psm:Luminaire10Outlet ;
+    s223:hasProperty psm:Luminaire10OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire10Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire10Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire10 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire11Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire11Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-3 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire11 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire12Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire12Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-4 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire12 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire1InternalWire a s223:Conductor ;
+    rdfs:label "Luminaire1Internal wire"^^xsd:string ;
+    s223:connectsAt psm:Driver1Outlet,
+        psm:LightEngine1Inlet ;
+    s223:hasMedium s223:Constituent-Electricity ;
+    visu:routeSource psm:Driver1Outlet .
+
+psm:Luminaire2 a s223:Luminaire ;
+    rdfs:label "Luminaire2"^^xsd:string ;
+    s223:actuatedByProperty psm:Luminaire2CCT,
+        psm:Luminaire2Intensity,
+        psm:Luminaire2OnOff ;
+    s223:hasConnectionPoint psm:Luminaire2Inlet,
+        psm:Luminaire2Outlet ;
+    s223:hasProperty psm:Luminaire2CCT,
+        psm:Luminaire2Intensity,
+        psm:Luminaire2OnOff,
+        psm:Luminaire2OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire2Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire2Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-3 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire2 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire3 a s223:Luminaire ;
+    rdfs:label "Luminaire3"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire3Inlet,
+        psm:Luminaire3Outlet ;
+    s223:hasProperty psm:Luminaire3OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "175.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire3Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire3Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-4 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire3 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire4 a s223:Luminaire ;
+    rdfs:label "Luminaire4"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire4Inlet,
+        psm:Luminaire4Outlet ;
+    s223:hasProperty psm:Luminaire4OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "275.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire4Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire4Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire4 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire5 a s223:Luminaire ;
+    rdfs:label "Luminaire5"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire5Inlet,
+        psm:Luminaire5Outlet ;
+    s223:hasProperty psm:Luminaire5OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "275.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire5Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire5Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire5 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire6 a s223:Luminaire ;
+    rdfs:label "Luminaire6"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire6Inlet,
+        psm:Luminaire6Outlet ;
+    s223:hasProperty psm:Luminaire6OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire6Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire6Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-6 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire6 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire7 a s223:Luminaire ;
+    rdfs:label "Luminaire7"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire7Inlet,
+        psm:Luminaire7Outlet ;
+    s223:hasProperty psm:Luminaire7OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "475.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire7Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire7Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-7 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire7 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire8 a s223:Luminaire ;
+    rdfs:label "Luminaire8"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire8Inlet,
+        psm:Luminaire8Outlet ;
+    s223:hasProperty psm:Luminaire8OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "575.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire8Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire8Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-8 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire8 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire9 a s223:Luminaire ;
+    rdfs:label "Luminaire9"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire9Inlet,
+        psm:Luminaire9Outlet ;
+    s223:hasProperty psm:Luminaire9OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "675.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire9Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire9Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-9 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire9 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:MainBreakerCircuit1 a s223:Conductor ;
+    rdfs:label "Main breaker circuit1"^^xsd:string ;
+    s223:connectsAt psm:BR1InletConnectionPoint,
+        psm:MainBreakerOutCP1 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:routeSource psm:MainBreakerOutCP1 .
+
+psm:MainBreakerCircuit2 a s223:Conductor ;
+    rdfs:label "Main breaker circuit2"^^xsd:string ;
+    s223:connectsAt psm:BR2InletConnectionPoint,
+        psm:MainBreakerOutCP2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:routeSource psm:MainBreakerOutCP2 .
+
+psm:MainBreakerCircuit3 a s223:Conductor ;
+    rdfs:label "Main breaker circuit3"^^xsd:string ;
+    s223:connectsAt psm:BR3InletConnectionPoint,
+        psm:MainBreakerOutCP3 ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:routeSource psm:MainBreakerOutCP3 .
+
+psm:MainBreakerCircuit4 a s223:Conductor ;
+    rdfs:label "Main breaker circuit4"^^xsd:string ;
+    s223:connectsAt psm:BR4InletConnectionPoint,
+        psm:MainBreakerOutCP4 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:routeSource psm:MainBreakerOutCP4 .
+
+psm:MainBreakerCircuit5 a s223:Conductor ;
+    rdfs:label "Main breaker circuit5"^^xsd:string ;
+    s223:connectsAt psm:BR5InletConnectionPoint,
+        psm:MainBreakerOutCP5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:routeSource psm:MainBreakerOutCP5 .
+
+psm:MixedAirDamperPosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Mixed air damper position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:MixedAirPressure a s223:QuantifiableObservableProperty ;
+    rdfs:label "Mixed air pressure"^^xsd:string ;
+    s223:hasValue 15.5 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit unit:PSI .
+
+psm:OA-to-EconDamper a s223:Connection ;
+    rdfs:label "OA-to-Econ damper"^^xsd:string ;
+    s223:connectsAt psm:OAJunctionOutletToEcon,
+        psm:i00018 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:OAJunctionOutletToEcon .
+
+psm:OA-to-MinDamper a s223:Connection ;
+    rdfs:label "OA-to-Min damper"^^xsd:string ;
+    s223:connectsAt psm:OAJunctionOutletToMin,
+        psm:i00009 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:OAJunctionOutletToMin .
+
+psm:OccupancyProp2 a s223:EnumeratedObservableProperty ;
+    rdfs:label "Occupancy prop2"^^xsd:string ;
+    s223:hasEnumerationKind s223:Occupancy-Motion ;
+    s223:hasValue s223:Motion-True ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:OccupancyProp3 a s223:EnumeratedObservableProperty ;
+    rdfs:label "Occupancy prop3"^^xsd:string ;
+    s223:hasEnumerationKind s223:Occupancy-Presence ;
+    s223:hasValue s223:Presence-True ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:OccupancyProp4 a s223:EnumeratedObservableProperty ;
+    rdfs:label "Occupancy prop4"^^xsd:string ;
+    s223:hasEnumerationKind s223:Occupancy-Motion ;
+    s223:hasValue s223:Motion-True ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:OccupancyProp5 a s223:EnumeratedObservableProperty ;
+    rdfs:label "Occupancy prop5"^^xsd:string ;
+    s223:hasEnumerationKind s223:Occupancy-Presence ;
+    s223:hasValue s223:Presence-True ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:OccupancySpace1 a s223:DomainSpace ;
+    rdfs:label "Occupancy space1"^^xsd:string ;
+    s223:hasDomain s223:Domain-Occupancy ;
+    s223:hasProperty psm:OccupancyProp1 ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1725.0"^^xsd:float ;
+    visu:positionY "500.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:OccupancySpace2 a s223:DomainSpace ;
+    rdfs:label "Occupancy space2"^^xsd:string ;
+    s223:hasDomain s223:Domain-Occupancy ;
+    s223:hasProperty psm:OccupancyProp2 ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:OccupancySpace3 a s223:DomainSpace ;
+    rdfs:label "Occupancy space3"^^xsd:string ;
+    s223:hasDomain s223:Domain-Occupancy ;
+    s223:hasProperty psm:OccupancyProp3 ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "2625.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:OccupancySpace4 a s223:DomainSpace ;
+    rdfs:label "Occupancy space4"^^xsd:string ;
+    s223:hasDomain s223:Domain-Occupancy ;
+    s223:hasProperty psm:OccupancyProp4 ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "625.0"^^xsd:float ;
+    visu:positionY "500.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:OccupancySpace5 a s223:DomainSpace ;
+    rdfs:label "OccupancySpace5"^^xsd:string ;
+    s223:hasDomain s223:Domain-Occupancy ;
+    s223:hasProperty psm:OccupancyProp5 ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1175.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:OfficeWindowExteriorLightInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Office window exterior light inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:ExteriorAmbientLightPath ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:OpenOfficeWindows ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OpenOfficeInletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "Open office inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:OpeningCOO ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OpenOfficeWindows a s223:Window ;
+    rdfs:label "Open office windows"^^xsd:string ;
+    s223:hasConnectionPoint psm:OfficeWindowDaylightCP,
+        psm:OfficeWindowExteriorLightInletCP ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "787.5"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:OpeningCB a s223:Connection ;
+    rdfs:label "Opening CB"^^xsd:string ;
+    s223:connectsAt psm:BathroomInletConnectionPoint,
+        psm:CorridorOutletConnectionPointB ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:BathroomInletConnectionPoint .
+
+psm:OpeningCOO a s223:Connection ;
+    rdfs:label "Opening COO"^^xsd:string ;
+    s223:connectsAt psm:CorridorOutletConnectionPointOO,
+        psm:OpenOfficeInletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:CorridorOutletConnectionPointOO .
+
+psm:OpeningKC a s223:Connection ;
+    rdfs:label "Opening KC"^^xsd:string ;
+    s223:connectsAt psm:CorridorInletConnectionPointK,
+        psm:KitchenetteOutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:KitchenetteOutletConnectionPoint .
+
+psm:OpeningPOC a s223:Connection ;
+    rdfs:label "Opening POC"^^xsd:string ;
+    s223:connectsAt psm:CorridorInletConnectionPointPO,
+        psm:PrivateOfficeOutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:PrivateOfficeOutletConnectionPoint .
+
+psm:OutsideAirDamperPosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Outside air damper position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:PipeFromBoiler a s223:Connection ;
+    rdfs:label "Pipe from boiler"^^xsd:string ;
+    s223:connectsAt psm:AHUHotWaterInlet,
+        psm:PipeFromBoiler-junction-cp1 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:PipeFromBoiler-junction-cp1 .
+
+psm:PipeFromBoiler-2 a s223:Connection ;
+    rdfs:label "Pipe from boiler 2"^^xsd:string ;
+    s223:connectsAt psm:ExternalBoilerOutletCP,
+        psm:PipeFromBoiler-junction-cp2 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:ExternalBoilerOutletCP .
+
+psm:PipeFromBoiler-3 a s223:Connection ;
+    rdfs:label "Pipe from boiler 3"^^xsd:string ;
+    s223:connectsAt psm:PipeFromBoiler-junction-cp3,
+        psm:VAV1BoxSupplyFluidInlet ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:PipeFromBoiler-junction-cp3 .
+
+psm:PipeFromBoiler-4 a s223:Connection ;
+    rdfs:label "Pipe from boiler 4"^^xsd:string ;
+    s223:connectsAt psm:PipeFromBoiler-junction-cp4,
+        psm:VAV2SupplyFluidInlet ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:PipeFromBoiler-junction-cp4 .
+
+psm:PipeFromBoiler-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "Pipe from boiler junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler-2 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeFromBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeToBoiler a s223:Connection ;
+    rdfs:label "Pipe to boiler"^^xsd:string ;
+    s223:connectsAt psm:AHUHotWaterOutlet,
+        psm:PipeToBoiler-junction-cp1 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:AHUHotWaterOutlet .
+
+psm:PipeToBoiler-2 a s223:Connection ;
+    rdfs:label "Pipe to boiler 2"^^xsd:string ;
+    s223:connectsAt psm:ExternalBoilerInletCP,
+        psm:PipeToBoiler-junction-cp2 ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:routeSource psm:PipeToBoiler-junction-cp2 .
+
+psm:PipeToBoiler-3 a s223:Connection ;
+    rdfs:label "Pipe to boiler 3"^^xsd:string ;
+    s223:connectsAt psm:PipeToBoiler-junction-cp3,
+        psm:VAV1BoxSupplyFluidOutlet ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:VAV1BoxSupplyFluidOutlet .
+
+psm:PipeToBoiler-4 a s223:Connection ;
+    rdfs:label "Pipe to boiler 4"^^xsd:string ;
+    s223:connectsAt psm:PipeToBoiler-junction-cp4,
+        psm:VAV2SupplyFluidOutlet ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:VAV2SupplyFluidOutlet .
+
+psm:PipeToBoiler-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "Pipe to boiler junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeToBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeToBoiler-junction-cp3 a s223:InletConnectionPoint ;
+    rdfs:label "Pipe to boiler junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler-3 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeToBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeToBoiler-junction-cp4 a s223:InletConnectionPoint ;
+    rdfs:label "Pipe to boiler junction cp4"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler-4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeToBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PowerToCoil a s223:Conductor ;
+    rdfs:label "Power to coil"^^xsd:string ;
+    s223:connectsAt psm:ElectricInletCP,
+        psm:JunctionOut2 ;
+    s223:hasMedium s223:Electricity-AC ;
+    visu:routeSource psm:JunctionOut2 .
+
+psm:PowerToFan a s223:Conductor ;
+    rdfs:label "Power to fan"^^xsd:string ;
+    s223:connectsAt psm:JunctionOut1,
+        psm:SupplyFanElectricInCP ;
+    s223:hasMedium s223:Electricity-AC ;
+    visu:routeSource psm:JunctionOut1 .
+
+psm:PrivateOfficeInletConnectionPoint a s223:InletConnectionPoint ;
+    rdfs:label "Private office inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:RoomSupply1 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace3 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PrivateOfficeLight1 a s223:Connection ;
+    rdfs:label "Private office light1"^^xsd:string ;
+    s223:connectsAt psm:Luminaire7Outlet,
+        psm:PrivateOfficeLight1-junction-cp1 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire7Outlet .
+
+psm:PrivateOfficeLight1-2 a s223:Connection ;
+    rdfs:label "Private office light1 2"^^xsd:string ;
+    s223:connectsAt psm:Luminaire8Outlet,
+        psm:PrivateOfficeLight1-junction-cp2 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:routeSource psm:Luminaire8Outlet .
+
+psm:PrivateOfficeLight1-3 a s223:Connection ;
+    rdfs:label "Private office light1 3"^^xsd:string ;
+    s223:connectsAt psm:PrivateOfficeLight1-junction-cp3,
+        psm:PrivateOfficeLightInletCP ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:routeSource psm:PrivateOfficeLight1-junction-cp3 .
+
+psm:PrivateOfficeLight1-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "Private office light1 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:PrivateOfficeLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:PrivateOfficeLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PrivateOfficeLight1-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "Private office light1 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:PrivateOfficeLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:PrivateOfficeLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PrivateOfficeLightInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Private office light inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:PrivateOfficeLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:LightingSpace4 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ReturnAirFlowRate a s223:QuantifiableObservableProperty ;
+    rdfs:label "Return air flow rate"^^xsd:string ;
+    s223:hasValue 129.3 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit unit:FT3-PER-MIN .
+
+psm:ReturnDuct a s223:Connection ;
+    rdfs:label "Return duct"^^xsd:string ;
+    s223:connectsAt psm:AHUReturnInlet,
+        psm:OpenOfficeOutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:ratmp ;
+    visu:routeSource psm:OpenOfficeOutletConnectionPoint .
+
+psm:ReturnFanSpeed a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Return fan speed"^^xsd:string ;
+    s223:hasValue 70.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:RoomSupply1 a s223:Connection ;
+    rdfs:label "Room supply1"^^xsd:string ;
+    s223:connectsAt psm:PrivateOfficeInletConnectionPoint,
+        psm:VAVBox1Outlet ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:VAVBox1Outlet .
+
+psm:RoomSupply2 a s223:Connection ;
+    rdfs:label "Room supply2"^^xsd:string ;
+    s223:connectsAt psm:KitchenetteInletConnectionPoint,
+        psm:VAVBox2Outlet ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:VAVBox2Outlet .
+
+psm:SupplyFanElectricInCP a s223:InletConnectionPoint ;
+    rdfs:label "Supply fan electric in CP"^^xsd:string ;
+    s223:connectsThrough psm:PowerToFan ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:i00047 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:SupplyFanSpeed a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Supply fan speed"^^xsd:string ;
+    s223:hasValue 80.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:TU1InternalPipe a s223:Pipe ;
+    rdfs:label "TU1Internal pipe"^^xsd:string ;
+    s223:connectsAt psm:TU1ReheatValveOCP,
+        psm:VAV1ReheatCoilSupplyFluidInlet ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:TU1ReheatValveOCP .
+
+psm:VAV1InletFlow a s223:QuantifiableObservableProperty ;
+    rdfs:label "VAV1Inlet flow"^^xsd:string ;
+    s223:hasValue 135.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit unit:FT3-PER-MIN .
+
+psm:VAV1InletReheatCoilCP a s223:InletConnectionPoint ;
+    rdfs:label "VAV1Inlet reheat coil CP"^^xsd:string ;
+    s223:connectsThrough psm:VAV1InternalConnection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox1HeatingCoil ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV1InternalConnection a s223:Connection ;
+    rdfs:label "VAV1Internal connection"^^xsd:string ;
+    s223:connectsAt psm:VAV1DamperOutletCP,
+        psm:VAV1InletReheatCoilCP ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:VAV1DamperOutletCP .
+
+psm:VAV1OuletReheatCoilCP a s223:OutletConnectionPoint ;
+    rdfs:label "VAV1Oulet reheat coil CP"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:VAV1OutletTemperature ;
+    s223:isConnectionPointOf psm:VAVBox1HeatingCoil ;
+    s223:mapsTo psm:VAVBox1Outlet ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV1ReheatCoilSupplyFluidInlet a s223:InletConnectionPoint ;
+    rdfs:label "VAV1Reheat coil supply fluid inlet"^^xsd:string ;
+    s223:connectsThrough psm:TU1InternalPipe ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox1HeatingCoil ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:VAV2InletFlow a s223:QuantifiableObservableProperty ;
+    rdfs:label "VAV2Inlet flow"^^xsd:string ;
+    s223:hasValue 250.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit unit:FT3-PER-MIN .
+
+psm:VAV2InletReheatCoilCP a s223:InletConnectionPoint ;
+    rdfs:label "VAV2Inlet reheat coil CP"^^xsd:string ;
+    s223:connectsThrough psm:VAV2InternalConnection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox2HeatingCoil ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV2InternalConnection a s223:Connection ;
+    rdfs:label "VAV2Internal connection"^^xsd:string ;
+    s223:connectsAt psm:VAV2DamperOutletCP,
+        psm:VAV2InletReheatCoilCP ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:VAV2DamperOutletCP .
+
+psm:VAV2OuletReheatCoilCP a s223:OutletConnectionPoint ;
+    rdfs:label "VAV2Oulet reheat coil CP"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:VAV2OutletTemperature ;
+    s223:isConnectionPointOf psm:VAVBox2HeatingCoil ;
+    s223:mapsTo psm:VAVBox2Outlet ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV2OutletTemperature a s223:QuantifiableObservableProperty ;
+    rdfs:label "VAV2Outlet temperature"^^xsd:string ;
+    s223:hasValue 70.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:VAVBox1DamperPosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "VAVBox1Damper position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:VAVBox1ReheatValvePosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "VAVBox1Reheat valve position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:VAVBox2DamperPosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "VAVBox2Damper position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:VAVBox2ReheatValvePosition a s223:QuantifiableActuatableProperty ;
+    rdfs:label "VAVBox2Reheat valve position"^^xsd:string ;
+    s223:hasValue 50.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:VAVSupply a s223:Connection ;
+    rdfs:label "VAVSupply"^^xsd:string ;
+    s223:connectsAt psm:AHUSupplyOutlet,
+        psm:VAVSupply-junction-cp1 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:AHUSupplyOutlet .
+
+psm:VAVSupply-2 a s223:Connection ;
+    rdfs:label "VAVSupply 2"^^xsd:string ;
+    s223:connectsAt psm:VAVBox1Inlet,
+        psm:VAVSupply-junction-cp2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:VAVSupply-junction-cp2 .
+
+psm:VAVSupply-3 a s223:Connection ;
+    rdfs:label "VAVSupply 3"^^xsd:string ;
+    s223:connectsAt psm:VAVBox2Inlet,
+        psm:VAVSupply-junction-cp3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:VAVSupply-junction-cp3 .
+
+psm:VAVSupply-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "VAVSupply junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:VAVSupply ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVSupply-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ValveToCoil a s223:Pipe ;
+    rdfs:label "Valve to coil"^^xsd:string ;
+    s223:connectsAt psm:i00039,
+        psm:i00044 ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    visu:routeSource psm:i00044 .
+
+psm:i00006 a s223:Connection ;
+    rdfs:label "A-9.outside_air"^^xsd:string ;
+    s223:connectsAt psm:AHUOAInlet,
+        psm:SupplyFromExteriorAir ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:oatmp ;
+    visu:routeSource psm:SupplyFromExteriorAir .
+
+psm:i00008 a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Minimum outdoor air damper command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:i00009 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.min_oa_damper.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:OA-to-MinDamper ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00007 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00015 a s223:Connection ;
+    rdfs:label "Outside air connection"^^xsd:string ;
+    s223:connectsAt psm:i00010,
+        psm:i00013 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00010 .
+
+psm:i00017 a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Economizer outside air damper command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:i00018 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.economizer_oa_damper.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:OA-to-EconDamper ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00016 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00020 a s223:Connection ;
+    rdfs:label "A-9.mixed_air"^^xsd:string ;
+    s223:connectsAt psm:i00014,
+        psm:i00020-junction-cp1 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00014 .
+
+psm:i00020-2 a s223:Connection ;
+    rdfs:label "A-9.mixed_air 2"^^xsd:string ;
+    s223:connectsAt psm:i00019,
+        psm:i00020-junction-cp2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00019 .
+
+psm:i00020-3 a s223:Connection ;
+    rdfs:label "A-9.mixed_air 3"^^xsd:string ;
+    s223:connectsAt psm:i00020-junction-cp3,
+        psm:i00023 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00020-junction-cp3 .
+
+psm:i00020-4 a s223:Connection ;
+    rdfs:label "A-9.mixed_air 4"^^xsd:string ;
+    s223:connectsAt psm:i00020-junction-cp4,
+        psm:i00064 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00064 .
+
+psm:i00020-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.mixed_air junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:i00020 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00020-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00020-junction-cp2 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.mixed_air junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:i00020-2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00020-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00020-junction-cp4 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.mixed_air junction cp4"^^xsd:string ;
+    s223:connectsThrough psm:i00020-4 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00020-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00023 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.mixed_air_filter.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00020-3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:mxtmp ;
+    s223:isConnectionPointOf psm:i00021 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00026 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.hot_water_coil.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00035 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00025 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00032 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.hot_water_coil.hw_valve.hotWaterInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00034 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:i00030 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00034 a s223:Connection ;
+    rdfs:label "Hot water connection"^^xsd:string ;
+    s223:connectsAt psm:i00029,
+        psm:i00032 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeSource psm:i00029 .
+
+psm:i00035 a s223:Connection ;
+    rdfs:label "Mixed air connection to filter"^^xsd:string ;
+    s223:connectsAt psm:i00024,
+        psm:i00026 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00024 .
+
+psm:i00037 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.chilled_water_coil.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00046 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00036 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00045 a s223:Connection ;
+    rdfs:label "Chilled water connection"^^xsd:string ;
+    s223:connectsAt psm:AHUChilledWaterOutlet,
+        psm:LoopInletCP ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    visu:routeSource psm:AHUChilledWaterOutlet .
+
+psm:i00048 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.supply_fan.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00050 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00047 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00049 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.supply_fan.airOutlet"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:sap ;
+    s223:isConnectionPointOf psm:i00047 ;
+    s223:mapsTo psm:AHUSupplyOutlet ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00052 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.return_fan.airInlet"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00051 ;
+    s223:mapsTo psm:AHUReturnInlet ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00055 a s223:Connection ;
+    rdfs:label "A-9.return_air"^^xsd:string ;
+    s223:connectsAt psm:i00053,
+        psm:i00055-junction-cp1 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00053 .
+
+psm:i00055-2 a s223:Connection ;
+    rdfs:label "A-9.return_air 2"^^xsd:string ;
+    s223:connectsAt psm:i00055-junction-cp2,
+        psm:i00058 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00055-junction-cp2 .
+
+psm:i00055-3 a s223:Connection ;
+    rdfs:label "A-9.return_air 3"^^xsd:string ;
+    s223:connectsAt psm:i00055-junction-cp3,
+        psm:i00063 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:i00055-junction-cp3 .
+
+psm:i00055-junction-cp1 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.return_air junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:i00055 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00055-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00057 a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Exhaust air damper command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:i00058 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.exhaust_air_damper.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00055-2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00056 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00060 a s223:Connection ;
+    rdfs:label "Exhaust air connection"^^xsd:string ;
+    s223:connectsAt psm:AHUExhaustOutlet,
+        psm:ExhaustToExteriorAir ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource psm:AHUExhaustOutlet .
+
+psm:i00062 a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Return air damper command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:i00063 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.return_air_damper.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00055-3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00061 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:mxtmp a s223:QuantifiableObservableProperty ;
+    rdfs:label "Mixed Air Temperature"^^xsd:string ;
+    s223:hasValue 78.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:oatmp a s223:QuantifiableObservableProperty ;
+    rdfs:label "Outside Air Temperature"^^xsd:string ;
+    visu:anchor "0.502674"^^xsd:float ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-37.5"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:ratmp a s223:QuantifiableObservableProperty ;
+    rdfs:label "Return Air Temperature"^^xsd:string ;
+    visu:anchor "0.454545"^^xsd:float ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "-50.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:sap a s223:QuantifiableObservableProperty ;
+    rdfs:label "Supply Air Pressure"^^xsd:string ;
+    s223:hasValue 15.6 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit unit:PSI .
+
+visu:page_HFnrhhkZ visu:height 700 ;
+    visu:order 1 ;
+    visu:pageLabel "Hydronic" ;
+    visu:width 1000 .
+
+psm:AHUChilledWaterInlet a s223:InletConnectionPoint ;
+    rdfs:label "AHUChilled water inlet"^^xsd:string ;
+    s223:connectsThrough psm:LoopToValve ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:AHUElectricityInlet a s223:InletConnectionPoint ;
+    rdfs:label "AHUElectricity inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit3 ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.16666666666666666"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:AHUHotWaterInlet a s223:InletConnectionPoint ;
+    rdfs:label "AHUHot water inlet"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.3333333333333333"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:AHUOAInlet a s223:InletConnectionPoint ;
+    rdfs:label "AHUOAInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00006 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:AHUReturnInlet a s223:InletConnectionPoint ;
+    rdfs:label "AHUReturn inlet"^^xsd:string ;
+    s223:connectsThrough psm:ReturnDuct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:BR4OutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "BR4Outlet connection point"^^xsd:string ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:ElectricBreaker4 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR5OutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "BR5Outlet connection point"^^xsd:string ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:ElectricBreaker5 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BathroomInletConnectionPoint a s223:BidirectionalConnectionPoint ;
+    rdfs:label "Bathroom inlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:OpeningCB ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace2 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BathroomLight1-junction a s223:Junction ;
+    rdfs:label "Bathroom light1 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:BathroomLight1-junction-cp1,
+        psm:BathroomLight1-junction-cp2,
+        psm:BathroomLight1-junction-cp3 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "240.0"^^xsd:float ;
+    visu:positionY "340.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:BathroomLight1-junction-cp1 a s223:OutletConnectionPoint ;
+    rdfs:label "Bathroom light1 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:BathroomLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:BathroomLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BathroomOutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "Bathroom outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:BathroomExhaustDuct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace2 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CorridorLight1-junction a s223:Junction ;
+    rdfs:label "Corridor light1 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:CorridorLight1-junction-cp1,
+        psm:CorridorLight1-junction-cp2,
+        psm:CorridorLight1-junction-cp3 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "90.0"^^xsd:float ;
+    visu:positionY "440.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:CorridorLight1-junction-cp1 a s223:OutletConnectionPoint ;
+    rdfs:label "Corridor light1 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:CorridorLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:CorridorLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:CorridorOutletConnectionPointOO a s223:OutletConnectionPoint ;
+    rdfs:label "Corridor outlet connection point OO"^^xsd:string ;
+    s223:connectsThrough psm:OpeningCOO ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace4 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.3333333333333333"^^xsd:float .
+
+psm:Driver1 a s223:Actuator ;
+    rdfs:label "Driver1"^^xsd:string ;
+    s223:actuatedByProperty psm:Luminaire1CCT,
+        psm:Luminaire1Intensity,
+        psm:Luminaire1OnOff ;
+    s223:actuates psm:LightEngine1 ;
+    s223:hasConnectionPoint psm:Driver1Inlet,
+        psm:Driver1Outlet ;
+    s223:hasProperty psm:Luminaire1CCT,
+        psm:Luminaire1Intensity,
+        psm:Luminaire1OnOff ;
+    visu:onSheet psm:Luminaire1 ;
+    visu:positionX "237.5"^^xsd:float ;
+    visu:positionY "237.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Driver1Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Driver1Outlet"^^xsd:string ;
+    s223:connectsThrough psm:Luminaire1InternalWire ;
+    s223:hasMedium s223:Constituent-Electricity ;
+    s223:isConnectionPointOf psm:Driver1 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ELightPath1-junction a s223:Junction ;
+    rdfs:label "ELight Path1 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:ELightPath1-junction-cp1,
+        psm:ELightPath1-junction-cp2,
+        psm:ELightPath1-junction-cp3 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "440.0"^^xsd:float ;
+    visu:positionY "165.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ELightPath1-junction-cp1 a s223:OutletConnectionPoint ;
+    rdfs:label "ELight Path1 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ELightPath1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ELightPath2-junction a s223:Junction ;
+    rdfs:label "ELight Path2 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:ELightPath2-junction-cp1,
+        psm:ELightPath2-junction-cp2,
+        psm:ELightPath2-junction-cp3 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "590.0"^^xsd:float ;
+    visu:positionY "365.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ELightPath2-junction-cp1 a s223:OutletConnectionPoint ;
+    rdfs:label "ELight Path2 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ELightPath2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricBreaker1 a s223:ElectricityBreaker ;
+    rdfs:label "Electric breaker1"^^xsd:string ;
+    s223:hasConnectionPoint psm:BR1InletConnectionPoint,
+        psm:BR1OutletConnectionPoint ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "245.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricBreaker2 a s223:ElectricityBreaker ;
+    rdfs:label "Electric breaker2"^^xsd:string ;
+    s223:hasConnectionPoint psm:BR2InletConnectionPoint,
+        psm:BR2OutletConnectionPoint ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "245.0"^^xsd:float ;
+    visu:positionY "195.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricBreaker3 a s223:ElectricityBreaker ;
+    rdfs:label "Electric breaker3"^^xsd:string ;
+    s223:hasConnectionPoint psm:BR3InletConnectionPoint,
+        psm:BR3OutletConnectionPoint ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "245.0"^^xsd:float ;
+    visu:positionY "320.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricBreaker4 a s223:ElectricityBreaker ;
+    rdfs:label "Electric breaker4"^^xsd:string ;
+    s223:hasConnectionPoint psm:BR4InletConnectionPoint,
+        psm:BR4OutletConnectionPoint ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "245.0"^^xsd:float ;
+    visu:positionY "445.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricBreaker5 a s223:ElectricityBreaker ;
+    rdfs:label "Electric breaker5"^^xsd:string ;
+    s223:hasConnectionPoint psm:BR5InletConnectionPoint,
+        psm:BR5OutletConnectionPoint ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "245.0"^^xsd:float ;
+    visu:positionY "570.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricCircuit1-junction-cp2 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 1 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit1-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 1 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-3 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit1-junction-cp4 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 1 junction cp4"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-4 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit1-junction-cp5 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 1 junction cp5"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp2 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-3 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp4 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp4"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-4 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp5 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp5"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp6 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp6"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-6 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp7 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp7"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-7 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp8 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp8"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-8 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ElectricCircuit2-junction-cp9 a s223:OutletConnectionPoint ;
+    rdfs:label "Electric Circuit 2 junction cp9"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2-9 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricCircuit2-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ExteriorAmbientLightCP a s223:OutletConnectionPoint ;
+    rdfs:label "Exterior ambient light CP"^^xsd:string ;
+    s223:connectsThrough psm:ExteriorAmbientLightPath ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:ExteriorAmbientLight ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ExternalBoilerOutletCP a s223:OutletConnectionPoint ;
+    rdfs:label "External boiler outlet CP"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler-2 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:ExternalBoiler ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:FanOutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "Fan outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:BathroomFanExhaustDuct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:BathroomExhaustFan ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:HVACZone1Temperature a s223:QuantifiableObservableProperty ;
+    rdfs:label "HVACZone1Temperature"^^xsd:string ;
+    s223:hasSetpoint psm:HVACZone1TemperatureSetpoint ;
+    s223:hasValue 69.7 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:HVACZone1TemperatureSetpoint a s223:QuantifiableProperty ;
+    rdfs:label "HVACZone1Temperature setpoint"^^xsd:string ;
+    s223:hasValue 73.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:JunctionOut1 a s223:OutletConnectionPoint ;
+    rdfs:label "Junction out1"^^xsd:string ;
+    s223:connectsThrough psm:PowerToFan ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:InternalAHUElectricJunction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:JunctionOut2 a s223:OutletConnectionPoint ;
+    rdfs:label "Junction out2"^^xsd:string ;
+    s223:connectsThrough psm:PowerToCoil ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:InternalAHUElectricJunction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:Kitchenette a s223:PhysicalSpace ;
+    rdfs:label "Kitchenette"^^xsd:string ;
+    s223:encloses psm:HVACSpace6,
+        psm:LightingSpace6,
+        psm:OccupancySpace5 ;
+    visu:height "425.0"^^xsd:float ;
+    visu:positionX "1125.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "500.0"^^xsd:float .
+
+psm:KitchenetteLight1-junction a s223:Junction ;
+    rdfs:label "Kitchenette light1 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:KitchenetteLight1-junction-cp1,
+        psm:KitchenetteLight1-junction-cp2,
+        psm:KitchenetteLight1-junction-cp3 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "190.0"^^xsd:float ;
+    visu:positionY "265.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:KitchenetteLight1-junction-cp1 a s223:OutletConnectionPoint ;
+    rdfs:label "Kitchenette light1 junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:KitchenetteLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:KitchenetteLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:KitchenetteOutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "Kitchenette outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:OpeningKC ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace6 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:LightingSpace2 a s223:DomainSpace ;
+    rdfs:label "LightingSpace2"^^xsd:string ;
+    s223:hasConnectionPoint psm:LightingSpace2ELInlet ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1725.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:LightingSpace3 a s223:DomainSpace ;
+    rdfs:label "LightingSpace3"^^xsd:string ;
+    s223:hasConnectionPoint psm:BathroomLightInletCP ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:LightingSpace4 a s223:DomainSpace ;
+    rdfs:label "LightingSpace4"^^xsd:string ;
+    s223:hasConnectionPoint psm:PrivateOfficeLightInletCP ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "2625.0"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:LightingSpace5 a s223:DomainSpace ;
+    rdfs:label "LightingSpace5"^^xsd:string ;
+    s223:hasConnectionPoint psm:CorridorLightInletCP ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "625.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:LightingSpace6 a s223:DomainSpace ;
+    rdfs:label "LightingSpace6"^^xsd:string ;
+    s223:hasConnectionPoint psm:KitchenetteLightInletCP ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1175.0"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:LoopOutletCP a s223:OutletConnectionPoint ;
+    rdfs:label "Loop outlet CP"^^xsd:string ;
+    s223:connectsThrough psm:LoopToValve ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf psm:ExternalLoop ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire10Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire10Outlet"^^xsd:string ;
+    s223:connectsThrough psm:CorridorLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire10 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire11 a s223:Luminaire ;
+    rdfs:label "Luminaire11"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire11Inlet,
+        psm:Luminaire11Outlet ;
+    s223:hasPhysicalLocation psm:Kitchenette ;
+    s223:hasProperty psm:Luminaire11OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire11Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire11Outlet"^^xsd:string ;
+    s223:connectsThrough psm:KitchenetteLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire11 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire12 a s223:Luminaire ;
+    rdfs:label "Luminaire12"^^xsd:string ;
+    s223:hasConnectionPoint psm:Luminaire12Inlet,
+        psm:Luminaire12Outlet ;
+    s223:hasPhysicalLocation psm:Kitchenette ;
+    s223:hasProperty psm:Luminaire12OnOffStatus ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "175.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire12Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire12Outlet"^^xsd:string ;
+    s223:connectsThrough psm:KitchenetteLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire12 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire1CCT a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Luminaire1CCT"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:ThermodynamicTemperature ;
+    qudt:hasUnit unit:K .
+
+psm:Luminaire1Inlet a s223:InletConnectionPoint ;
+    rdfs:label "Luminaire1Inlet"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1-2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:Luminaire1 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+psm:Luminaire1Intensity a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Luminaire1Intensity"^^xsd:string ;
+    s223:hasValue 50.5 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:LuminousFluxRatio ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:Luminaire1OnOff a s223:EnumeratedActuatableProperty ;
+    rdfs:label "Luminaire1OnOff"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire2CCT a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Luminaire2CCT"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:ThermodynamicTemperature ;
+    qudt:hasUnit unit:K .
+
+psm:Luminaire2Intensity a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Luminaire2Intensity"^^xsd:string ;
+    s223:hasValue 50.5 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:LuminousFluxRatio ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:Luminaire2OnOff a s223:EnumeratedActuatableProperty ;
+    rdfs:label "Luminaire2OnOff"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff ;
+    s223:hasValue s223:OnOff-Off ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float .
+
+psm:Luminaire2Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire2Outlet"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire2 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire3Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire3Outlet"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath2-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire3 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire4Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire4Outlet"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath2-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire4 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire5Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire5Outlet"^^xsd:string ;
+    s223:connectsThrough psm:BathroomLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire5 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire6Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire6Outlet"^^xsd:string ;
+    s223:connectsThrough psm:BathroomLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire6 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire7Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire7Outlet"^^xsd:string ;
+    s223:connectsThrough psm:PrivateOfficeLight1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire7 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire8Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire8Outlet"^^xsd:string ;
+    s223:connectsThrough psm:PrivateOfficeLight1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire8 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:Luminaire9Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire9Outlet"^^xsd:string ;
+    s223:connectsThrough psm:CorridorLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire9 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:MainBreakerInletCP a s223:InletConnectionPoint ;
+    rdfs:label "Main breaker inlet CP"^^xsd:string ;
+    s223:connectsThrough psm:GridConnection ;
+    s223:hasMedium s223:AC-240VLL-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:MainBreaker ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:MainBreakerOutCP1 a s223:OutletConnectionPoint ;
+    rdfs:label "Main breaker out CP1"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit1 ;
+    s223:hasElectricalPhase s223:ElectricalPhaseIdentifier-A ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:MainBreaker ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:MainBreakerOutCP2 a s223:OutletConnectionPoint ;
+    rdfs:label "Main breaker out CP2"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit2 ;
+    s223:hasElectricalPhase s223:ElectricalPhaseIdentifier-B ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:MainBreaker ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:MainBreakerOutCP3 a s223:OutletConnectionPoint ;
+    rdfs:label "Main breaker out CP3"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit3 ;
+    s223:hasElectricalPhase s223:ElectricalPhaseIdentifier-BC ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:MainBreaker ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:MainBreakerOutCP4 a s223:OutletConnectionPoint ;
+    rdfs:label "Main breaker out CP4"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit4 ;
+    s223:hasElectricalPhase s223:ElectricalPhaseIdentifier-C ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:MainBreaker ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.75"^^xsd:float .
+
+psm:MainBreakerOutCP5 a s223:OutletConnectionPoint ;
+    rdfs:label "Main breaker out CP5"^^xsd:string ;
+    s223:connectsThrough psm:MainBreakerCircuit5 ;
+    s223:hasElectricalPhase s223:ElectricalPhaseIdentifier-A ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:MainBreaker ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.125"^^xsd:float .
+
+psm:MainGridConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "Main grid connection point"^^xsd:string ;
+    s223:connectsThrough psm:GridConnection ;
+    s223:hasMedium s223:Electricity-AC ;
+    s223:isConnectionPointOf psm:MainGridPowerSource ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OAJunctionOutletToEcon a s223:OutletConnectionPoint ;
+    rdfs:label "OAJunction outlet to econ"^^xsd:string ;
+    s223:connectsThrough psm:OA-to-EconDamper ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:OutsideAirJunction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OAJunctionOutletToMin a s223:OutletConnectionPoint ;
+    rdfs:label "OAJunction outlet to min"^^xsd:string ;
+    s223:connectsThrough psm:OA-to-MinDamper ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:OutsideAirJunction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OfficeWindowDaylightCP a s223:OutletConnectionPoint ;
+    rdfs:label "Office window daylight CP"^^xsd:string ;
+    s223:connectsThrough psm:DLightPath1 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:OpenOfficeWindows ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OpenOfficeOutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "Open office outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:ReturnDuct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace1 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:OutletIntraCorridor5CP a s223:OutletConnectionPoint ;
+    rdfs:label "Outlet intra corridor5CP"^^xsd:string ;
+    s223:connectsThrough psm:HVAC4-5Connection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace5 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeFromBoiler-junction-cp1 a s223:OutletConnectionPoint ;
+    rdfs:label "Pipe from boiler junction cp1"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeFromBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeFromBoiler-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "Pipe from boiler junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler-3 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeFromBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeFromBoiler-junction-cp4 a s223:OutletConnectionPoint ;
+    rdfs:label "Pipe from boiler junction cp4"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler-4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:PipeFromBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PipeToBoiler-junction-cp2 a s223:OutletConnectionPoint ;
+    rdfs:label "Pipe to boiler junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler-2 ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf psm:PipeToBoiler-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PrivateOfficeLight1-junction a s223:Junction ;
+    rdfs:label "Private office light1 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:PrivateOfficeLight1-junction-cp1,
+        psm:PrivateOfficeLight1-junction-cp2,
+        psm:PrivateOfficeLight1-junction-cp3 ;
+    s223:hasMedium s223:Light-Visible ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "240.0"^^xsd:float ;
+    visu:positionY "540.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:PrivateOfficeLight1-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "Private office light1 junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:PrivateOfficeLight1-3 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:PrivateOfficeLight1-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:PrivateOfficeOutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "Private office outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:OpeningPOC ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:HVACSpace3 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:SupplyFromExteriorAir a s223:OutletConnectionPoint ;
+    rdfs:label "Supply from exterior air"^^xsd:string ;
+    s223:connectsThrough psm:i00006 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:ExteriorAir ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:TU1DamperPositionCommand a s223:QuantifiableActuatableProperty ;
+    rdfs:label "TU1 Damper Position Command"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:TU1ReheatValve a s223:Valve ;
+    rdfs:label "TU1Reheat valve"^^xsd:string ;
+    s223:actuatedByProperty psm:TU1ReheatValvePositionCommand ;
+    s223:hasConnectionPoint psm:TU1ReheatValveICP,
+        psm:TU1ReheatValveOCP ;
+    s223:hasProperty psm:TU1ReheatValvePositionCommand ;
+    visu:onSheet psm:VAVBox1 ;
+    visu:positionX "375.0"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:TU1ReheatValveOCP a s223:OutletConnectionPoint ;
+    rdfs:label "TU1Reheat valve outlet CP"^^xsd:string ;
+    s223:connectsThrough psm:TU1InternalPipe ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:TU1ReheatValve ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:TU1ReheatValvePositionCommand a s223:QuantifiableActuatableProperty ;
+    rdfs:label "TU1Reheat valve position command"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit unit:PERCENT .
+
+psm:VAV1BoxSupplyFluidInlet a s223:InletConnectionPoint ;
+    rdfs:label "VAV1Box supply fluid inlet"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler-3 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:VAV1DamperOutletCP a s223:OutletConnectionPoint ;
+    rdfs:label "VAV1Damper outlet CP"^^xsd:string ;
+    s223:connectsThrough psm:VAV1InternalConnection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox1MotorizedDamper ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV1OutletTemperature a s223:QuantifiableObservableProperty ;
+    rdfs:label "VAV1 Outlet Temperature"^^xsd:string ;
+    s223:hasValue 72.3 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_F .
+
+psm:VAV2DamperInletCP a s223:InletConnectionPoint ;
+    rdfs:label "VAV2Damper inlet CP"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:VAV1InletFlow,
+        psm:VAV2InletFlow ;
+    s223:isConnectionPointOf psm:VAVBox2MotorizedDamper ;
+    s223:mapsTo psm:VAVBox2Inlet ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV2DamperOutletCP a s223:OutletConnectionPoint ;
+    rdfs:label "VAV2Damper outlet CP"^^xsd:string ;
+    s223:connectsThrough psm:VAV2InternalConnection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox2MotorizedDamper ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAV2SupplyFluidInlet a s223:InletConnectionPoint ;
+    rdfs:label "VAV2Supply fluid inlet"^^xsd:string ;
+    s223:connectsThrough psm:PipeFromBoiler-4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox2 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:VAVBox1Inlet a s223:InletConnectionPoint ;
+    rdfs:label "VAVBox1Inlet"^^xsd:string ;
+    s223:connectsThrough psm:VAVSupply-2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox1 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAVBox1MotorizedDamper a s223:Damper ;
+    rdfs:label "VAVBox1Motorized damper "^^xsd:string ;
+    s223:actuatedByProperty psm:TU1DamperPositionCommand ;
+    s223:hasConnectionPoint psm:VAV1DamperInletCP,
+        psm:VAV1DamperOutletCP ;
+    s223:hasProperty psm:TU1DamperPositionCommand ;
+    visu:onSheet psm:VAVBox1 ;
+    visu:positionX "387.5"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2Inlet a s223:InletConnectionPoint ;
+    rdfs:label "VAVBox2Inlet"^^xsd:string ;
+    s223:connectsThrough psm:VAVSupply-3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox2 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAVBox2MotorizedDamper a s223:Damper ;
+    rdfs:label "VAVBox2Motorized damper"^^xsd:string ;
+    s223:hasConnectionPoint psm:VAV2DamperInletCP,
+        psm:VAV2DamperOutletCP ;
+    visu:onSheet psm:VAVBox2 ;
+    visu:positionX "387.5"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVSupply-junction a s223:Junction ;
+    rdfs:label "VAVSupply junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:VAVSupply-junction-cp1,
+        psm:VAVSupply-junction-cp2,
+        psm:VAVSupply-junction-cp3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "2215.0"^^xsd:float ;
+    visu:positionY "240.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVSupply-junction-cp2 a s223:OutletConnectionPoint ;
+    rdfs:label "VAVSupply junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:VAVSupply-2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVSupply-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAVSupply-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "VAVSupply junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:VAVSupply-3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVSupply-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00010 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.min_oa_damper.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00015 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00007 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00013 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.outside_air_afms.airInlet"^^xsd:string ;
+    s223:connectsThrough psm:i00015 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00011 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00014 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.outside_air_afms.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00020 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00011 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00019 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.economizer_oa_damper.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00020-2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00016 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00020-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.mixed_air junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:i00020-3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00020-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00027 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.hot_water_coil.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00046 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00025 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00029 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.hot_water_coil.hotWaterOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00034 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:i00025 ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:i00030 a s223:Valve ;
+    rdfs:label "A-9.hot_water_coil.hw_valve"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00032,
+        psm:i00033 ;
+    s223:hasProperty psm:i00031 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "675.0"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00038 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.chilled_water_coil.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00050 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00036 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00039 a s223:InletConnectionPoint ;
+    rdfs:label "A-9.chilled_water_coil.chilledWaterSupply"^^xsd:string ;
+    s223:connectsThrough psm:ValveToCoil ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:hasProperty psm:ChilledWaterInletTemp ;
+    s223:isConnectionPointOf psm:i00036 ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:i00041 a s223:Valve ;
+    rdfs:label "A-9.chilled_water_coil.chilled_water_valve"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00043,
+        psm:i00044 ;
+    s223:hasProperty psm:i00042 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "825.0"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00044 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.chilled_water_coil.chilled_water_valve.chilledWaterOutlet"^^xsd:string ;
+    s223:connectsThrough psm:ValveToCoil ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf psm:i00041 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00046 a s223:Connection ;
+    rdfs:label "Connection from heating coil"^^xsd:string ;
+    s223:connectsAt psm:i00027,
+        psm:i00037 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:HeatingCoilOutletTemperature ;
+    visu:routeSource psm:i00027 .
+
+psm:i00050 a s223:Connection ;
+    rdfs:label "Connection from Cooling Coil"^^xsd:string ;
+    s223:connectsAt psm:i00038,
+        psm:i00048 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:CoolingCoilOutletTemperature ;
+    visu:routeSource psm:i00038 .
+
+psm:i00055-junction-cp2 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.return_air junction cp2"^^xsd:string ;
+    s223:connectsThrough psm:i00055-2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00055-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00055-junction-cp3 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.return_air junction cp3"^^xsd:string ;
+    s223:connectsThrough psm:i00055-3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00055-junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00061 a s223:Damper ;
+    rdfs:label "A-9.return_air_damper"^^xsd:string ;
+    s223:actuatedByProperty psm:i00062 ;
+    s223:hasConnectionPoint psm:i00063,
+        psm:i00064 ;
+    s223:hasProperty psm:i00062 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "237.5"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00064 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.return_air_damper.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00020-4 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00061 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:AHUChilledWaterOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "AHUChilled water outlet"^^xsd:string ;
+    s223:connectsThrough psm:i00045 ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.8333333333333334"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:AHUExhaustOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "AHUExhaust outlet"^^xsd:string ;
+    s223:connectsThrough psm:i00060 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:AHUHotWaterOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "AHUHot water outlet"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "0.6666666666666666"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:AHUSupplyOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "AHUSupply outlet"^^xsd:string ;
+    s223:connectsThrough psm:VAVSupply ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:i00001 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:BR1OutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "BR1Outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit1 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker1 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR2OutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "BR2Outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit2 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker2 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:BR3OutletConnectionPoint a s223:OutletConnectionPoint ;
+    rdfs:label "BR3Outlet connection point"^^xsd:string ;
+    s223:connectsThrough psm:ElectricCircuit3 ;
+    s223:hasMedium s223:AC-240VLL-1Ph-60Hz ;
+    s223:isConnectionPointOf psm:ElectricBreaker3 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:ExteriorAir a s223:DomainSpace ;
+    rdfs:label "Exterior air"^^xsd:string ;
+    s223:hasConnectionPoint psm:BathroomExhaustToExteriorAir,
+        psm:ExhaustToExteriorAir,
+        psm:SupplyFromExteriorAir ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "100.0"^^xsd:float ;
+    visu:positionY "925.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:ExternalLoop a s223:Coil ;
+    rdfs:label "External loop"^^xsd:string ;
+    s223:hasConnectionPoint psm:CPToGround,
+        psm:LoopInletCP,
+        psm:LoopOutletCP ;
+    visu:onPage visu:page_HFnrhhkZ ;
+    visu:positionX "275.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HVACSpace2 a s223:DomainSpace ;
+    rdfs:label "HVACSpace2"^^xsd:string ;
+    s223:hasConnectionPoint psm:BathroomInletConnectionPoint,
+        psm:BathroomOutletConnectionPoint ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:HVACSpace3 a s223:DomainSpace ;
+    rdfs:label "HVACSpace3"^^xsd:string ;
+    s223:hasConnectionPoint psm:PrivateOfficeInletConnectionPoint,
+        psm:PrivateOfficeOutletConnectionPoint ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "2625.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:InternalAHUElectricJunction a s223:Junction ;
+    rdfs:label "Internal AHUElectric junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:JunctionIn,
+        psm:JunctionOut1,
+        psm:JunctionOut2 ;
+    s223:hasMedium s223:Electricity-AC ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "765.0"^^xsd:float ;
+    visu:positionY "415.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:LightEngine1 a s223:Equipment ;
+    rdfs:label "LightEngine1"^^xsd:string ;
+    s223:hasConnectionPoint psm:LightEngine1Inlet,
+        psm:LightEngine1Outlet ;
+    visu:onSheet psm:Luminaire1 ;
+    visu:positionX "345.0"^^xsd:float ;
+    visu:positionY "220.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire1 a s223:Luminaire ;
+    rdfs:label "Luminaire1"^^xsd:string ;
+    s223:contains psm:Driver1,
+        psm:LightEngine1 ;
+    s223:hasConnectionPoint psm:Luminaire1Inlet,
+        psm:Luminaire1Outlet ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "425.0"^^xsd:float ;
+    visu:positionY "75.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:Luminaire1Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "Luminaire1Outlet"^^xsd:string ;
+    s223:connectsThrough psm:ELightPath1-2 ;
+    s223:hasMedium s223:Light-Visible ;
+    s223:isConnectionPointOf psm:Luminaire1 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+psm:OpenOffice a s223:PhysicalSpace ;
+    rdfs:label "Open office"^^xsd:string ;
+    s223:encloses psm:HVACSpace1,
+        psm:LightingSpace1,
+        psm:LightingSpace2,
+        psm:OccupancySpace1 ;
+    visu:height "625.0"^^xsd:float ;
+    visu:positionX "1675.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "850.0"^^xsd:float .
+
+psm:OpenOfficeDaylightLevel a s223:QuantifiableObservableProperty ;
+    rdfs:label "Open office daylight level"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Illuminance ;
+    qudt:hasUnit unit:LUX .
+
+psm:OutsideAirJunction a s223:Junction ;
+    rdfs:label "Outside air junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:OAJunctionInlet,
+        psm:OAJunctionOutletToEcon,
+        psm:OAJunctionOutletToMin ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "390.0"^^xsd:float ;
+    visu:positionY "240.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:PipeFromBoiler-junction a s223:Junction ;
+    rdfs:label "Pipe from boiler junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:PipeFromBoiler-junction-cp1,
+        psm:PipeFromBoiler-junction-cp2,
+        psm:PipeFromBoiler-junction-cp3,
+        psm:PipeFromBoiler-junction-cp4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:positionX "2465.0"^^xsd:float ;
+    visu:positionY "365.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:PipeToBoiler-junction a s223:Junction ;
+    rdfs:label "Pipe to boiler junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:PipeToBoiler-junction-cp1,
+        psm:PipeToBoiler-junction-cp2,
+        psm:PipeToBoiler-junction-cp3,
+        psm:PipeToBoiler-junction-cp4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "365.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAV1BoxSupplyFluidOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "VAV1Box supply fluid outlet"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler-3 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox1 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:VAV2SupplyFluidOutlet a s223:OutletConnectionPoint ;
+    rdfs:label "VAV2Supply fluid outlet"^^xsd:string ;
+    s223:connectsThrough psm:PipeToBoiler-4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf psm:VAVBox2 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+psm:VAVBox1Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "VAVBox1Outlet"^^xsd:string ;
+    s223:connectsThrough psm:RoomSupply1 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox1 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:VAVBox2Outlet a s223:OutletConnectionPoint ;
+    rdfs:label "VAVBox2Outlet"^^xsd:string ;
+    s223:connectsThrough psm:RoomSupply2 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf psm:VAVBox2 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00007 a s223:Damper ;
+    rdfs:label "A-9.min_oa_damper"^^xsd:string ;
+    s223:actuatedByProperty psm:i00008 ;
+    s223:hasConnectionPoint psm:i00009,
+        psm:i00010 ;
+    s223:hasProperty psm:i00008 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "537.5"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00011 a s223:Equipment ;
+    rdfs:label "A-9.outside_air_afms"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00013,
+        psm:i00014 ;
+    s223:hasProperty psm:i00012 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "345.0"^^xsd:float ;
+    visu:positionY "670.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00016 a s223:Damper ;
+    rdfs:label "A-9.economizer_oa_damper"^^xsd:string ;
+    s223:actuatedByProperty psm:i00017 ;
+    s223:hasConnectionPoint psm:i00018,
+        psm:i00019 ;
+    s223:hasProperty psm:i00017 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "337.5"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00021 a s223:Filter ;
+    rdfs:label "A-9.mixed_air_filter"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00023,
+        psm:i00024 ;
+    s223:hasProperty psm:i00022 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "350.0"^^xsd:float ;
+    visu:positionY "525.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00024 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.mixed_air_filter.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00035 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:MixedAirPressure ;
+    s223:isConnectionPointOf psm:i00021 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00051 a s223:Fan ;
+    rdfs:label "A-9.return_fan"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00052,
+        psm:i00053 ;
+    s223:hasProperty psm:ReturnFanStatus ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "350.0"^^xsd:float ;
+    visu:positionY "825.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00053 a s223:OutletConnectionPoint ;
+    rdfs:label "A-9.return_fan.airOutlet"^^xsd:string ;
+    s223:connectsThrough psm:i00055 ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty psm:ReturnAirFlowRate ;
+    s223:isConnectionPointOf psm:i00051 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+psm:i00055-junction a s223:Junction ;
+    rdfs:label "A-9.return_air junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00055-junction-cp1,
+        psm:i00055-junction-cp2,
+        psm:i00055-junction-cp3 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "265.0"^^xsd:float ;
+    visu:positionY "390.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00056 a s223:Damper ;
+    rdfs:label "A-9.exhaust_air_damper"^^xsd:string ;
+    s223:actuatedByProperty psm:i00057 ;
+    s223:hasConnectionPoint psm:i00058,
+        psm:i00059 ;
+    s223:hasProperty psm:i00057 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "337.5"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricCircuit1-junction a s223:Junction ;
+    rdfs:label "Electric Circuit 1 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:ElectricCircuit1-junction-cp1,
+        psm:ElectricCircuit1-junction-cp2,
+        psm:ElectricCircuit1-junction-cp3,
+        psm:ElectricCircuit1-junction-cp4,
+        psm:ElectricCircuit1-junction-cp5 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "540.0"^^xsd:float ;
+    visu:positionY "90.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HVACSpace1 a s223:DomainSpace ;
+    rdfs:label "HVACSpace1"^^xsd:string ;
+    s223:hasConnectionPoint psm:OpenOfficeInletConnectionPoint,
+        psm:OpenOfficeOutletConnectionPoint ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty psm:HVACZone1Temperature ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1725.0"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:HVACSpace5 a s223:DomainSpace ;
+    rdfs:label "HVACSpace5"^^xsd:string ;
+    s223:hasConnectionPoint psm:CorridorInletConnectionPointK,
+        psm:OutletIntraCorridor5CP ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty psm:HVACZone2Temperature ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "625.0"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:HVACSpace6 a s223:DomainSpace ;
+    rdfs:label "HVACSpace6"^^xsd:string ;
+    s223:hasConnectionPoint psm:KitchenetteInletConnectionPoint,
+        psm:KitchenetteOutletConnectionPoint ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty psm:HVACSpaceTemp ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1175.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:LightingSpace1 a s223:DomainSpace ;
+    rdfs:label "LightingSpace1"^^xsd:string ;
+    s223:hasConnectionPoint psm:LIghtingSpace1DLInlet,
+        psm:LightingSpace1ELInlet ;
+    s223:hasDomain s223:Domain-Lighting ;
+    s223:hasProperty psm:OpenOfficeDaylightLevel ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "1725.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:OccupancyProp1 a s223:QuantifiableObservableProperty ;
+    rdfs:label "Occupancy prop1"^^xsd:string ;
+    s223:hasValue 5.0 ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Population ;
+    qudt:hasUnit unit:NUM .
+
+psm:VAVBox1HeatingCoil a s223:HeatingCoil ;
+    rdfs:label "VAVBox1Heating coil"^^xsd:string ;
+    s223:hasConnectionPoint psm:VAV1InletReheatCoilCP,
+        psm:VAV1OuletReheatCoilCP,
+        psm:VAV1ReheatCoilSupplyFluidInlet,
+        psm:VAV1ReheatCoilSupplyFluidOutlet ;
+    visu:onSheet psm:VAVBox1 ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2HeatingCoil a s223:HeatingCoil ;
+    rdfs:label "VAVBox2Heating coil"^^xsd:string ;
+    s223:hasConnectionPoint psm:VAV2InletReheatCoilCP,
+        psm:VAV2OuletReheatCoilCP,
+        psm:VAV2ReheatCoilSupplyFluidInlet,
+        psm:VAV2ReheatCoilSupplyFluidOutlet ;
+    visu:onSheet psm:VAVBox2 ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00020-junction a s223:Junction ;
+    rdfs:label "A-9.mixed_air junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00020-junction-cp1,
+        psm:i00020-junction-cp2,
+        psm:i00020-junction-cp3,
+        psm:i00020-junction-cp4 ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "315.0"^^xsd:float ;
+    visu:positionY "390.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00047 a s223:Fan ;
+    rdfs:label "A-9.supply_fan"^^xsd:string ;
+    s223:hasConnectionPoint psm:SupplyFanElectricInCP,
+        psm:i00048,
+        psm:i00049 ;
+    s223:hasProperty psm:SupplyFanStatus ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "825.0"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:HVACSpace4 a s223:DomainSpace ;
+    rdfs:label "HVACSpace4"^^xsd:string ;
+    s223:hasConnectionPoint psm:CorridorInletConnectionPointPO,
+        psm:CorridorOutletConnectionPointB,
+        psm:CorridorOutletConnectionPointOO,
+        psm:InletIntraCorridor4CP ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "625.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+psm:i00025 a s223:HeatingCoil ;
+    rdfs:label "A-9.hot_water_coil"^^xsd:string ;
+    s223:hasConnectionPoint psm:i00026,
+        psm:i00027,
+        psm:i00028,
+        psm:i00029 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "525.0"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:MainBreaker a s223:ElectricityBreaker ;
+    rdfs:label "Main breaker"^^xsd:string ;
+    s223:hasConnectionPoint psm:MainBreakerInletCP,
+        psm:MainBreakerOutCP1,
+        psm:MainBreakerOutCP2,
+        psm:MainBreakerOutCP3,
+        psm:MainBreakerOutCP4,
+        psm:MainBreakerOutCP5 ;
+    visu:onPage visu:page_bSAqhdPW ;
+    visu:positionX "70.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:i00036 a s223:CoolingCoil ;
+    rdfs:label "A-9.chilled_water_coil"^^xsd:string ;
+    s223:hasConnectionPoint psm:ElectricInletCP,
+        psm:i00037,
+        psm:i00038,
+        psm:i00039,
+        psm:i00040 ;
+    visu:onSheet psm:i00001 ;
+    visu:positionX "675.0"^^xsd:float ;
+    visu:positionY "225.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox2 a s223:SingleDuctTerminal ;
+    rdfs:label "VAVBox2"^^xsd:string ;
+    s223:contains psm:VAVBox2HeatingCoil,
+        psm:VAVBox2InletFlowSensor,
+        psm:VAVBox2MotorizedDamper,
+        psm:VAVBox2OutletTemperatureSensor ;
+    s223:hasConnectionPoint psm:VAV2SupplyFluidInlet,
+        psm:VAV2SupplyFluidOutlet,
+        psm:VAVBox2Inlet,
+        psm:VAVBox2Outlet ;
+    visu:positionX "1437.5"^^xsd:float ;
+    visu:positionY "300.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:ElectricCircuit2-junction a s223:Junction ;
+    rdfs:label "Electric Circuit 2 junction"^^xsd:string ;
+    s223:hasConnectionPoint psm:ElectricCircuit2-junction-cp1,
+        psm:ElectricCircuit2-junction-cp2,
+        psm:ElectricCircuit2-junction-cp3,
+        psm:ElectricCircuit2-junction-cp4,
+        psm:ElectricCircuit2-junction-cp5,
+        psm:ElectricCircuit2-junction-cp6,
+        psm:ElectricCircuit2-junction-cp7,
+        psm:ElectricCircuit2-junction-cp8,
+        psm:ElectricCircuit2-junction-cp9 ;
+    s223:hasMedium s223:AC-120VLN-1Ph-60Hz ;
+    visu:onPage visu:page_sAPTVIkh ;
+    visu:positionX "240.0"^^xsd:float ;
+    visu:positionY "240.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+psm:VAVBox1 a s223:SingleDuctTerminal ;
+    rdfs:label "VAVBox1"^^xsd:string ;
+    s223:contains psm:TU1ReheatValve,
+        psm:VAVBox1HeatingCoil,
+        psm:VAVBox1InletFlowSensor,
+        psm:VAVBox1MotorizedDamper,
+        psm:VAVBox1OutletTemperatureSensor ;
+    s223:hasConnectionPoint psm:VAV1BoxSupplyFluidInlet,
+        psm:VAV1BoxSupplyFluidOutlet,
+        psm:VAVBox1Inlet,
+        psm:VAVBox1Outlet ;
+    visu:positionX "2937.5"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+visu:page_bSAqhdPW visu:height 875 ;
+    visu:order 2 ;
+    visu:pageLabel "Electrical" ;
+    visu:width 1000 .
+
+psm:i00001 a s223:AirHandlingUnit ;
+    rdfs:label "AHU"^^xsd:string ;
+    s223:contains psm:InternalAHUElectricJunction,
+        psm:OutsideAirJunction,
+        psm:i00007,
+        psm:i00011,
+        psm:i00016,
+        psm:i00020-junction,
+        psm:i00021,
+        psm:i00025,
+        psm:i00030,
+        psm:i00036,
+        psm:i00041,
+        psm:i00047,
+        psm:i00051,
+        psm:i00055-junction,
+        psm:i00056,
+        psm:i00061 ;
+    s223:hasConnectionPoint psm:AHUChilledWaterInlet,
+        psm:AHUChilledWaterOutlet,
+        psm:AHUElectricityInlet,
+        psm:AHUExhaustOutlet,
+        psm:AHUHotWaterInlet,
+        psm:AHUHotWaterOutlet,
+        psm:AHUOAInlet,
+        psm:AHUReturnInlet,
+        psm:AHUSupplyOutlet ;
+    s223:hasRole s223:Role-OutdoorAirIntake ;
+    visu:positionX "1975.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+visu:page_sAPTVIkh visu:height 900 ;
+    visu:order 3 ;
+    visu:pageLabel "Lighting" ;
+    visu:width 1000 .
+

@@ -146,7 +146,7 @@ chilled-water-coil:
     - template: water-temperature
       args: {"name": "return-water-temp"}
     - template: air-temperature
-      args: {"name": "leaving-air-wetbulb-temp"} # TODO: different template?
+      args: {"name": "leaving-air-wetbulb-temp"}
 
 hot-water-coil:
   body: >

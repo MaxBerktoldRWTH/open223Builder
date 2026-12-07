@@ -1,0 +1,369 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#> a owl:Ontology ;
+    rdfs:label "" ;
+    owl:imports <http://data.ashrae.org/standard223/1.0/model/all> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace> a s223:PhysicalSpace ;
+    rdfs:label "Physicalspace"^^xsd:string ;
+    s223:encloses <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain> ;
+    visu:height "175.0"^^xsd:float ;
+    visu:positionX "100.0"^^xsd:float ;
+    visu:positionY "100.0"^^xsd:float ;
+    visu:width "400.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-flow-sensor> a s223:Sensor ;
+    rdfs:label "Vavwithreheat Discharge Air Flow Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-flow> ;
+    visu:positionX "337.5"^^xsd:float ;
+    visu:positionY "437.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vavwithreheat Discharge Air Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-temp> ;
+    visu:positionX "237.5"^^xsd:float ;
+    visu:positionY "437.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> a s223:Zone ;
+    rdfs:label "Zone"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-co2-concentration>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-temp> .
+
+visu:canvas visu:gridSize 25 ;
+    visu:height 600 ;
+    visu:width 750 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-actuator> a s223:Actuator ;
+    rdfs:label "Vavwithreheat Damper Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "362.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vavwithreheat Damper In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-in> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vavwithreheat Damper Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "37.5"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vavwithreheat Reheat Coil Air Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-return-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vavwithreheat Reheat Coil Return Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-out> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-return-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "662.5"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-supply-water-temp-sensor> a s223:Sensor ;
+    rdfs:label "Vavwithreheat Reheat Coil Supply Water Temp Sensor"^^xsd:string ;
+    s223:hasObservationLocation <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-in> ;
+    s223:observes <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-supply-water-temp> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "512.5"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-actuator> a s223:Actuator ;
+    rdfs:label "Vavwithreheat Reheat Coil Valve Actuator"^^xsd:string ;
+    s223:actuatedByProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-command> ;
+    s223:actuates <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "737.5"^^xsd:float ;
+    visu:positionY "637.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vavwithreheat Reheat Coil Valve Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-position> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vavwithreheat Reheat Coil Valve Position"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-co2-concentration> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Zone Co2 Concentration" ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PPM> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Zone Temp" ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-in> a s223:InletConnectionPoint ;
+    rdfs:label "Physicalspace Hvac Domain In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#vav-supply-to-room-connection> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Vavwithreheat Damper Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-12.5"^^xsd:float ;
+    visu:positionY "-25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-flow> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vavwithreheat Discharge Air Flow"^^xsd:string ;
+    s223:hasAspect s223:Role-Discharge ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:VolumeFlowRate ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/FT3-PER-MIN> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vavwithreheat Discharge Air Temp"^^xsd:string ;
+    s223:hasAspect s223:Role-Discharge ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-duct-after-damper> a s223:Connection ;
+    rdfs:label "Vavwithreheat Duct After Damper"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vavwithreheat Hot Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:relativeX "0.3333333333333333"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vavwithreheat Hot Water Out"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-pipe-hot-water-return-before-valve> a s223:Connection ;
+    rdfs:label "Vavwithreheat Pipe Hot Water Return Before Valve"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-out> ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vavwithreheat Reheat Coil Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-duct-after-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-return-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vavwithreheat Reheat Coil Return Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "100.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-supply-water-temp> a s223:QuantifiableObservableProperty ;
+    rdfs:label "Vavwithreheat Reheat Coil Supply Water Temp"^^xsd:string ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "-25.0"^^xsd:float ;
+    visu:positionY "100.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-command> a s223:QuantifiableActuatableProperty ;
+    rdfs:label "Vavwithreheat Reheat Coil Valve Command"^^xsd:string ;
+    s223:hasAspect s223:Binary-Position ;
+    visu:identifier ""^^xsd:string ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vavwithreheat Reheat Coil Valve In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vavwithreheat Reheat Coil Water In"^^xsd:string ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil> ;
+    s223:mapsTo <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in> ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#room-return-to-vav-connection> a s223:Connection ;
+    rdfs:label "Room Return To Vav Connection"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-in> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "v 475"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#vav-supply-to-room-connection> a s223:Connection ;
+    rdfs:label "Vav Supply To Room Connection"^^xsd:string ;
+    s223:connectsAt <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-out> ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeBends "v 125"^^xsd:string ;
+    visu:routeSource <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-out> .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Physicalspace Hvac Domain Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#room-return-to-vav-connection> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vavwithreheat Damper Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-duct-after-damper> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain> a s223:DomainSpace ;
+    rdfs:label "Physicalspace Hvac Domain"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#PhysicalSpace-hvac-domain-out> ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "75.0"^^xsd:float ;
+    visu:positionX "200.0"^^xsd:float ;
+    visu:positionY "150.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-in> a s223:InletConnectionPoint ;
+    rdfs:label "Vavwithreheat Air In"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#room-return-to-vav-connection> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper> a s223:Damper ;
+    rdfs:label "Vavwithreheat Damper"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "425.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve> a s223:Valve ;
+    rdfs:label "Vavwithreheat Reheat Coil Valve"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-command>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-position> ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "675.0"^^xsd:float ;
+    visu:positionY "625.0"^^xsd:float ;
+    visu:rotation 90.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vavwithreheat Reheat Coil Water Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-pipe-hot-water-return-before-valve> ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil> ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-out> a s223:OutletConnectionPoint ;
+    rdfs:label "Vavwithreheat Air Out"^^xsd:string ;
+    s223:connectsThrough <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#vav-supply-to-room-connection> ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-flow>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-discharge-air-temp> ;
+    s223:isConnectionPointOf <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil> a s223:HeatingCoil ;
+    rdfs:label "Vavwithreheat Reheat Coil"^^xsd:string ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-water-out> ;
+    s223:hasProperty <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-return-water-temp>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-supply-water-temp> ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onSheet <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat> a s223:SingleDuctTerminal ;
+    rdfs:label "Vavwithreheat"^^xsd:string ;
+    s223:contains <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-actuator>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-return-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-supply-water-temp-sensor>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-actuator> ;
+    s223:hasConnectionPoint <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-air-out>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in>,
+        <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> ;
+    visu:positionX "287.5"^^xsd:float ;
+    visu:positionY "350.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
