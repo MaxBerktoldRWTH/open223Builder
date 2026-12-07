@@ -412,6 +412,208 @@ svg_library.update({
     """,
 })
 
+
+# --- Additional symbols (common 223P equipment that had no symbol of its own) ---
+# Conventions: white fill, black 1 px stroke, sizes in multiples of 25 px; flow from left (inlets)
+# to right (outlets) so the ports derived from the 223P shapes (catalog.default_ports) fit the drawing.
+def _box_letter_svg(text: str, size: int = 25) -> str:
+    """Square with a letter: room devices with a setpoint (thermostat, humidistat), unlike round sensors."""
+    font = 15 if len(text) == 1 else 10
+    c = size / 2
+    return f"""
+        <svg width="{size}" height="{size}" version="1.1" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="{size - 1}" height="{size - 1}" rx="3" fill="white" stroke="black"/>
+          <text x="{c}" y="{c + font * 0.36}" style="font-size:{font}px;font-family:Arial;text-anchor:middle">{text}</text>
+        </svg>
+    """
+
+
+def _letter_sensor_svg_small(text: str) -> str:
+    """Round sensor symbol with two letters."""
+    return f"""
+        <svg width="25" height="25" version="1.1" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12.5" cy="12.5" r="12" fill="white" stroke="black"/>
+          <text x="12.5" y="16.5" style="font-size:11px;font-family:Arial;text-anchor:middle">{text}</text>
+        </svg>
+    """
+
+
+svg_library.update({
+    # sensors: letter in a circle (subclasses inherit via resolve_svg)
+    S223.OccupancySensor: _letter_sensor_svg("O"),
+    S223.LightSensor: _letter_sensor_svg("L"),
+    S223.ParticulateSensor: _letter_sensor_svg_small("PM"),
+    S223.ElectricCurrentSensor: _letter_sensor_svg("I"),
+    S223.VoltageSensor: _letter_sensor_svg("V"),
+    # room devices / controls
+    S223.Thermostat: _box_letter_svg("T"),
+    S223.Humidistat: _box_letter_svg("H"),
+    S223.Controller: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,12.5 L 49.5,12.5" stroke="black" stroke-width="1"/>
+          <circle cx="7" cy="6.5" r="2" fill="#4caf50" stroke="none"/>
+          <text x="25" y="35" style="font-size:12px;font-family:Arial;text-anchor:middle">DDC</text>
+        </svg>
+    """,
+    S223.Actuator: """
+        <svg width="25" height="25" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="24" height="16" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 12.5,16.5 L 12.5,25" stroke="black" stroke-width="1"/>
+          <text x="12.5" y="13" style="font-size:12px;font-family:Arial;text-anchor:middle">M</text>
+        </svg>
+    """,
+    # hydronic / air side
+    S223.Coil: """
+        <svg width="50" height="100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="99" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 25,5 L 40,15 L 10,30 L 40,45 L 10,60 L 40,75 L 10,90 L 25,95" fill="none" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.HydronicHeatExchanger: """
+        <svg width="50" height="75" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="74" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,25 L 8,25 L 14,18 L 22,32 L 30,18 L 38,32 L 42,25 L 49.5,25" fill="none" stroke="#d74542" stroke-width="1.5"/>
+          <path d="M 0.5,50 L 8,50 L 14,43 L 22,57 L 30,43 L 38,57 L 42,50 L 49.5,50" fill="none" stroke="#2596be" stroke-width="1.5"/>
+          <path d="M 4,37.5 L 46,37.5" stroke="black" stroke-width="1" stroke-dasharray="3,2"/>
+        </svg>
+    """,
+    S223.Compressor: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="24.5" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 3,14 L 48,21 M 3,36 L 48,29" fill="none" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.Furnace: """
+        <svg width="50" height="75" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="74" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 8,20 Q 14,14 20,20 T 32,20 T 44,20" fill="none" stroke="black" stroke-width="1"/>
+          <path d="M 25,66 C 15,63 14,53 21,44 C 21,51 24,53 25,53 C 25,47 28,42 29,37 C 36,45 38,56 33,62 C 31,65 28,66 25,66 Z"
+                fill="#d74542" stroke="black" stroke-width="0.5"/>
+        </svg>
+    """,
+    S223.Humidifier: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 8,10 L 42,10" stroke="#2596be" stroke-width="2"/>
+          <path d="M 13,18 C 9,26 9,31 13,31 C 17,31 17,26 13,18 Z M 25,26 C 21,34 21,39 25,39 C 29,39 29,34 25,26 Z M 37,18 C 33,26 33,31 37,31 C 41,31 41,26 37,18 Z"
+                fill="#2596be" stroke="none"/>
+        </svg>
+    """,
+    S223.FanCoilUnit: """
+        <svg width="100" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="99" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <circle cx="25" cy="25" r="16" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 15,13 L 40,19 M 15,37 L 40,31" stroke="black" stroke-width="1"/>
+          <rect x="55" y="7" width="35" height="36" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 90,7 L 55,43" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.FanPoweredTerminal: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 22,10 L 0.5,20 M 22,40 L 0.5,30" stroke="black" stroke-width="1"/>
+          <circle cx="36" cy="25" r="10" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 30,17 L 45,21 M 30,33 L 45,29" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.ChilledBeam: """
+        <svg width="100" height="25" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="99" height="24" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,12.5 L 10,12.5 L 15,5 L 25,20 L 35,5 L 45,20 L 55,5 L 65,20 L 75,5 L 85,20 L 90,12.5 L 99.5,12.5"
+                fill="none" stroke="#4142e5" stroke-width="1.5"/>
+        </svg>
+    """,
+    S223.RadiantHeater: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="20" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 5,8 L 15,14 L 5,20 L 15,26 L 5,32 L 15,38 L 5,44" fill="none" stroke="#d74542" stroke-width="1.5"/>
+          <path d="M 26,12 Q 30,8 34,12 T 42,12 T 49,12 M 26,25 Q 30,21 34,25 T 42,25 T 49,25 M 26,38 Q 30,34 34,38 T 42,38 T 49,38"
+                fill="none" stroke="#d74542" stroke-width="1"/>
+        </svg>
+    """,
+    S223.ThermalEnergyStorageUnit: """
+        <svg width="50" height="100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="99" rx="15" ry="15" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 6,25 L 44,25" stroke="#d74542" stroke-width="2"/>
+          <path d="M 6,50 L 44,50" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
+          <path d="M 6,75 L 44,75" stroke="#2596be" stroke-width="2"/>
+        </svg>
+    """,
+    # renewables / electrical
+    S223.SolarThermalCollector: """
+        <svg width="75" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="74" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,37.5 L 10,37.5 L 10,8 L 20,8 L 20,42 L 30,42 L 30,8 L 40,8 L 40,42 L 50,42 L 50,8 L 60,8 L 60,42 L 66,42 L 66,12.5 L 74.5,12.5"
+                fill="none" stroke="#d74542" stroke-width="1.5"/>
+        </svg>
+    """,
+    S223.PhotovoltaicModule: """
+        <svg width="75" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="74" height="49" fill="#e8eef8" stroke="black" stroke-width="1"/>
+          <path d="M 19,0.5 L 19,49.5 M 37.5,0.5 L 37.5,49.5 M 56,0.5 L 56,49.5 M 0.5,25 L 74.5,25" stroke="#4142e5" stroke-width="1"/>
+          <path d="M 0.5,49.5 L 74.5,0.5" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.Battery: """
+        <svg width="50" height="25" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="43" height="24" fill="white" stroke="black" stroke-width="1"/>
+          <rect x="43.5" y="8" width="6" height="9" fill="black" stroke="black" stroke-width="1"/>
+          <path d="M 8,12.5 L 16,12.5 M 12,8.5 L 12,16.5 M 28,12.5 L 36,12.5" stroke="black" stroke-width="1.5"/>
+        </svg>
+    """,
+    S223.Motor: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="24.5" fill="white" stroke="black" stroke-width="1"/>
+          <text x="25" y="30" style="font-size:20px;font-family:Arial;text-anchor:middle">M</text>
+          <path d="M 18,38 Q 21.5,34 25,38 T 32,38" fill="none" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.VariableFrequencyDrive: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 0.5,49.5 L 49.5,0.5" stroke="black" stroke-width="1"/>
+          <path d="M 6,14 Q 10,7 14,14 T 22,14" fill="none" stroke="black" stroke-width="1"/>
+          <path d="M 28,37 Q 32,30 36,37 T 44,37" fill="none" stroke="black" stroke-width="1"/>
+          <path d="M 28,44 L 44,30 M 44,30 L 39,31 M 44,30 L 43,35" fill="none" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    S223.ElectricityMeter: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <rect x="8" y="8" width="34" height="13" fill="white" stroke="black" stroke-width="1"/>
+          <text x="25" y="38" style="font-size:12px;font-family:Arial;text-anchor:middle">kWh</text>
+        </svg>
+    """,
+    S223.Luminaire: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="24.5" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 7.7,7.7 L 42.3,42.3 M 42.3,7.7 L 7.7,42.3" stroke="black" stroke-width="1"/>
+        </svg>
+    """,
+    # building envelope
+    S223.Window: """
+        <svg width="25" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="24" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 10,0.5 L 10,49.5 M 15,0.5 L 15,49.5" stroke="#2596be" stroke-width="1"/>
+        </svg>
+    """,
+    S223.Door: """
+        <svg width="25" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="24" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <rect x="4" y="4" width="17" height="45.5" fill="white" stroke="black" stroke-width="1"/>
+          <circle cx="17" cy="27" r="1.5" fill="black" stroke="none"/>
+        </svg>
+    """,
+    S223.WindowShade: """
+        <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="49" height="49" fill="white" stroke="black" stroke-width="1"/>
+          <path d="M 4,10 L 46,10 M 4,18 L 46,18 M 4,26 L 46,26 M 4,34 L 46,34 M 4,42 L 46,42" stroke="black" stroke-width="2"/>
+          <path d="M 42,4 L 42,46" stroke="#808080" stroke-width="0.75"/>
+        </svg>
+    """,
+})
+
 connectable_library = {
     'Connectable': {
         'Equipment': {
@@ -538,6 +740,50 @@ port_library = {
         {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 0.25)},
         {'type_uri': S223.InletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 0.75)},
     ],
+    # symbols where the ports derived from the 223P shapes (left/right/bottom) would not fit the drawing
+    S223.FanCoilUnit: [  # air through, coil water connections below the coil block
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (0, 0.5)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (1, 0.5)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0.6, 1)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0.85, 1)},
+    ],
+    S223.HydronicHeatExchanger: [  # heating case: primary (red line) top, secondary (blue line) bottom
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (0, 1 / 3)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (1, 1 / 3)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0, 2 / 3)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 2 / 3)},
+    ],
+    S223.Humidifier: [
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (0, 0.5)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (1, 0.5)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0.5, 1)},
+    ],
+    S223.ThermalEnergyStorageUnit: [  # buffer tank: charging loop left, discharging loop right
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (0, 0.25)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0, 0.75)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 0.25)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (1, 0.75)},
+    ],
+    S223.SolarThermalCollector: [
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['EM-Light'], 'position': (0.5, 0)},
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Fluid-Water'], 'position': (0, 0.75)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Water-HotWater'], 'position': (1, 0.25)},
+    ],
+    S223.PhotovoltaicModule: [
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['EM-Light'], 'position': (0.5, 0)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['Electricity-DC'], 'position': (1, 0.5)},
+    ],
+    S223.Battery: [
+        {'type_uri': S223.BidirectionalConnectionPoint, 'medium': S223['Electricity-DC'], 'position': (1, 0.5)},
+    ],
+    S223.Luminaire: [
+        {'type_uri': S223.InletConnectionPoint, 'medium': S223['Electricity-AC'], 'position': (0.5, 0)},
+        {'type_uri': S223.OutletConnectionPoint, 'medium': S223['EM-Light'], 'position': (0.5, 1)},
+    ],
+    S223.Door: [  # one side per room
+        {'type_uri': S223.BidirectionalConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (0, 0.5)},
+        {'type_uri': S223.BidirectionalConnectionPoint, 'medium': S223['Fluid-Air'], 'position': (1, 0.5)},
+    ],
 }
 
 connection_point_library: dict = {
@@ -597,6 +843,12 @@ medium_library = {
         'width': 2,
         'connection_type': S223.Conductor,
     },
+    S223['Electricity-DC']: {
+        'color': (240, 190, 40),
+        'size': 5,
+        'width': 2,
+        'connection_type': S223.Conductor,
+    },
     S223['Constituent-Electricity']: {
         'color': (240, 190, 40),
         'size': 5,
@@ -610,6 +862,48 @@ medium_library = {
         'connection_type': S223.Connection,
     },
 }
+
+# Pipes and ducts with s223:hasRole Role-Supply / Role-Return get a role color instead of the
+# medium color, so supply and return lines can be told apart. Key: (network, role); network is
+# 'water' (pipe / Fluid-Water and its kinds) or 'air' (duct / Fluid-Air and its kinds).
+role_color_library = {
+    ('water', S223['Role-Supply']): (215, 40, 40),    # red
+    ('water', S223['Role-Return']): (40, 90, 215),    # blue
+    ('air', S223['Role-Supply']): (40, 165, 75),      # green
+    ('air', S223['Role-Return']): (235, 125, 20),     # orange
+}
+
+
+def connection_network(medium, type_uri):
+    """'water', 'air' or None: the medium decides, else the connection class (Pipe / Duct)."""
+    from open223Builder.ontology.media import medium_ancestors
+    ancestors = medium_ancestors(medium)
+    if 'Fluid-Water' in ancestors:
+        return 'water'
+    if 'Fluid-Air' in ancestors:
+        return 'air'
+    if type_uri == S223.Pipe:
+        return 'water'
+    if type_uri == S223.Duct:
+        return 'air'
+    return None
+
+
+def role_color(medium, type_uri, role):
+    """RGB for a supply/return pipe or duct, else None."""
+    if role is None or type_uri not in (S223.Pipe, S223.Duct):
+        return None
+    return role_color_library.get((connection_network(medium, type_uri), role))
+
+
+def connection_color(medium, type_uri, role=None) -> tuple:
+    """RGB of a connection: role color for supply/return pipes and ducts, else the medium color."""
+    color = role_color(medium, type_uri, role)
+    if color is not None:
+        return color
+    entry = medium_library.get(medium) or medium_library[None]
+    return entry.get('color') or (200, 200, 200)
+
 
 qudt_units = {
     "Degree Celsius": QUDTU.DEG_C,

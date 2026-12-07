@@ -1,0 +1,264 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix ref: <https://brickschema.org/schema/Brick/ref#> .
+@prefix conv: <http://example.org/open223builder/conventions#> .
+
+# Modeling conventions for ACD (template application), 223 versions of acd_old/shapes/model
+# (spec F8, documentation/IFC_HVAC_IMPORT_SPEC.md). Conventions that depend on the design intent
+# (room heater / sensor / ventilation / CO2 coverage) are not included yet.
+#
+# Requirements on the data (provided by open223Builder's validator, validation.py):
+# * s223:connectedTo / s223:connected and conv:feeds (connectedTo without edges out of a DomainSpace)
+#   are inferred before validation from the relations the builder
+#   saves (outlet -> connection -> inlet; bidirectional points count in both directions;
+#   a container's port that an inner point maps to counts as the inner part's port, so paths run
+#   through the parts of an AHU – shapes start at `?ahu s223:contains* ?part`).
+# * the rdfs:subClassOf hierarchy of 223P and Brick is added to the data graph, so that sh:class /
+#   sh:targetClass also match subclasses (e.g. brick:Valve_Position_Command is a brick:Valve_Command).
+# * data points are properties of the equipment or of its connection points (s223:hasProperty), typed
+#   with a Brick point class.
+#
+# Mapping of the ACD (ifcOWL) shapes:
+#   duct_connectivity 1-2, 4  -> conv:AhuSuppliesTerminalShape, conv:TerminalFedByOneAhuShape
+#   duct_connectivity 3       -> conv:TerminalServesOneRoomShape (rooms reached downstream along conv:feeds;
+#                                dampers are not checked: 223 has no supply/exhaust marker for them)
+#   flow_direction            -> conv:FlowDirectionShape (pumps and valves; 223 has no PredefinedType,
+#                                so isolating valves are included – severity Warning)
+#   points_check 1 (max 1)    -> conv:SpaceSetpointMaxCountShape (on DomainSpaces)
+#   points_check 2-4          -> conv:TerminalUnitPointsShape, conv:ModulatingValvePointsShape,
+#                                conv:PumpPointsShape (Brick 1.4 has no Run_Command: Start_Stop_Command)
+#   points_check 5            -> conv:PointExternalReferenceShape
+# The 223P shapes already cover connection points, s223:cnx and inlet/outlet consistency.
+# Paths use conv:feeds+ (directed, stops at rooms) – never s223:connected+ (cycles through rooms explode).
+
+conv:prefixes
+    a owl:Ontology ;
+    sh:declare [ sh:prefix "s223" ; sh:namespace "http://data.ashrae.org/standard223#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "conv" ; sh:namespace "http://example.org/open223builder/conventions#"^^xsd:anyURI ] .
+
+# --- duct connectivity --------------------------------------------------------------------------
+
+conv:AhuSuppliesTerminalShape
+    a sh:NodeShape ;
+    sh:targetClass s223:AirHandlingUnit ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Convention: an air handling unit must supply at least one terminal unit (directed connection path from the AHU)." ;
+        sh:prefixes conv:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this s223:contains* ?part . ?part conv:feeds+ ?t . ?t a/rdfs:subClassOf* s223:TerminalUnit . }
+            }
+        """ ;
+    ] .
+
+# A supply terminal unit is one that feeds a room (conv:feeds+ reaches a DomainSpace).
+conv:TerminalFedByOneAhuShape
+    a sh:NodeShape ;
+    sh:targetClass s223:TerminalUnit ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Convention: a supply terminal unit must be supplied by exactly one air handling unit ({?value})." ;
+        sh:prefixes conv:prefixes ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+                FILTER EXISTS { $this conv:feeds+ ?ds . ?ds a s223:DomainSpace . }
+                {
+                    FILTER NOT EXISTS { ?ahu a/rdfs:subClassOf* s223:AirHandlingUnit ; s223:contains* ?part . ?part conv:feeds+ $this . }
+                    BIND("no air handling unit upstream" AS ?value)
+                }
+                UNION
+                {
+                    ?a1 a/rdfs:subClassOf* s223:AirHandlingUnit ; s223:contains* ?p1 . ?p1 conv:feeds+ $this .
+                    ?a2 a/rdfs:subClassOf* s223:AirHandlingUnit ; s223:contains* ?p2 . ?p2 conv:feeds+ $this .
+                    FILTER(STR(?a1) < STR(?a2))
+                    BIND("several air handling units upstream" AS ?value)
+                }
+            }
+        """ ;
+    ] .
+
+# Rooms served = rooms whose DomainSpace is reached along conv:feeds+ (directly or through air terminals).
+conv:TerminalServesOneRoomShape
+    a sh:NodeShape ;
+    sh:targetClass s223:TerminalUnit ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Convention: a terminal unit must serve exactly one room ({?value})." ;
+        sh:prefixes conv:prefixes ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+                {
+                    FILTER NOT EXISTS { $this conv:feeds+ ?ds . ?ds a s223:DomainSpace . }
+                    FILTER NOT EXISTS { ?ds2 a s223:DomainSpace ; s223:connectedTo $this . }
+                    BIND("it serves no domain space" AS ?value)
+                }
+                UNION
+                {
+                    $this conv:feeds+ ?d1 , ?d2 .
+                    ?d1 a s223:DomainSpace . ?d2 a s223:DomainSpace .
+                    ?r1 s223:encloses ?d1 . ?r2 s223:encloses ?d2 .
+                    FILTER(STR(?r1) < STR(?r2))
+                    FILTER NOT EXISTS { ?r1 s223:encloses ?d2 }
+                    BIND(CONCAT("it serves several rooms, e.g. ", STR(?r1), " and ", STR(?r2)) AS ?value)
+                }
+            }
+        """ ;
+    ] .
+
+# --- flow direction -----------------------------------------------------------------------------
+
+conv:FlowDirectionShape
+    a sh:NodeShape ;
+    sh:targetClass s223:Pump , s223:Valve ;
+    sh:severity sh:Warning ;
+    sh:message "Convention: pumps and valves need a directed upstream and downstream connection (inlet and outlet connected)." ;
+    sh:property [ sh:path s223:connectedTo ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "Convention: pumps and valves need a directed downstream connection (outlet connected)." ] ;
+    sh:property [ sh:path [ sh:inversePath s223:connectedTo ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "Convention: pumps and valves need a directed upstream connection (inlet connected)." ] .
+
+# --- data points (ACD templates) ----------------------------------------------------------------
+
+conv:SpaceSetpointMaxCountShape
+    a sh:NodeShape ;
+    sh:targetClass s223:DomainSpace ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path s223:hasProperty ;
+        sh:qualifiedValueShape [ sh:class brick:Min_Air_Temperature_Setpoint ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention: a domain space has at most one brick:Min_Air_Temperature_Setpoint." ;
+    ] ;
+    sh:property [
+        sh:path s223:hasProperty ;
+        sh:qualifiedValueShape [ sh:class brick:Max_Air_Temperature_Setpoint ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention: a domain space has at most one brick:Max_Air_Temperature_Setpoint." ;
+    ] ;
+    sh:property [
+        sh:path s223:hasProperty ;
+        sh:qualifiedValueShape [ sh:class brick:CO2_Setpoint ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention: a domain space has at most one brick:CO2_Setpoint." ;
+    ] .
+
+conv:PumpPointsShape
+    a sh:NodeShape ;
+    sh:targetClass s223:Pump ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+        sh:qualifiedValueShape [ sh:class brick:Start_Stop_Command ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention (ACD pump template): exactly one run command (brick:Start_Stop_Command)." ;
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+        sh:qualifiedValueShape [ sh:class brick:Run_Status ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention (ACD pump template): exactly one brick:Run_Status." ;
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+        sh:qualifiedValueShape [ sh:class brick:Speed_Command ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention (ACD pump template): exactly one brick:Speed_Command." ;
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+        sh:qualifiedValueShape [ sh:class brick:Speed_Sensor ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention (ACD pump template): exactly one brick:Speed_Sensor." ;
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+        sh:qualifiedValueShape [ sh:class brick:Power_Sensor ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention (ACD pump template): exactly one brick:Power_Sensor." ;
+    ] .
+
+# Modulating valve = a valve with at least one actuatable data point (223 has no PredefinedType)
+conv:ModulatingValvePointsShape
+    a sh:NodeShape ;
+    sh:targetClass s223:Valve ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Convention (ACD valve template): a controlled valve needs exactly one valve command and one brick:Valve_Position_Sensor ({?value})." ;
+        sh:prefixes conv:prefixes ;
+        sh:select """
+            PREFIX brick: <https://brickschema.org/schema/Brick#>
+            SELECT $this ?value WHERE {
+                FILTER EXISTS {
+                    $this (s223:hasProperty|s223:hasConnectionPoint/s223:hasProperty) ?a .
+                    ?a a ?t . ?t rdfs:subClassOf* s223:ActuatableProperty .
+                }
+                {
+                    SELECT $this (COUNT(DISTINCT ?c) AS ?commands) WHERE {
+                        OPTIONAL { $this (s223:hasProperty|s223:hasConnectionPoint/s223:hasProperty) ?c .
+                                   ?c a/rdfs:subClassOf* brick:Valve_Command . }
+                    } GROUP BY $this
+                }
+                {
+                    SELECT $this (COUNT(DISTINCT ?s) AS ?sensors) WHERE {
+                        OPTIONAL { $this (s223:hasProperty|s223:hasConnectionPoint/s223:hasProperty) ?s .
+                                   ?s a/rdfs:subClassOf* brick:Valve_Position_Sensor . }
+                    } GROUP BY $this
+                }
+                FILTER(?commands != 1 || ?sensors != 1)
+                BIND(CONCAT(STR(?commands), " command(s), ", STR(?sensors), " position sensor(s)") AS ?value)
+            }
+        """ ;
+    ] .
+
+conv:TerminalUnitPointsShape
+    a sh:NodeShape ;
+    sh:targetClass s223:TerminalUnit ;
+    sh:severity sh:Warning ;
+    sh:message "Convention (ACD terminal box template): exactly one brick:Damper_Position_Command, or one brick:Air_Flow_Sensor and one brick:Air_Flow_Setpoint (constant flow)." ;
+    sh:or (
+        [
+            sh:property [
+                sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+                sh:qualifiedValueShape [ sh:class brick:Air_Flow_Sensor ] ;
+                sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+            ] ;
+            sh:property [
+                sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+                sh:qualifiedValueShape [ sh:class brick:Air_Flow_Setpoint ] ;
+                sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+            ] ;
+        ]
+        [
+            sh:property [
+                sh:path [ sh:alternativePath ( s223:hasProperty ( s223:hasConnectionPoint s223:hasProperty ) ) ] ;
+                sh:qualifiedValueShape [ sh:class brick:Damper_Position_Command ] ;
+                sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+            ] ;
+        ]
+    ) .
+
+conv:PointExternalReferenceShape
+    a sh:NodeShape ;
+    sh:targetClass brick:Point ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path ref:hasExternalReference ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Convention: every data point with a Brick class needs an external reference (BACnet)." ;
+    ] .

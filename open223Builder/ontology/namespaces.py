@@ -11,6 +11,7 @@ BLDG = Namespace("http://example.org/building#")
 QUDT = Namespace("http://qudt.org/schema/qudt/")
 QUDTQK = Namespace("http://qudt.org/vocab/quantitykind/")
 QUDTU = Namespace("http://qudt.org/vocab/unit/")
+BRICK = Namespace("https://brickschema.org/schema/Brick#")
 
 
 __all__ = [
@@ -36,6 +37,7 @@ bindings = {
     QUDT: "qudt",
     QUDTQK: "qudtqk",
     QUDTU: "qudtu",
+    BRICK: "brick",
 }
 
 
@@ -132,16 +134,36 @@ class VISU(DefinedNamespace):
 
     relativeX: URIRef  # The relative x-axis of a connection point.
     relativeY: URIRef  # The relative y-axis of a connection point.
+    portSide: URIRef  # Connection point without relativeX/Y: side hint "l"/"r"/"t"/"b" (open223-ifc layout; read only, not saved).
 
     offsetX: URIRef  # The offset x-axis of a property.
     offsetY: URIRef  # The offset y-axis of a property.
     identifier: URIRef  # The identifier of a property.
 
-    width: URIRef  # The width of a domain space or physical space.
-    height: URIRef  # The height of a domain space or physical space.
+    width: URIRef  # The width of a domain space or physical space (equipment: nominal box of an imported layout, re-centred on load).
+    height: URIRef  # The height of a domain space or physical space (equipment: see width).
 
     routing: URIRef  # Routing style of a connection ("orthogonal" or "straight").
-    routeMid: URIRef  # Scene coordinate of the movable middle segment of an orthogonal connection.
+    routeMid: URIRef  # Older files: coordinate of the single movable middle segment (read only).
+    routeBends: URIRef  # Manual orthogonal route: "v|h c1 c2 ..." = orientation of the first inner segment, then the coordinate of each inner segment (alternating x / y).
+    routeSource: URIRef  # Connection point the route starts at (routeMid and property anchors depend on it).
+
+    onSheet: URIRef  # Equipment whose interior sheet the item is drawn on; positions are then relative to it.
+    hidden: URIRef  # true: element is only in the model / space tree, not drawn on the canvas.
+    outline: URIRef  # PhysicalSpace drawn as a polygon: "x1 y1 x2 y2 ..." as fractions (0..1) of its width/height.
+
+    canvas: URIRef  # Subject holding the canvas settings of the diagram (width, height, gridSize).
+    gridSize: URIRef  # Grid spacing of the diagram.
+    instanceFile: URIRef  # On visu:canvas: instance data file validated with the model (path relative to the model file).
+    anchor: URIRef  # Property of a connection: position along the route (0..1); positionX/Y are the offset.
+    template: URIRef  # Property created from a datapoint template: "<template id>/<datapoint key>" (BACtwin).
+
+    # diagram pages (app/pages.py)
+    pageLabel: URIRef  # Name of a diagram page (subject: the page, e.g. visu:page_ab12).
+    order: URIRef  # Position of a page among the tabs.
+    mainPage: URIRef  # true on the first page (the former main diagram, coordinates unchanged).
+    onPage: URIRef  # Page an item (or a representation) is drawn on; its positions are relative to the page.
+    representation: URIRef  # Further drawing of an element on another page (blank node with onPage, position …).
 
 
 if __name__ == "__main__":

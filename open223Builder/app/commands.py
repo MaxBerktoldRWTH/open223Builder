@@ -2,9 +2,7 @@ from typing import Union
 
 from open223Builder.ontology.namespaces import S223
 
-from PyQt5.QtCore import (
-    Qt, QPointF, QByteArray, QMimeData, QPoint, QTimer, QRectF, QRect
-)
+from PySide6.QtCore import Qt, QPointF, QByteArray, QMimeData, QPoint, QTimer, QRectF, QRect
 
 
 class Command:
@@ -111,107 +109,30 @@ class AddItemCommand(Command):
 
 
 class AddContainedItemCommand(Command):
-    def __init__(
-            self,
-            container: Union['PhysicalSpace', 'ConnectableItem'],
-            contained: Union['PhysicalSpace', 'ConnectableItem'],
-    ):
+    """s223:contains (PhysicalSpace -> PhysicalSpace, Equipment -> Equipment). Only the relation, no re-parenting."""
+
+    def __init__(self, container, contained):
         self.container = container
         self.contained = contained
-        self.previous_parent = contained.parentItem()
-
-        self.original_scene_pos_before_parenting = None
-        if contained.scene():
-            self.original_scene_pos_before_parenting = contained.scenePos()
 
     def _execute(self):
-
-        if self.contained.scene() and self.original_scene_pos_before_parenting is None:
-            self.original_scene_pos_before_parenting = self.contained.scenePos()
-
-        success = self.container.add_item(self.contained)
-
-        if success and self.contained.scene():
-            for item in self.contained.scene().items():
-                if hasattr(item, "update_bounding_rect") and self.contained in item.members:
-                    QTimer.singleShot(0, item.update_bounding_rect)
+        self.container.add_item(self.contained)
 
     def _undo(self):
-
-        pos_in_container = self.contained.pos()
-
-        current_scene_pos = self.container.mapToScene(pos_in_container)
-
-        removed = self.container.remove_item(self.contained)
-
-        if removed:
-
-            if self.contained.scene() and self.contained not in self.contained.scene().items():
-                self.contained.scene().addItem(self.contained)
-
-            if self.previous_parent and self.previous_parent != self.container:
-
-                pos_in_original_parent = self.previous_parent.mapFromScene(current_scene_pos)
-                self.contained.setParentItem(self.previous_parent)
-                self.contained.setPos(pos_in_original_parent)
-
-                if hasattr(self.previous_parent, 'add_item'):
-                    self.previous_parent.add_item(self.contained)
-
-            elif self.contained.scene():
-
-                if not self.contained.parentItem():
-                    self.contained.setPos(current_scene_pos)
-
-            if self.contained.scene():
-                for item in self.contained.scene().items():
-                    if hasattr(item, "update_bounding_rect") and self.contained in item.members:
-                        QTimer.singleShot(0, item.update_bounding_rect)
+        self.container.remove_item(self.contained)
 
 
 class RemoveContainedItemCommand(Command):
-    def __init__(self, container, contained):
 
+    def __init__(self, container, contained):
         self.container = container
         self.contained = contained
-        self.previous_parent = contained.parentItem()
-        self.original_scene_pos = None
 
     def _execute(self):
-
-        pos_in_container = self.contained.pos()
-
-        self.original_scene_pos = self.container.mapToScene(pos_in_container)
-
-        removed = self.container.remove_item(self.contained)
-
-        if removed and self.contained.scene():
-
-            self.contained.setPos(self.original_scene_pos)
-
-            if self.contained not in self.contained.scene().items():
-                self.contained.scene().addItem(self.contained)
-
-            for item in self.contained.scene().items():
-                if hasattr(item, 'update_bounding_rect') and self.contained in item.members:
-                    QTimer.singleShot(0, item.update_bounding_rect)
+        self.container.remove_item(self.contained)
 
     def _undo(self):
-
-        current_scene_pos = self.contained.scenePos() if self.contained.scene() else QPointF(0, 0)
-
-        added = self.container.add_item(self.contained)
-
-        if added:
-
-            new_relative_pos = self.container.mapFromScene(current_scene_pos)
-
-            self.contained.setPos(new_relative_pos)
-
-            if self.contained.scene():
-                for item in self.contained.scene().items():
-                    if hasattr(item, 'update_bounding_rect') and self.contained in item.members:
-                        QTimer.singleShot(0, item.update_bounding_rect)
+        self.container.add_item(self.contained)
 
 
 class RemoveItemCommand(Command):
@@ -254,13 +175,17 @@ class RemoveItemCommand(Command):
         self.all_cps = self.cps_selected | self.cps_implicit
         self.all_props = self.props_selected | self.props_implicit_from_connectable | self.props_implicit_from_cp
         self.all_conns = self.conns_selected | self.conns_implicit
+        for conn in self.all_conns:                     # properties on pipes/ducts go along
+            self.all_props.update(getattr(conn, 'properties', []))
         self.all_systems = self.systems_selected
 
         self.connection_details = {conn: {'source': conn.source, 'target': conn.target}
                                    for conn in self.all_conns}
         self.property_details = {prop: {'parent': prop.parent_item}
                                  for prop in self.all_props}
-        self.cp_details = {cp: {'parent': cp.connectable}
+        self.cp_details = {cp: {'parent': cp.connectable,
+                                'index': (cp.connectable.connection_points.index(cp)
+                                          if cp in getattr(cp.connectable, 'connection_points', []) else None)}
                            for cp in self.all_cps}
         self.system_members = {sys: list(sys.members) for sys in self.all_systems}
 
@@ -300,15 +225,19 @@ class RemoveItemCommand(Command):
             if item.scene() is None and parent_connectable and parent_connectable.scene():
                 item.setParentItem(parent_connectable)
                 parent_connectable.add_connection_point(item)
-                self.scene.addItem(item)
+                if item.scene() is None:
+                    self.scene.addItem(item)
             restored_parents.add(item)
+        # keep the original order of the connection points (removing takes them out of the list)
+        restored = sorted(((d['index'], cp, d['parent']) for cp, d in self.cp_details.items()
+                           if d['index'] is not None and d['parent'] is not None),
+                          key=lambda t: t[0])
+        for index, cp, parent in restored:     # ascending: earlier inserts don't shift later targets
+            points = parent.connection_points
+            if cp in points:
+                points.remove(cp)
+                points.insert(min(index, len(points)), cp)
 
-        for item in self.all_props:
-            parent_item = self.property_details.get(item, {}).get('parent')
-            if item.scene() is None and parent_item and parent_item.scene():
-                item.setParentItem(parent_item)
-                parent_item.add_property(item)
-                self.scene.addItem(item)
 
         for item, details in self.connection_details.items():
             source = details['source']
@@ -325,6 +254,15 @@ class RemoveItemCommand(Command):
                     item.update_path()
                 else:
                     print(f"Undo Warning: Cannot restore connection {item.inst_uri}, points already connected.")
+
+        # properties after connections: a property may hang on a pipe/duct
+        for item in self.all_props:
+            parent_item = self.property_details.get(item, {}).get('parent')
+            if item.scene() is None and parent_item and parent_item.scene():
+                item.setParentItem(parent_item)
+                parent_item.add_property(item)
+                if item.scene() is None:
+                    self.scene.addItem(item)
 
         for item in self.all_systems:
             if item.scene() is None:
@@ -343,18 +281,65 @@ class AddPropertyCommand(Command):
             self,
             parent_item,
             property,
+            link_actuator=True,
     ):
-
+        """link_actuator: an actuatable datapoint on equipment (or its port) also becomes the
+        equipment's s223:actuatedByProperty (223P warns otherwise); paste passes False because it
+        copies the original relations."""
         self.parent_item = parent_item
+        if isinstance(property, dict):
+            # property data from AddDatapointDialog / clipboard: create the item now
+            from open223Builder.app.items import Property
+            property = Property.new(parent=parent_item, prop_data=property)
         self.property = property
+        self.link_actuator = link_actuator
+        self._linked = None         # equipment that got the actuatedByProperty link
 
     def _execute(self):
         self.parent_item.add_property(self.property)
+        self._linked = None
+        if self.link_actuator:
+            from open223Builder.app.relation_picker import actuated_equipment
+            equipment = actuated_equipment(self.property, self.parent_item)
+            uri = getattr(self.property, 'inst_uri', None)
+            if equipment is not None and uri is not None and uri not in equipment.actuated_by_uris:
+                equipment.actuated_by_uris = tuple(equipment.actuated_by_uris) + (uri,)
+                self._linked = equipment
 
     def _undo(self):
+        if self._linked is not None:
+            uri = self.property.inst_uri
+            self._linked.actuated_by_uris = tuple(u for u in self._linked.actuated_by_uris if u != uri)
+            self._linked = None
 
         if self.property and self.property in self.parent_item.properties:
             self.parent_item.remove_property(self.property)
+            # remove_property only updates the list; take the item off the canvas too, otherwise
+            # the undone property stays visible and is still saved (execute re-parents it)
+            scene = self.property.scene()
+            if scene is not None:
+                scene.removeItem(self.property)
+
+
+class MovePropertyAnchorCommand(Command):
+    """Property of a connection: anchor fraction along the route and tag position."""
+
+    def __init__(self, prop, old_t, old_pos, new_t, new_pos):
+        self.prop = prop
+        self.old = (old_t, old_pos)
+        self.new = (new_t, new_pos)
+
+    def _apply(self, t, pos):
+        self.prop.anchor_t = t
+        self.prop._anchor_cache = self.prop.parent_item.anchor_point(t)
+        self.prop.setPos(pos)
+        self.prop.update()
+
+    def _execute(self):
+        self._apply(*self.new)
+
+    def _undo(self):
+        self._apply(*self.old)
 
 
 class MovePropertyCommand(Command):
@@ -426,6 +411,21 @@ class AddConnectionPointCommand(Command):
                 self.connection_point.scene().removeItem(self.connection_point)
 
 
+class MovePortCommand(Command):
+    """Relative position of a connection point (port). `old` defaults to the current position."""
+
+    def __init__(self, point, new, old=None):
+        self.point = point
+        self.new = tuple(new)
+        self.old = tuple(old) if old is not None else (point.relative_x, point.relative_y)
+
+    def _execute(self):
+        self.point.set_relative_position(*self.new)
+
+    def _undo(self):
+        self.point.set_relative_position(*self.old)
+
+
 class ChangeAttributeCommand(Command):
     def __init__(self, items, attribute_name, new_value, update_func=None):
         self.items = items
@@ -483,35 +483,8 @@ class ChangeConnectionMediumCommand(Command):
             conn.update_path()
 
 
-class AddContainedSpaceCommand(Command):
-    def __init__(self, container: 'PhysicalSpace', contained: 'PhysicalSpace'):
-        self.container = container
-        self.contained = contained
-        self.previous_parent = contained.parentItem()
-
-    def _execute(self):
-        self.container.add_physical_space(self.contained)
-
-    def _undo(self):
-        self.container.remove_physical_space(self.contained)
-
-        if self.previous_parent and self.previous_parent != self.container:
-            self.contained.setParentItem(self.previous_parent)
-        elif self.contained.scene():
-            pass
-
-
-class RemoveContainedSpaceCommand(Command):
-    def __init__(self, container: 'PhysicalSpace', contained: 'PhysicalSpace'):
-        self.container = container
-        self.contained = contained
-        self.previous_parent = contained.parentItem()
-
-    def _execute(self):
-        self.container.remove_physical_space(self.contained)
-
-    def _undo(self):
-        self.container.add_physical_space(self.contained)
+AddContainedSpaceCommand = AddContainedItemCommand
+RemoveContainedSpaceCommand = RemoveContainedItemCommand
 
 
 class AddEnclosedSpaceCommand(Command):
@@ -625,37 +598,79 @@ class GeometryCommand(Command):
         self.item.set_geometry(*self.old_geometry)
 
 
+class OutlineCommand(Command):
+    """Polygon outline of a PhysicalSpace changed (vertex moved/added/removed, converted, reset).
+    State = (QPointF pos, width, height, outline: list of (fx, fy) fractions or None)."""
+
+    def __init__(self, space, old_state, new_state, text="Edit Room Outline"):
+        self.item = space
+        self.old_state = old_state
+        self.new_state = new_state
+        self.text = text
+
+    def _execute(self):
+        self.item.set_outline_state(*self.new_state)
+
+    def _undo(self):
+        self.item.set_outline_state(*self.old_state)
+
+
+def enclosing_room(item):
+    """The PhysicalSpace in the item's scene that s223:encloses this DomainSpace (or None)."""
+    scene = item.scene()
+    if scene is None:
+        return None
+    for candidate in scene.items():
+        if item.inst_uri in getattr(candidate, 'enclosed_domain_spaces', ()):
+            return candidate
+    return None
+
+
 def move_into_room(item, room):
-    """
-    Re-parent a DomainSpace into a PhysicalSpace (room=None: back to top level) while keeping
-    its position on the canvas, and keep s223:encloses in sync.
-    """
-    old_room = item.parentItem()
-    scene_pos = item.scenePos()
-    if old_room is not None and hasattr(old_room, 'remove_enclosed_domain_space'):
-        old_room.remove_enclosed_domain_space(item)
-    item.setParentItem(room)
-    item.setPos(room.mapFromScene(scene_pos) if room is not None else scene_pos)
+    """Make `room` the (only) PhysicalSpace that encloses the DomainSpace `item` (room=None: none)."""
+    scene = item.scene()
+    if scene is not None:
+        for candidate in scene.items():
+            if candidate is not room and hasattr(candidate, 'remove_enclosed_domain_space'):
+                candidate.remove_enclosed_domain_space(item)
     if room is not None:
         room.encloses_domain_space(item)
-    if hasattr(item, 'update_connection_points'):
-        item.update_connection_points()
 
 
 class SetRoomCommand(Command):
-    """Put a DomainSpace into a PhysicalSpace (s223:encloses) or take it out (room=None)."""
+    """Set the PhysicalSpace that encloses a DomainSpace (s223:encloses); room=None removes it."""
 
     def __init__(self, item, room):
         self.item = item
         self.new_room = room
-        parent = item.parentItem()
-        self.old_room = parent if hasattr(parent, 'encloses_domain_space') else None
+        self.old_room = enclosing_room(item)
 
     def _execute(self):
         move_into_room(self.item, self.new_room)
 
     def _undo(self):
         move_into_room(self.item, self.old_room)
+
+
+class SetVisibleCommand(Command):
+    """Show or hide items on the canvas (they stay in the model, e.g. rooms only kept in the space tree)."""
+
+    def __init__(self, items, visible: bool):
+        self.items = list(items)
+        self.visible = visible
+        self.old = [item.isVisible() for item in self.items]
+
+    def _apply(self, values):
+        for item, visible in zip(self.items, values):
+            if not visible and item.isSelected():
+                item.setSelected(False)
+            item.setVisible(visible)
+
+    def _execute(self):
+        self._apply([self.visible] * len(self.items))
+
+    def _undo(self):
+        self._apply(self.old)
 
 
 class InsertItemsCommand(Command):
