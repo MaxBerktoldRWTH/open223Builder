@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open223Builder"
+version = "0.1.0"
+description = "PySide6 desktop editor for ASHRAE 223P models (diagram, validation, IFC import, RDF export)"
+readme = "readme.md"
+requires-python = ">=3.9"
+dependencies = [
+    "rdflib",
+    "PySide6>=6.5",
+    "pyshifty[rdflib]>=0.6",
+]
+
+[project.optional-dependencies]
+# File -> Import IFC... (open223-ifc itself: pip install -e ../open223-ifc)
+ifc = ["ifcopenshell", "pyyaml"]
+# tools/import_motif_templates.py, BuildingMOTIF templates
+templates = ["pyyaml"]
+
+[project.scripts]
+open223-validate = "open223Builder.core.validation:main"
+
+[tool.setuptools.packages.find]
+include = ["open223Builder*"]
+
+[tool.setuptools.package-data]
+"open223Builder" = ["data/*.ttl", "data/*.json", "data/qudt/*", "data/shapes/*", "data/icons/*"]

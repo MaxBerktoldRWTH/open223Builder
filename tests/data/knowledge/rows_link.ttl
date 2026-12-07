@@ -1,0 +1,18 @@
+# Test shapes (rules only) for test_knowledge_graphs.py: links a room to the row with its label as number.
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix ex:   <http://example.org/kgtest#> .
+@prefix kgl:  <http://example.org/kgtest-link#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+kgl: a owl:Ontology ;
+    sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/kgtest#"^^xsd:anyURI ] ,
+               [ sh:prefix "s223" ; sh:namespace "http://data.ashrae.org/standard223#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+kgl:LinkRule a sh:NodeShape ;
+    sh:targetClass ex:Row ;
+    sh:rule [ a sh:SPARQLRule ; sh:prefixes kgl: ;
+        sh:construct """
+            CONSTRUCT { ?space ex:hasRow $this }
+            WHERE { ?space a s223:PhysicalSpace ; rdfs:label ?l . $this ex:number ?n . FILTER (STR(?l) = STR(?n)) }""" ] .

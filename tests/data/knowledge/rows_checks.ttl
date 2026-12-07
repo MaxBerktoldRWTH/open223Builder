@@ -1,0 +1,9 @@
+# Test shapes (checks only) for test_knowledge_graphs.py: needs the link inferred by rows_link.ttl.
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix ex:   <http://example.org/kgtest#> .
+@prefix kgc:  <http://example.org/kgtest-checks#> .
+
+kgc:RowMatched a sh:NodeShape ;
+    sh:targetClass ex:Row ;
+    sh:property [ sh:path [ sh:inversePath ex:hasRow ] ; sh:minCount 1 ; sh:message "Row matches no room." ] ;
+    sh:property [ sh:path ex:note ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Row has no note." ] .

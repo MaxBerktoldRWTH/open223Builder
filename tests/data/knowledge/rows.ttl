@@ -1,0 +1,6 @@
+# Test instance data for test_knowledge_graphs.py: row 101 matches room bldg:r1, row 999 matches nothing.
+@prefix ex:   <http://example.org/kgtest#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:row101 a ex:SpecialRow ; ex:number "101" ; rdfs:label "Row 101" .
+ex:row999 a ex:SpecialRow ; ex:number "999" ; rdfs:label "Row 999" .

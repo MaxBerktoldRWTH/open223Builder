@@ -1,0 +1,34 @@
+# Small Brick/BACnet point list in the style of a BOPTEST proxy bacnet.ttl (test data).
+@prefix bacnet: <http://data.ashrae.org/bacnet/2020#> .
+@prefix brick:  <https://brickschema.org/schema/Brick#> .
+@prefix ref:    <https://brickschema.org/schema/Brick/ref#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit:   <http://qudt.org/vocab/unit/> .
+@prefix pt:     <urn:example#> .
+
+pt:boptest-proxy-device a bacnet:BACnetDevice ;
+    bacnet:device-instance 599 .
+
+pt:reaTSup_y a brick:Leaving_Hot_Water_Temperature_Sensor ;
+    rdfs:comment "Supply water temperature" ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference [
+        bacnet:object-identifier "analog-input,35" ;
+        bacnet:object-name "reaTSup_y" ;
+        bacnet:objectOf pt:boptest-proxy-device ] .
+
+pt:oveMixValSup_u a brick:Valve_Command ;
+    rdfs:comment "Mixing valve position command" ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference [
+        bacnet:object-identifier "analog-output,3" ;
+        bacnet:object-name "oveMixValSup_u" ;
+        bacnet:objectOf pt:boptest-proxy-device ] .
+
+pt:oveTSetSup_u a brick:Supply_Hot_Water_Temperature_Setpoint ;
+    rdfs:comment "Supply temperature setpoint" ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference [
+        bacnet:object-identifier "analog-value,12" ;
+        bacnet:object-name "oveTSetSup_u" ;
+        bacnet:objectOf pt:boptest-proxy-device ] .

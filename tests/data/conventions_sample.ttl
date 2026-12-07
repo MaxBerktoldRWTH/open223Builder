@@ -1,0 +1,12 @@
+# Small model that breaks the conventions of ontology/shapes/conventions_223.ttl (tests/test_conventions.py).
+@prefix s223: <http://data.ashrae.org/standard223#> . @prefix bldg: <http://example.org/building#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+bldg:ahu a s223:AirHandlingUnit ; s223:hasConnectionPoint bldg:ahu_out .
+bldg:ahu_out a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Air ; s223:isConnectionPointOf bldg:ahu .
+bldg:tu a s223:TerminalUnit ; s223:hasConnectionPoint bldg:tu_in .
+bldg:tu_in a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Air ; s223:isConnectionPointOf bldg:tu .
+bldg:v a s223:TwoWayValve ; s223:hasProperty bldg:vc .
+bldg:vc a s223:QuantifiableActuatableProperty , brick:Valve_Position_Command .
+bldg:p a s223:Pump ; s223:hasProperty bldg:s1, bldg:s2 .
+bldg:s1 a s223:EnumeratedActuatableProperty, brick:Start_Stop_Command .
+bldg:s2 a s223:EnumeratedObservableProperty, brick:Run_Status .

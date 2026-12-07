@@ -10,7 +10,7 @@ import time
 
 from PySide6.QtCore import QObject, QThread, QTimer, Signal, Slot
 
-from open223Builder.validation import S223Validator
+from open223Builder.core.validation import S223Validator
 
 
 class _ValidationWorker(QObject):

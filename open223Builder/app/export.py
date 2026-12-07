@@ -5,7 +5,7 @@ from PySide6.QtGui import QPainter, QPdfWriter, QPageSize
 from PySide6.QtSvg import QSvgGenerator
 from PySide6.QtWidgets import QGraphicsItem, QGraphicsLineItem, QGraphicsRectItem
 
-from open223Builder.app.items import (
+from open223Builder.app.scene.items import (
     ConnectableItem, PhysicalSpace, Connection, SystemItem,
 )
 

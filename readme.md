@@ -5,9 +5,9 @@ You draw a system diagram; the app writes a 223P-conformant RDF/Turtle model and
 
 ![open223 Builder main window](documentation/gui.png "open223 Builder")
 
-*The example model `examples/systems/boptest.ttl`: heating system with boiler, mixing valve, pump and six radiator circuits. Left: entity browser; right: properties of the selected radiator; bottom: live 223P validation with red/yellow badges on the canvas.*
+*The example model `tests/data/boptest.ttl`: heating system with boiler, mixing valve, pump and six radiator circuits. Left: entity browser; right: properties of the selected radiator; bottom: live 223P validation with red/yellow badges on the canvas.*
 
-New to the code? Read [DEVELOPER_GUIDE.md](documentation/DEVELOPER_GUIDE.md). For a quick 223P refresher see [ASHRAE-223-Cheat-Sheet.md](ASHRAE-223-Cheat-Sheet.md).
+New to the code? Read [DEVELOPER_GUIDE.md](documentation/DEVELOPER_GUIDE.md). For a quick 223P refresher see [ASHRAE-223-Cheat-Sheet.md](documentation/ASHRAE-223-Cheat-Sheet.md).
 
 ## Installation
 
@@ -17,6 +17,7 @@ Requires Python 3.9 or newer.
 python -m venv .venv
 .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt  # rdflib, PySide6, pyshifty[rdflib]
+# or as a package: pip install -e .   (extras: .[ifc])
 ```
 
 ## Start
@@ -25,12 +26,12 @@ pip install -r requirements.txt  # rdflib, PySide6, pyshifty[rdflib]
 python main.py
 ```
 
-On first start the 223P class catalog is built from `open223Builder/ontology/223p.ttl` (a few seconds) and cached in `~/.open223builder/cache`. Later starts are fast.
+On first start the 223P class catalog is built from `open223Builder/data/223p.ttl` (a few seconds) and cached in `~/.open223builder/cache`. Later starts are fast.
 
 Validate a file without the GUI:
 
 ```bash
-python -m open223Builder.validation model.ttl
+python -m open223Builder.core.validation model.ttl   # old form python -m open223Builder.validation still works
 ```
 
 ## Use
@@ -92,8 +93,8 @@ Properties (data points) can hang on equipment, domain spaces, connection points
 
 ### Validation (ASHRAE 223P)
 
-Validation uses [pyshifty](https://github.com/gtfierro/shifty) against `open223Builder/ontology/223p.ttl` (further shapes files are set in *Validate → Validation Settings…*).
-223P imports QUDT: the units and quantity kinds a model uses are looked up in the QUDT files in `open223Builder/ontology/qudt/` (schema, quantity kinds, units; CC BY 4.0, see `QUDT.LICENSE`). They are reduced to the needed triples once and cached in `~/.open223builder/cache`.
+Validation uses [pyshifty](https://github.com/gtfierro/shifty) against `open223Builder/data/223p.ttl` (further shapes files are set in *Validate → Validation Settings…*).
+223P imports QUDT: the units and quantity kinds a model uses are looked up in the QUDT files in `open223Builder/data/qudt/` (schema, quantity kinds, units; CC BY 4.0, see `QUDT.LICENSE`). They are reduced to the needed triples once and cached in `~/.open223builder/cache`.
 With *Live Validation* enabled, the model is checked in the background after each edit: elements with violations get a red badge, warnings a yellow one (hover for the messages).
 The validation panel lists all findings; double-click selects the element, right-click offers quick fixes (e.g. add a missing role or connection point). Quick fixes are also available in the canvas context menu.
 
@@ -107,9 +108,9 @@ Models are serialized to Turtle using s223 (entities/relations), VISU (visual me
 - **Validate → Query Reasoned Graph…** (Ctrl+Shift+Q) runs SPARQL on the model plus everything the 223P rules infer (refreshed with every validation run).
 - **Export → SVG / PDF** writes the diagram (without grid and overlays), e.g. for papers.
 
-Example models are in `examples/` (`examples/systems/boptest.ttl`, `examples/flg.ttl`, templates in `examples/templates/`).
+Example models are in `examples/` (`examples/open223/`: ASHRAE G36 A-2 and A-9 and NIST Example Building 1 from models.open223.info; templates in `examples/templates/`). The older demo models `boptest.ttl`, `office_ahu.ttl` and `flg.ttl` are test fixtures in `tests/data/`.
 
-`examples/systems/office_ahu.ttl` shows the composition features (it validates without violations or warnings):
+`tests/data/office_ahu.ttl` shows the composition features (it validates without violations or warnings):
 
 - *Building → Ground Floor → rooms* in the space tree; building, floor, corridor and plant room exist only in the tree (not drawn).
 - One *Open-Plan HVAC* DomainSpace enclosed by two rooms (*Open-Plan Office West* and *East*); lighting DomainSpaces only in the tree.
@@ -153,15 +154,23 @@ Round-trip tests on all example files and tests for the composition features (Qt
 
 ```
 main.py                     entry point (starts the Qt app)
+pyproject.toml              package metadata (pip install -e .)
 open223Builder/
-  app/                      GUI (PySide6): window, canvas items, commands, panels, space tree, relations, point list
-  ontology/                 223p.ttl, Brick.ttl (1.4), namespaces, class catalog, Brick catalog, medium hierarchy
-  library.py                symbols, default ports, styles
-  enumerations.py           roles, domains, aspects, units, quantity kinds for the UI
-  validation.py             SHACL validation (no Qt dependency)
+  core/                     no Qt: namespaces, 223P/Brick/QUDT catalogs, symbols (library.py), enumerations,
+                            validation (SHACL + reasoning), RDF export, BACtwin, datapoint presets
+  ifc/                      no Qt: IFC import via open223-ifc (converter, options, content filters, references)
+  data/                     bundled 223p.ttl, Brick.ttl, QUDT, shapes, JSON data, icons
+  app/                      GUI (PySide6)
+    window.py               main window (menus, docks, wiring)
+    persistence.py          save / load (scene <-> RDF)
+    scene/                  scene, canvas, items/, commands (undo), relations, pages, sheets, proxies
+    layout/                 auto layout, port layout, floor-plan layout
+    panels/                 docks and Inspector forms
+    dialogs/                dialogs (add datapoint, bulk edits, IFC import, export, preferences, ...)
 examples/                   example models and templates
-tests/                      round-trip and composition tests (unittest)
-documentation/              developer guide and screenshots
+tests/                      unittest suite (Qt runs offscreen)
+tools/                      data importers and headless helpers
+documentation/              developer guide, specs and screenshots
 ASHRAE-223-Cheat-Sheet.md   short 223P reference
 ```
 

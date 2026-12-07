@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QApplication
 from open223Builder.app.window import DiagramApplication
 from open223Builder.app.theme import apply_saved_theme
 
-RESOURCES = Path(__file__).resolve().parent / "open223Builder" / "resources"
+RESOURCES = Path(__file__).resolve().parent / "open223Builder" / "data" / "icons"
 
 
 def app_icon() -> QIcon:

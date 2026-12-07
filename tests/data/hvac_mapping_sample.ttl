@@ -1,0 +1,173 @@
+# Small model in the style of ifcPlus/mapping/s223 (to_s223.py), written by hand for tests.
+# Same patterns as ifcPlus/example/EON-ERCMainBuilding/HG_223.ttl: bldg:<IFC STEP id> IRIs,
+# no visu: layout, derived relations (cnx, connected*, connectsFrom/To), _HVAC / _junction / _ext /
+# _value IRIs, ofMedium/ofSubstance on properties, an untyped equipment (not drawable).
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix bldg: <http://example.org/building#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# --- spatial structure ------------------------------------------------------------------
+bldg:25 a s223:PhysicalSpace ; rdfs:label "HG" .
+bldg:32 a s223:PhysicalSpace ; rdfs:label "EG" .
+bldg:25 s223:contains bldg:32 .
+bldg:32 s223:contains bldg:121 , bldg:122 .
+bldg:121 a s223:PhysicalSpace ; rdfs:label "Office" .
+bldg:122 a s223:PhysicalSpace ; rdfs:label "Meeting" .
+bldg:121 s223:encloses bldg:121_HVAC .
+bldg:121_HVAC a s223:DomainSpace ; s223:hasDomain s223:Domain-HVAC .
+bldg:122 s223:encloses bldg:122_HVAC .
+bldg:122_HVAC a s223:DomainSpace ; s223:hasDomain s223:Domain-HVAC .
+
+# design intent on the DomainSpace (kept unchanged)
+bldg:121_HVAC s223:hasProperty bldg:121_HVAC_setpoint , bldg:121_HVAC_heating .
+bldg:121_HVAC_setpoint a s223:QuantifiableProperty ;
+    rdfs:label "TemperatureSetPoint" ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasValue "294.15"^^xsd:double ;
+    qudt:hasUnit unit:K ;
+    qudt:hasQuantityKind quantitykind:Temperature .
+bldg:121_HVAC_heating a s223:EnumerableProperty ;
+    rdfs:label "RequiresHeating" ;
+    s223:hasEnumerationKind s223:Binary-Logical ;
+    s223:hasValue true .
+
+# --- room sensors (property on the DomainSpace) -------------------------------------------
+bldg:309382 a s223:TemperatureSensor ;
+    rdfs:label "Room_temperature_controller:AirTemperatureSensor:7714925" ;
+    s223:observes bldg:309382_value ;
+    s223:hasObservationLocation bldg:121_HVAC .
+bldg:309382_value a s223:QuantifiableObservableProperty ;
+    qudt:hasQuantityKind quantitykind:Temperature ;
+    qudt:hasUnit unit:DEG_C ;
+    s223:ofMedium s223:Fluid-Air .
+bldg:121_HVAC s223:hasProperty bldg:309382_value .
+bldg:327043 a s223:ConcentrationSensor ;
+    rdfs:label "CO2 sensor:7714999" ;
+    s223:observes bldg:327043_value ;
+    s223:hasObservationLocation bldg:122_HVAC .
+bldg:327043_value a s223:QuantifiableObservableProperty ;
+    qudt:hasQuantityKind quantitykind:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    s223:ofMedium s223:Fluid-Air .
+bldg:122_HVAC s223:hasProperty bldg:327043_value .
+
+# --- heating circuit: pump -> inline sensor junction -> radiator --------------------------
+bldg:158326 a s223:Pump ;
+    rdfs:label "Pump:Wilo:5551" ;
+    dcterms:identifier "2XyZ$abcdefghijklmnopq" ;
+    s223:hasConnectionPoint bldg:351566 , bldg:351570 .
+bldg:351566 a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:158326 .
+bldg:351570 a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:158326 .
+
+bldg:238063 a s223:TemperatureSensor ;
+    rdfs:label "TemperatureSensorPipe:2138 - DN32:7636513" ;
+    s223:observes bldg:238063_value ;
+    s223:hasObservationLocation bldg:238063_junction .
+bldg:238063_value a s223:QuantifiableObservableProperty ;
+    qudt:hasQuantityKind quantitykind:Temperature ;
+    qudt:hasUnit unit:DEG_C ;
+    s223:ofMedium s223:Fluid-Water .
+bldg:238063_junction a s223:Junction ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:hasProperty bldg:238063_value ;
+    s223:hasConnectionPoint bldg:238063_junction_in , bldg:238063_junction_out .
+bldg:238063_junction_in a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:238063_junction .
+bldg:238063_junction_out a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:238063_junction .
+
+bldg:207722 a s223:Radiator ;
+    rdfs:label "Radiator:Type 22:7700001" ;
+    s223:hasPhysicalLocation bldg:121 ;
+    s223:hasConnectionPoint bldg:207722_in , bldg:207722_out .
+bldg:207722_in a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:207722 .
+bldg:207722_out a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:207722 .
+
+bldg:351570_to_j a s223:Pipe ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:hasRole s223:Role-Supply ;
+    s223:cnx bldg:351570 , bldg:238063_junction_in ;
+    s223:connectsAt bldg:351570 , bldg:238063_junction_in ;
+    s223:connectsFrom bldg:158326 ;
+    s223:connectsTo bldg:238063_junction .
+bldg:351570 s223:connectsThrough bldg:351570_to_j ; s223:cnx bldg:351570_to_j .
+bldg:238063_junction_in s223:connectsThrough bldg:351570_to_j ; s223:cnx bldg:351570_to_j .
+bldg:158326 s223:connectedTo bldg:238063_junction ; s223:connected bldg:238063_junction ;
+    s223:connectedThrough bldg:351570_to_j ; s223:cnx bldg:351570 , bldg:351566 .
+bldg:238063_junction s223:connectedFrom bldg:158326 ; s223:connected bldg:158326 .
+
+bldg:j_to_207722 a s223:Pipe ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:hasRole s223:Role-Supply ;
+    s223:connectsAt bldg:238063_junction_out , bldg:207722_in ;
+    s223:connectsFrom bldg:238063_junction ;
+    s223:connectsTo bldg:207722 .
+bldg:238063_junction_out s223:connectsThrough bldg:j_to_207722 .
+bldg:207722_in s223:connectsThrough bldg:j_to_207722 .
+
+# return: radiator -> untyped equipment (no rdf:type: cannot be drawn, kept unchanged) -> pump
+bldg:158748 s223:hasConnectionPoint bldg:351597 , bldg:351598 .
+bldg:351597 a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:158748 .
+bldg:351598 a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Water ; s223:isConnectionPointOf bldg:158748 .
+bldg:207722_to_158748 a s223:Pipe ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:hasRole s223:Role-Return ;
+    s223:connectsAt bldg:207722_out , bldg:351598 ;
+    s223:connectsFrom bldg:207722 ;
+    s223:connectsTo bldg:158748 .
+bldg:207722_out s223:connectsThrough bldg:207722_to_158748 .
+bldg:351598 s223:connectsThrough bldg:207722_to_158748 .
+bldg:351597_to_351566 a s223:Pipe ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:hasRole s223:Role-Return ;
+    s223:connectsAt bldg:351597 , bldg:351566 ;
+    s223:connectsFrom bldg:158748 ;
+    s223:connectsTo bldg:158326 .
+bldg:351597 s223:connectsThrough bldg:351597_to_351566 .
+bldg:351566 s223:connectsThrough bldg:351597_to_351566 .
+
+# --- air: AHU with a fan inside, terminal unit -> DomainSpace -----------------------------
+bldg:400001 a s223:AirHandlingUnit ;
+    rdfs:label "AHU 1" ;
+    s223:contains bldg:400002 ;
+    s223:hasConnectionPoint bldg:400003_ext .
+bldg:400003_ext a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Air ; s223:isConnectionPointOf bldg:400001 .
+bldg:400002 a s223:Fan ;
+    rdfs:label "Supply fan" ;
+    s223:hasConnectionPoint bldg:400003 .
+bldg:400003 a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:400002 ; s223:mapsTo bldg:400003_ext .
+
+bldg:63301 a s223:TerminalUnit ;
+    rdfs:label "Air terminal:Supply:63301" ;
+    s223:hasPhysicalLocation bldg:122 ;
+    s223:hasConnectionPoint bldg:63301_in , bldg:63301_air .
+bldg:63301_in a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Air ; s223:isConnectionPointOf bldg:63301 .
+bldg:63301_air a s223:OutletConnectionPoint ; s223:hasMedium s223:Fluid-Air ; s223:isConnectionPointOf bldg:63301 .
+bldg:400003_ext_to_63301 a s223:Duct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:connectsAt bldg:400003_ext , bldg:63301_in ;
+    s223:connectsFrom bldg:400001 ;
+    s223:connectsTo bldg:63301 .
+bldg:400003_ext s223:connectsThrough bldg:400003_ext_to_63301 .
+bldg:63301_in s223:connectsThrough bldg:400003_ext_to_63301 .
+
+bldg:122_HVAC s223:hasConnectionPoint bldg:122_HVAC_air_63301 .
+bldg:122_HVAC_air_63301 a s223:BidirectionalConnectionPoint ; s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:122_HVAC .
+bldg:63301_air_to_space a s223:Connection ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:connectsAt bldg:63301_air , bldg:122_HVAC_air_63301 ;
+    s223:connectsFrom bldg:63301 ;
+    s223:connectsTo bldg:122_HVAC .
+bldg:63301_air s223:connectsThrough bldg:63301_air_to_space .
+bldg:122_HVAC_air_63301 s223:connectsThrough bldg:63301_air_to_space .
+
+# --- systems --------------------------------------------------------------------------
+bldg:409538 a s223:System ;
+    rdfs:label "Heating circuit 1" ;
+    s223:hasMember bldg:158326 , bldg:207722 , bldg:158748 .
