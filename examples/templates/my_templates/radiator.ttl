@@ -1,0 +1,171 @@
+@prefix bldg: <http://example.org/building#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ref: <https://brickschema.org/schema/Brick/ref#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bldg:DYBmtxKB a s223:PhysicalSpace ;
+    rdfs:label "1"^^xsd:string ;
+    s223:encloses bldg:wQmrAmZu ;
+    visu:height "300.0"^^xsd:float ;
+    visu:positionX "500.0"^^xsd:float ;
+    visu:positionY "400.0"^^xsd:float ;
+    visu:width "200.0"^^xsd:float ;
+    rdfs:comment "Liv"^^xsd:string ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAhs"^^xsd:string ;
+            ref:ifcName "1"^^xsd:string ] .
+
+bldg:BKzOAcTC a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:lJgbYjTn ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:fBcwVhUz a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:QnlJjIme ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:pBKybBeh a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:lJgbYjTn ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:zpbPrRGu a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:QnlJjIme ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<urn:ifc:project:0nMx3clirD086SHO4z_v3M> a ref:ifcProject ;
+    ref:ifcFileLocation "boptest_multizone.ifc"^^xsd:string ;
+    ref:ifcProjectID "0nMx3clirD086SHO4z_v3M"^^xsd:string .
+
+bldg:BioFIKDV a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:RPpCWPIB ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:wulKIAYE ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:MkKIfjKM a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:cEVWfaqy ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:wQmrAmZu ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.25"^^xsd:float .
+
+bldg:RPpCWPIB a s223:Pipe ;
+    s223:connectsAt bldg:BioFIKDV,
+        bldg:msegaSPS ;
+    s223:hasMedium s223:Water-HotWater .
+
+bldg:XPLlIxPB a s223:Pipe ;
+    s223:connectsAt bldg:lObGjeiO,
+        bldg:qCqUxHHV ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:routeMid "650.0"^^xsd:float .
+
+bldg:YhwYyldT a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:pSQInErW ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:bpeQcWIU ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:cEVWfaqy a s223:Duct ;
+    s223:connectsAt bldg:MkKIfjKM,
+        bldg:temonQJg ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:routeMid "600.0"^^xsd:float .
+
+bldg:lObGjeiO a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:XPLlIxPB ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:bpeQcWIU ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:msegaSPS a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:RPpCWPIB ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:QnlJjIme ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1"^^xsd:float .
+
+bldg:pSQInErW a s223:Pipe ;
+    s223:connectsAt bldg:YhwYyldT,
+        bldg:qgUsrjTT ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:routeMid "550.0"^^xsd:float .
+
+bldg:qCqUxHHV a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:XPLlIxPB ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:lJgbYjTn ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1"^^xsd:float .
+
+bldg:qgUsrjTT a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:pSQInErW ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:wulKIAYE ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:temonQJg a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:cEVWfaqy ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:bpeQcWIU ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+bldg:wQmrAmZu a s223:DomainSpace ;
+    rdfs:label "1 HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:MkKIfjKM ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "250.0"^^xsd:float ;
+    visu:positionX "525.0"^^xsd:float ;
+    visu:positionY "425.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:wulKIAYE a s223:TwoWayValve ;
+    s223:hasConnectionPoint bldg:BioFIKDV,
+        bldg:qgUsrjTT ;
+    visu:positionX "525.0"^^xsd:float ;
+    visu:positionY "600.0"^^xsd:float ;
+    visu:rotation 270.0 .
+
+bldg:QnlJjIme a s223:Junction ;
+    s223:hasConnectionPoint bldg:fBcwVhUz,
+        bldg:msegaSPS,
+        bldg:zpbPrRGu ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:positionX "540.0"^^xsd:float ;
+    visu:positionY "765.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
+bldg:bpeQcWIU a s223:Radiator ;
+    s223:hasConnectionPoint bldg:YhwYyldT,
+        bldg:lObGjeiO,
+        bldg:temonQJg ;
+    s223:hasRole s223:Role-Heating ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "525.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:lJgbYjTn a s223:Junction ;
+    s223:hasConnectionPoint bldg:BKzOAcTC,
+        bldg:pBKybBeh,
+        bldg:qCqUxHHV ;
+    s223:hasMedium s223:Fluid-Water ;
+    visu:positionX "640.0"^^xsd:float ;
+    visu:positionY "815.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
