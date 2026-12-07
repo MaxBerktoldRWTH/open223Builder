@@ -1,3 +1,9 @@
 rdflib
-PyQt5
+PySide6>=6.5
 pyshifty[rdflib]>=0.6
+# optional: File -> Import IFC... (tested with 0.8/0.9)
+ifcopenshell
+# optional: File -> Import IFC... converter (sibling repo; without install ../open223-ifc/src is used)
+# -e ../open223-ifc
+# optional: tools/import_motif_templates.py (BuildingMOTIF YAML templates)
+pyyaml
