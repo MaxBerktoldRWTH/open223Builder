@@ -162,10 +162,10 @@ Helpers in `items/base.py`: `resolve_svg` / `resolve_ports`, `Selection`, `call_
 
 ## 8. Validation and knowledge graphs
 
-- **`core/validation.py`** – `S223Validator` with three source lists: `sources` (shapes; `[0]` = 223P, then e.g. `conventions_223.ttl`), `ontologies`, `instances`. 223P checks the model alone; further shapes see model + class hierarchy + connectivity + ontologies + instances, their `sh:rule`s run together first. Files cached by mtime.
+- **`core/validation.py`** – `S223Validator` with three source lists: `sources` (shapes; `[0]` = 223P, then e.g. `conventions_223.ttl`), `ontologies`, `instances`. Two passes per run: 223P on the model alone; then **all enabled further shapes merged into one prepared validator** (`_further_bundle`) on model + class hierarchy + connectivity + ontologies + instances – rules (`sh:order` across files) and constraints in that one `validate(in_place=True)`. Merged validator + static data are cached until a file is toggled or its mtime changes; blank-node shapes get IRIs (`_named_shapes`) so `sh:sourceShape` gives each finding its file label; per-file reports via `_split_report`. 223P stays separate on purpose (merged: 1–2 s slower per run, ~200 extra Infos on 223P's own enumerations).
 - **Source settings** (`shapes_ui.load_sources`, `decode_sources`): saved paths to moved bundled files are mapped to `data/` (`relocate_bundled`); if the first (223P) entry is missing or is a known further-shapes file (`is_further_shapes`: conventions, REQ rules), the bundled 223P (+ conventions) is put back in front – never let another file take that slot.
 - **CLI:** `python -m open223Builder.core.validation MODEL… [--shapes] [--conventions] [--ontology] [--instances] [--req] [--no-223p] [--report OUT] [--reasoned OUT]`; exit 1 on violations. `--req` uses `$REQ_DIR` or `../REQ`.
-- Shape design rule: follow `conv:feeds+`, never `s223:connected+` (cycles exhaust memory).
+- Shape design rule: follow `conv:feeds+`, never `s223:connected+` (cycles exhaust memory). Class tests as `FILTER (EXISTS { ?e a/rdfs:subClassOf* s223:X } || …)` on a bound `?e` – never `a/rdfs:subClassOf* ?c` + `FILTER IN` or class tests inside `UNION` (pyshifty evaluates them over the whole graph per focus node; REQ: 30 s → 1 s for 100 rooms).
 - **Live validation** (`app/live_validation.py`): graph built on the GUI thread, SHACL in a worker thread, 700 ms debounce.
 - **Knowledge Graphs window** (`dialogs/knowledge_ui.py`, Ctrl+Shift+F5): Shapes / Ontologies (app-wide) / Instances (per project, saved as `visu:instanceFile`). REQ shapes are offered once, disabled.
 - **UI:** canvas badges (223P red/orange, other files in their color), `ValidationPanel` with quick fixes (`quick_fixes_for`, regexes `_ROLE_RE`, `_CP_RE`).
@@ -225,6 +225,7 @@ Newest first, last ~10 entries only. Older history: git.
 
 | Date | Change |
 |---|---|
+| 2026-12-07 | **Further shapes in one pass:** `_extended_data` / `_rules_graph` replaced by `_further_bundle` (merged, cached validator + static data, one `validate` per run instead of `infer` + one `validate` per file); findings, reports and reasoned graph unchanged (old vs. new compared on 6 models). With REQ's sped-up `requirements_223p.ttl`: 100-room test model 34 s → 2.3 s per run. |
 | 2026-12-07 | **Fix: 223P not validated in the GUI** after the restructuring – settings still held `ontology/223p.ttl`, the missing file was dropped and a REQ rules file took the 223P slot. `relocate_bundled` + slot-0 repair in `load_sources` (also for already re-saved settings, `is_further_shapes`); tests `test_moved_bundled_files_are_relocated`, `test_req_rules_in_223p_slot_are_repaired`. |
 | 2026-12-07 | **Namespace consolidation:** all namespaces in `core/namespaces.py` (single `VISU`, new `REF`, `BACNET`, `IFCOWL`, `BACTWIN`, `DCTERMS`, `PREFIXES`/`bind_namespaces`); local redefinitions in brick, qudt, bactwin, rdf_export, validation, motif_templates, datapoint_presets, ifc/reference, query_panel, tools removed; `brick.bind_brick` removed. No file-format change. Fixed stale `ontology/` path in `test_datapoint_presets`. |
 | 2026-12-07 | **Test cleanup:** removed HG_223/ifcPlus tests (always skipped), `test_no_element_preview`, and 9 legacy-format tests. |
@@ -239,4 +240,3 @@ Newest first, last ~10 entries only. Older history: git.
 | 2026-12-06 | **IFC import dialog:** open223-ifc options + *Content* filters. |
 | 2026-12-05 | **Floor plan layout from open223-ifc** (`visu:portSide` read, routes along IFC runs). |
 | 2026-12-05 | **Light/dark theme**, **datapoint naming + types**, **PySide6 port**, **main window phase 1**. |
-| 2026-12-04 | **Reasoned graph + SPARQL**, **RDF export with options**, **BuildingMOTIF templates**, performance work. |

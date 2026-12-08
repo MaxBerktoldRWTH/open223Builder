@@ -10,10 +10,13 @@ in data/qudt/ (see core/qudt.py) and added to the validated graph.
 
 Knowledge graphs (Validate → Knowledge Graphs…, app/dialogs/knowledge_ui.py): besides shapes files the validator
 takes ontologies (class definitions, e.g. the REQ vocabulary) and instance files (extra data, e.g. a room
-book). 223P always checks the model alone; the other shapes files check the model + ontologies + instances,
-and the sh:rules of all of them run together first (one file may need what another infers, e.g. REQ's
-requirements_223p.ttl needs the room link of link_223p.ttl). Findings keep the label of the file whose shape
-produced them. Files are re-read when they change on disk.
+book). 223P always checks the model alone. All other enabled shapes files are merged into ONE prepared
+validator and checked in one pass against model + class hierarchy + connectivity + ontologies + instances;
+their sh:rules run together in that pass (sh:order across files; e.g. REQ's requirements_223p.ttl needs the
+room link of link_223p.ttl). The merged validator and the static data (hierarchy, ontologies, instances) are
+built once and reused until a file is toggled or changes on disk. Findings keep the label of the file whose
+shape produced them (sh:sourceShape -> file). Keeping 223P separate is deliberate: in the merged pass it
+would run over the larger graph (1-2 s slower per run) and report ~200 extra Infos on its own enumerations.
 """
 
 import json
@@ -22,6 +25,7 @@ from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
 
 import rdflib
+from rdflib.collection import Collection
 from rdflib.namespace import RDFS, SH
 
 from open223Builder.core.namespaces import S223, VISU, to_label
@@ -266,12 +270,81 @@ def describe_source(source: ShapesSource) -> dict:
     return info
 
 
+_SHAPE_VALUED = (SH.property, SH.node, SH.qualifiedValueShape, SH["not"])
+_SHAPE_LISTS = (SH["or"], SH["and"], SH.xone)
+
+
+def _named_shapes(graph: rdflib.Graph, index: int):
+    """
+    Copy of a shapes graph whose blank-node shapes (property shapes, nested shapes) get IRIs, so that the
+    sh:sourceShape of a result in a merged run still says which file it came from. Paths and RDF lists stay
+    blank nodes (an IRI there would change their meaning). Returns (graph, set of shape nodes).
+    """
+    shapes = set(graph.subjects(rdflib.RDF.type, SH.NodeShape)) | set(graph.subjects(rdflib.RDF.type, SH.PropertyShape))
+    shapes |= set(graph.subjects(SH.path, None))
+    for predicate in _SHAPE_VALUED:
+        shapes |= set(graph.objects(None, predicate))
+    for predicate in _SHAPE_LISTS:
+        for head in graph.objects(None, predicate):
+            shapes |= set(Collection(graph, head))
+    rename = {b: rdflib.URIRef(f"urn:open223builder:shape:{index}:{b}") for b in shapes if isinstance(b, rdflib.BNode)}
+    out = rdflib.Graph()
+    for prefix, namespace in graph.namespaces():
+        out.bind(prefix, namespace, override=False)
+    for triple in graph:
+        out.add(tuple(rename.get(term, term) for term in triple))
+    return out, {rename.get(s, s) for s in shapes}
+
+
+@dataclass
+class _FurtherBundle:
+    """Merged further shapes, prepared once, + the static data they see (S223Validator._further_bundle)."""
+    key: tuple
+    prepared: object                    # shifty.PreparedValidator or None
+    shape_label: Dict                   # shape node -> source label
+    static: rdflib.Graph                # class hierarchy + enabled ontologies + instance files
+    problems: List[Finding]             # files left out (unreadable / not preparable)
+    fallback: str                       # label for results whose shape is unknown
+
+    def label_of(self, report: rdflib.Graph):
+        return lambda result: self.shape_label.get(report.value(result, SH.sourceShape), self.fallback)
+
+
+def _split_report(report: rdflib.Graph, label_of, labels) -> Dict[str, rdflib.Graph]:
+    """One sh:ValidationReport graph per source label from the report of a merged run (results + the blank
+    nodes they use); labels without results get a conforming report."""
+    out = {}
+    for label in labels:
+        g = out[label] = rdflib.Graph()
+        g.add((rdflib.URIRef(f"urn:open223builder:report:{label}"), rdflib.RDF.type, SH.ValidationReport))
+    for result in report.subjects(SH.resultSeverity, None):
+        label = label_of(result)
+        g = out.setdefault(label, rdflib.Graph())
+        g.add((rdflib.URIRef(f"urn:open223builder:report:{label}"), SH.result, result))
+        todo, seen = [result], set()
+        while todo:
+            node = todo.pop()
+            if node in seen:
+                continue
+            seen.add(node)
+            for _s, p, o in report.triples((node, None, None)):
+                g.add((node, p, o))
+                if isinstance(o, rdflib.BNode):
+                    todo.append(o)
+    for label, g in out.items():
+        node = rdflib.URIRef(f"urn:open223builder:report:{label}")
+        g.add((node, rdflib.RDF.type, SH.ValidationReport))
+        g.add((node, SH.conforms, rdflib.Literal((node, SH.result, None) not in g)))
+    return out
+
+
 class S223Validator:
     """
     Loads and prepares one or more shapes files once, then validates any number of graphs.
-    sources[0] is the 223P standard (shapes_path); further sources (project conventions) are
-    prepared separately together with the 223P class hierarchy (rdfs:subClassOf), so that sh:class /
-    sh:targetClass see subclasses, and their findings carry the source label.
+    sources[0] is the 223P standard (shapes_path), validated on the model alone. The enabled further sources
+    (conventions, REQ rules, …) are merged into one prepared validator (`_further_bundle`, cached) and run in
+    one pass on the model + 223P/Brick class hierarchy (so sh:class / sh:targetClass see subclasses) +
+    knowledge data; their findings carry the source label.
     """
 
     def __init__(self, shapes_path: str = DEFAULT_SHAPES_PATH, qudt_dir: str = qudtmod.DEFAULT_QUDT_DIR,
@@ -284,6 +357,7 @@ class S223Validator:
         self._prepared_mtime = {}    # path -> mtime the prepared validator was built from
         self._shapes_graphs = {}     # path -> rdflib shapes graph of the 223P source (for reason())
         self._hierarchy = None
+        self._bundle = None          # _FurtherBundle of the enabled further sources (rebuilt when its key changes)
         self._qudt = None
         self._qudt_loaded = False
 
@@ -400,18 +474,45 @@ class S223Validator:
                        message=f"Could not load {kind} '{source.label}': {reason}", source=source.label,
                        focus_label=source.path)
 
-    def _rules_graph(self, sources) -> Optional[rdflib.Graph]:
-        """All shapes of the given further sources that contain sh:rule (one graph), or None."""
-        merged, any_rules = rdflib.Graph(), False
-        for source in sources:
+    def _further_bundle(self, extra_sources) -> "_FurtherBundle":
+        """
+        One prepared validator for all `extra_sources` + the static data they see (class hierarchy, enabled
+        ontologies, instance files). Cached; rebuilt only when a file is toggled, added, removed or changes on
+        disk. A file that cannot be read or prepared on its own is left out and reported as a finding.
+        """
+        knowledge = [s for s in self.ontologies if s.enabled] + [s for s in self.instances if s.enabled]
+        key = (tuple((s.path, _mtime(s.path), s.label) for s in extra_sources),
+               tuple((s.path, _mtime(s.path)) for s in knowledge), self.shapes_path)
+        if self._bundle is not None and self._bundle.key == key:
+            return self._bundle
+        import shifty
+        problems, merged, shape_label = [], rdflib.Graph(), {}
+        for index, source in enumerate(extra_sources):
             try:
+                self._prepare_source(source, False)     # alone first: a broken file must not break the others
                 graph = load_graph(source.path)
-            except Exception:
+            except Exception as e:
+                problems.append(self._file_problem(source, e))
                 continue
-            if (None, SH.rule, None) in graph:
-                merged += graph
-                any_rules = True
-        return merged if any_rules else None
+            renamed, labels = _named_shapes(graph, index)
+            merged += renamed
+            for shape in labels:
+                shape_label[shape] = source.label
+        prepared = None
+        if len(merged):
+            try:
+                prepared = shifty.PreparedValidator(merged)
+            except Exception as e:
+                problems.append(Finding(severity="Warning", focus_node=rdflib.URIRef("urn:open223builder:further-shapes"),
+                                        message=f"Could not prepare the further shapes together: {str(e).splitlines()[0][:200]}",
+                                        source="Further shapes"))
+        static = rdflib.Graph()
+        static += self._class_hierarchy()
+        data, knowledge_problems = self._knowledge_data()
+        static += data
+        fallback = extra_sources[0].label if len(extra_sources) == 1 else "Further shapes"
+        self._bundle = _FurtherBundle(key, prepared, shape_label, static, problems + knowledge_problems, fallback)
+        return self._bundle
 
     def set_shapes_path(self, path: str):
         """Replace the 223P shapes file (keeps the extra sources)."""
@@ -492,83 +593,67 @@ class S223Validator:
         findings, reports, _ = self._validate(graph, reason=False)
         return findings, reports
 
-    def _extended_data(self, model: rdflib.Graph, extra_sources) -> Tuple[rdflib.Graph, rdflib.Graph, List[Finding]]:
-        """
-        Data graph of the further shapes: model + 223P/Brick class hierarchy + infer_connectivity + enabled
-        ontologies + instance files, after the sh:rules of all `extra_sources` ran together (sh:order across
-        files). Returns (data, triples the rules inferred, findings for unreadable files).
-        """
-        extended = rdflib.Graph()
-        extended += model
-        extended += self._class_hierarchy()
-        for t in infer_connectivity(model):
-            extended.add(t)
-        knowledge, problems = self._knowledge_data()
-        extended += knowledge
-        inferred = rdflib.Graph()
-        rules = self._rules_graph(extra_sources)
-        if rules is not None:
-            import shifty
-            result = shifty.infer(extended, rules, in_place=True)
-            delta = getattr(result, "inferred_ntriples", None)
-            if delta:
-                inferred.parse(data=delta if isinstance(delta, str) else delta.decode("utf-8"), format="nt")
-        return extended, inferred, problems
+    @staticmethod
+    def _findings_of(report: rdflib.Graph, label_of) -> List[Finding]:
+        out = []
+        for result in report.subjects(SH.resultSeverity, None):
+            constraint = report.value(result, SH.sourceConstraintComponent)
+            out.append(Finding(
+                severity=str(report.value(result, SH.resultSeverity)).split("#")[-1],
+                focus_node=report.value(result, SH.focusNode),
+                message=str(report.value(result, SH.resultMessage) or ""),
+                path=report.value(result, SH.resultPath),
+                value=report.value(result, SH.value),
+                constraint=str(constraint).split("#")[-1] if constraint else None,
+                source=label_of(result),
+            ))
+        return out
 
     def _validate(self, graph: rdflib.Graph, reason: bool):
+        """223P on the model alone, then all enabled further sources in one pass (see _further_bundle)."""
         self._prepare()
         model = self._model_graph(graph)
-        reasoned = None
         findings, reports = [], {}
-        extra = [s for s in self.sources[1:] if s.enabled]
-        extended, rule_triples, problems = None, None, []
-        if extra:
-            extended, rule_triples, problems = self._extended_data(model, extra)
-        findings.extend(problems)
-        model_subjects = None
-        for index, source in enumerate(self.sources):
-            if index > 0 and not source.enabled:
-                continue
-            try:
-                validator = self._prepare_source(source, index == 0)
-            except Exception as e:
-                if index == 0:
-                    raise
-                findings.append(self._file_problem(source, e))
-                continue
-            data = model if index == 0 else extended
-            if index == 0 and reason:
-                # pyshifty infers before validating; in_place keeps the derived triples in the copy
-                reasoned = self._reasoned_copy(graph, model)
-                conforms, report, _text = validator.validate(reasoned, in_place=True)
-                self._finish_reasoned(reasoned)
-            else:
-                conforms, report, _text = validator.validate(data)
-            reports[source.label] = report
-            for result in report.subjects(SH.resultSeverity, None):
-                severity = str(report.value(result, SH.resultSeverity)).split("#")[-1]
-                constraint = report.value(result, SH.sourceConstraintComponent)
-                finding = Finding(
-                    severity=severity,
-                    focus_node=report.value(result, SH.focusNode),
-                    message=str(report.value(result, SH.resultMessage) or ""),
-                    path=report.value(result, SH.resultPath),
-                    value=report.value(result, SH.value),
-                    constraint=str(constraint).split("#")[-1] if constraint else None,
-                    source=source.label,
-                )
-                if index > 0:
-                    if model_subjects is None:
-                        model_subjects = set(model.subjects())
-                    self._describe_outside(finding, data, model_subjects)
-                findings.append(finding)
 
-        if reasoned is not None and extended is not None:
-            # what the further shapes see beyond the model: instance data, ontology classes, rule inferences
-            knowledge, _ = self._knowledge_data()
-            reasoned += knowledge
-            reasoned += rule_triples
-        elif reasoned is not None and self.instances:
+        # 1. 223P: the model alone; pyshifty infers before validating, in_place keeps that in the copy
+        main = self._prepare_source(self.sources[0], True)
+        if reason:
+            reasoned = self._reasoned_copy(graph, model)
+            _conforms, report, _text = main.validate(reasoned, in_place=True)
+            self._finish_reasoned(reasoned)
+        else:
+            reasoned = None
+            _conforms, report, _text = main.validate(model)
+        reports[self.sources[0].label] = report
+        findings.extend(self._findings_of(report, lambda _r: MAIN_LABEL))
+
+        # 2. further sources: one merged validator, rules + constraints in one pass on model + static data
+        extra = [s for s in self.sources[1:] if s.enabled]
+        if extra:
+            bundle = self._further_bundle(extra)
+            findings.extend(bundle.problems)
+            if bundle.prepared is not None:
+                data = rdflib.Graph()
+                data += model
+                data += bundle.static
+                connectivity = list(infer_connectivity(model))
+                for t in connectivity:
+                    data.add(t)
+                _conforms, report, _text = bundle.prepared.validate(data, in_place=True)
+                further = self._findings_of(report, bundle.label_of(report))
+                model_subjects = set(model.subjects())
+                for finding in further:
+                    self._describe_outside(finding, data, model_subjects)
+                findings.extend(further)
+                reports.update(_split_report(report, bundle.label_of(report), [s.label for s in extra]))
+                if reasoned is not None:
+                    # what the further shapes see beyond the model: ontologies, instances, rule inferences
+                    # (not the builder's own infer_connectivity helper triples, unless 223P inferred them too)
+                    helper_only = [t for t in connectivity if t not in reasoned]
+                    reasoned += data
+                    for t in helper_only:
+                        reasoned.remove(t)
+        if reasoned is not None and not extra and self.instances:
             knowledge, _ = self._knowledge_data()
             reasoned += knowledge
         findings.sort(key=lambda f: (SEVERITY_ORDER.get(f.severity, 9), str(f.focus_node), f.message))
