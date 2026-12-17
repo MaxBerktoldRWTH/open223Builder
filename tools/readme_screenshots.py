@@ -271,16 +271,20 @@ def first_view(window, scale=1.6, valve_only=False):
 
 def shot_start_add_valve(window):
     """Step 1: Entities filtered to 'valve', a Two Way Valve dropped and selected, Inspector."""
+    window.resize(1130, 670)                    # half the area of the other window shots
+    pump(0.3)
     docks(window, bottom="", left="entity_dock")
     inspector_only(window)
+    window.resizeDocks([window.entity_dock], [230], Qt.Horizontal)
+    window.resizeDocks([window.properties_dock], [430], Qt.Horizontal)
     entity_row(window, "TwoWayValve", "valve")
     FIRST['valve'] = drop(window, "TwoWayValve", 200, 200, "Valve")
     select(window, FIRST['valve'])
     wait_for_validation(window)
     window.property_panel.tabs.setCurrentIndex(0)
-    first_view(window, valve_only=True)
+    first_view(window, scale=3.0, valve_only=True)
     previous = window._restore
-    window._restore = lambda: (previous(), window.entity_dock.widget().filter.setText(""))
+    window._restore = lambda: (previous(), window.entity_dock.widget().filter.setText(""), window.resize(*SIZE))
 
 
 def shot_start_add_datapoint(window):
