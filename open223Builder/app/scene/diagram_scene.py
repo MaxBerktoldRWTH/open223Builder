@@ -8,6 +8,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QGraphicsScene
 
+from open223Builder.core.pipeline import ProjectPipeline
 from open223Builder.app.scene import canvas_settings, layers, relation_picker, relations
 from open223Builder.app.scene.items import (
     CanvasProperties, ConnectableItem, Connection, ConnectionPoint, DomainSpace, PhysicalSpace, Property
@@ -50,8 +51,8 @@ class DiagramScene(QGraphicsScene):
         self.canvas_height = CanvasProperties.height
         self.paint_canvas = True    # False for off-screen scenes (thumbnails)
         self.loaded_canvas = None   # canvas settings found by the last load_from_turtle
-        self.loaded_instance_files = []     # visu:instanceFile paths found by the last load_from_turtle
-        self.instance_files = []    # instance data of the project (knowledge_ui), saved as visu:instanceFile
+        self.loaded_project_pipeline = None    # pipeline.ProjectPipeline found by the last load_from_turtle
+        self.project_pipeline = ProjectPipeline()   # project rows of the validation pipeline (visu:knowledgeFile)
         # inst_uri -> marker key: "Violation" / "Warning" (223P) or "source:<label>" (further shapes)
         self.validation_markers: Dict[rdflib.URIRef, str] = {}
         self.MARKER_COLORS = dict(DiagramScene.MARKER_COLORS)   # + one colour per further shapes file

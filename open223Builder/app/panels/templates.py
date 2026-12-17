@@ -14,6 +14,9 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QListWidget, QListWidgetItem, QToolButton, QLabel, QListView,
     QAbstractItemView
 )
+import logging
+
+log = logging.getLogger(__name__)
 
 TEMPLATE_MIME = "application/x-open223-template"
 THUMBNAIL_SIZE = QSize(120, 90)
@@ -163,7 +166,7 @@ class TemplateBrowser(QWidget):
                 try:
                     pixmap = self.thumbnail_renderer(path, THUMBNAIL_SIZE)
                 except Exception as e:
-                    print(f"Could not render template preview for {path}: {e}")
+                    log.error(f"Could not render template preview for {path}: {e}")
             if pixmap is None or pixmap.isNull():
                 pixmap = QPixmap(THUMBNAIL_SIZE)
                 pixmap.fill(QColor(245, 245, 245))

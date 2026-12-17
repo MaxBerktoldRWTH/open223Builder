@@ -31,11 +31,14 @@ from rdflib import RDF, XSD
 
 from open223Builder.core.namespaces import BACNET, BRICK, QUDT, QUDTQK, REF, S223
 from open223Builder.core.catalog import CACHE_DIR
+import logging
+
+log = logging.getLogger(__name__)
 
 BRICK_ONTOLOGY = URIRef("https://brickschema.org/schema/1.4/Brick")
 
 DEFAULT_BRICK_PATH = data_path("Brick.ttl")
-BRICK_CACHE_VERSION = 2
+BRICK_CACHE_VERSION = 3          # 3: BrickPoint.parents
 
 # Direct subclasses of brick:Point
 POINT_KINDS = ("Sensor", "Setpoint", "Command", "Status", "Alarm", "Parameter")
@@ -91,10 +94,20 @@ class BrickPoint:
     substances: List[str] = field(default_factory=list)   # Brick substance local names (incl. broader)
     deprecated: bool = False
     replaced_by: Optional[str] = None
+    parents: List[str] = field(default_factory=list)      # direct superclasses ("Point" for the kinds)
 
     @property
     def uri(self) -> URIRef:
         return BRICK[self.name]
+
+    def matches(self, text: str) -> bool:
+        """Every word of ``text`` occurs in the name or label (case-insensitive, '_' = space)."""
+        haystack = f"{self.name} {self.label}".replace("_", " ").lower()
+        return all(word in haystack for word in search_words(text))
+
+
+def search_words(text: str) -> List[str]:
+    return [w for w in re.split(r"[\s_]+", (text or "").lower()) if w]
 
 
 def _build(ttl_path: str) -> dict:
@@ -148,6 +161,9 @@ def _build(ttl_path: str) -> dict:
             "substances": substances,
             "deprecated": bool(g.value(cls, OWL.deprecated)),
             "replaced_by": _local(replaced) if replaced is not None else None,
+            "parents": sorted(_local(p) for p in g.objects(cls, RDFS.subClassOf)
+                              if isinstance(p, URIRef) and p != cls and (p in points or p == BRICK.Point)
+                              and str(p).startswith(str(BRICK))),
         }
     version = None
     for onto in g.subjects(RDF.type, OWL.Ontology):
@@ -160,6 +176,35 @@ class BrickCatalog:
         self.brick_version: str = data.get("brick_version", "")
         self.points: Dict[str, BrickPoint] = {
             name: BrickPoint(name=name, **info) for name, info in data.get("points", {}).items()}
+        self._children: Optional[Dict[str, List[str]]] = None
+
+    def children(self, name: str = "Point") -> List[str]:
+        """Direct subclasses of a point class (local names, sorted); "Point" gives the kinds.
+        Classes with several parents appear under each of them."""
+        if self._children is None:
+            tree: Dict[str, List[str]] = {}
+            for p in self.points.values():
+                for parent in p.parents or ["Point"]:
+                    tree.setdefault(parent, []).append(p.name)
+            self._children = {k: sorted(v) for k, v in tree.items()}
+        return self._children.get(name, [])
+
+    def ancestors(self, name: str) -> List[str]:
+        """One path from the kind down to ``name`` (first parent each step), e.g.
+        ['Sensor', 'Temperature_Sensor', 'Air_Temperature_Sensor']."""
+        path, seen = [], set()
+        while name in self.points and name not in seen:
+            seen.add(name)
+            path.insert(0, name)
+            parents = self.points[name].parents
+            name = parents[0] if parents else ""
+        return path
+
+    def search(self, text: str, include_deprecated=False) -> List[BrickPoint]:
+        """Point classes whose name/label contain every word of ``text``; shorter names first."""
+        found = [p for p in self.points.values()
+                 if (include_deprecated or not p.deprecated) and p.matches(text)]
+        return sorted(found, key=lambda p: (len(p.name), p.name))
 
     def __contains__(self, uri) -> bool:
         return _local(uri) in self.points
@@ -262,7 +307,7 @@ def load_brick_catalog(ttl_path: str = DEFAULT_BRICK_PATH) -> BrickCatalog:
         with open(cache, "w", encoding="utf-8") as f:
             json.dump(data, f)
     except OSError as e:
-        print(f"Could not write Brick catalog cache: {e}")
+        log.error(f"Could not write Brick catalog cache: {e}")
     return BrickCatalog(data)
 
 
@@ -324,8 +369,9 @@ def _device_iri(device_identifier: str, near: URIRef) -> URIRef:
 
 
 def write_reference(g: Graph, prop_uri: URIRef, ref: ExternalReference, brick: bool = True):
-    """Add the reference triples (223 and, with brick=True, Brick ref:) for one property."""
-    if ref is None or ref.is_empty():
+    """Add the reference triples (223 and, with brick=True, Brick ref:) for one property.
+    A reference without fields is still written when it has a node IRI (keeps the link to that node)."""
+    if ref is None or (ref.is_empty() and not ref.node):
         return
     if ref.protocol == "legacy":
         # never write the invalid literal form; the string becomes the BACnet object name

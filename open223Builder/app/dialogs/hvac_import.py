@@ -625,6 +625,8 @@ def import_hvac_dialog(window):
     QApplication.restoreOverrideCursor()
     if result.command is None:              # loaded like File → Open (open223-ifc layout): new project
         window.canvas.command_history.clear()     # also creates the page tabs (_on_history_changed)
+        window._saved_state = object()            # imported model is not saved yet: ask before closing
+        window._update_title()
         window.canvas_tabs.setCurrentWidget(window.canvas)
         from open223Builder.app.scene import layers
         layers.apply(window.canvas.scene)

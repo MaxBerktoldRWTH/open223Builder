@@ -7,6 +7,7 @@ __all__ = [
     "domains",
     "roles",
     "aspects",
+    "enumeration_kinds",
     "units",
     "quantity_kinds",
 ]
@@ -67,6 +68,23 @@ aspects: List[URIRef] = [
     S223['Aspect-SerialNumber'],
     S223['Aspect-Setpoint'],
     S223['Aspect-Threshold'],
+]
+
+# s223:hasEnumerationKind values for an EnumerableProperty (Inspector 'Enumeration kind'). 223P: exactly
+# one EnumerationKind; s223:hasValue must be an instance of it. Kinds used by data/datapoint_presets.json
+# first, then the further value sets of 223p.ttl that make sense for datapoints (Role/Domain/Aspect/
+# Substance kinds are used by other relations). Other kinds (e.g. BACtwin multi-state) are shown as found.
+enumeration_kinds: List[URIRef] = [
+    S223['Binary-OnOff'],
+    S223['Binary-Logical'],
+    S223['Binary-Position'],
+    S223['EnumerationKind-Binary'],
+    S223['EnumerationKind-Occupancy'],
+    S223['EnumerationKind-DayOfWeek'],
+    S223['EnumerationKind-ThermodynamicPhase'],
+    S223['EnumerationKind-ElectricalPhaseIdentifier'],
+    S223['EnumerationKind-ElectricalVoltagePhases'],
+    S223['EnumerationKind-Numerical'],
 ]
 
 units: List[URIRef] = [

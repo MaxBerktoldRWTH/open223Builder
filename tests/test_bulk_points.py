@@ -1,5 +1,5 @@
 """
-F6 of documentation/IFC_HVAC_IMPORT_SPEC.md: data points in bulk (app/dialogs/bulk_points.py).
+IFC import spec F6: data points in bulk (app/dialogs/bulk_points.py).
 
 Run from the project root:  python -m unittest tests.test_bulk_points -v
 """

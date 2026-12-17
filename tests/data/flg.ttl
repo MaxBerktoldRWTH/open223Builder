@@ -1,0 +1,530 @@
+@prefix bldg: <http://example.org/building#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+visu:canvas visu:gridSize 25 ;
+    visu:height 2000 ;
+    visu:width 3000 .
+
+bldg:CCUPsVCm a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:nNficZUJ ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:MMdeCbyG a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:pPyZCbaM ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:RPBuonmk a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:bhuxVtHf ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:ZpzqqFAA a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:SvjltJPO ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+bldg:cthZFFsC a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:VkkCfQSF ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:fThbjmHO a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:XDedCRGJ ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:nwFRgEAl a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:MsXwVqyy ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:pWumDlJm a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:pFabtsOK ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:rkrSYpHU a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:oNhcxbBA ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:uAaXfLlT a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf bldg:zcPPUSJb ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:AbQqBfPP a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:epvHcsux ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:pFabtsOK ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:CHxEZNUq a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:tlzLFvJd ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XDedCRGJ ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:CSwQmqoe a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:cdMiZsZc ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:nNficZUJ ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:EWYbRCzo a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:hSusLiua ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf bldg:XDedCRGJ ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:EXKrbKMm a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:tlzLFvJd ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:nNficZUJ ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:EkwkVUDa a s223:Pipe ;
+    s223:connectsAt bldg:embXRfMP,
+        bldg:lXKpUSCR ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:FVnRaxsT a s223:Pipe ;
+    s223:connectsAt bldg:cycETtZv,
+        bldg:opvrKuSp ;
+    s223:hasMedium s223:Water-HotWater .
+
+bldg:HwQheIKM a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty bldg:VphWryzC_T ;
+    s223:isConnectionPointOf bldg:VphWryzC ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:JCqVNzEz a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:cdMiZsZc ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:MgntrlpG ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:JXKTCdXF a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:RziENHrk ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:oNhcxbBA ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:KuXshRLJ a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:cmVJnqnd ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:pFabtsOK ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:LQDPWOHW a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:yryCrMMt ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:MDyximEG ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:MDyximEG a s223:Fan ;
+    s223:hasConnectionPoint bldg:LQDPWOHW,
+        bldg:UHuJTrDp ;
+    visu:positionX "325.0"^^xsd:float ;
+    visu:positionY "475.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
+bldg:MgntrlpG a s223:Fan ;
+    s223:hasConnectionPoint bldg:JCqVNzEz,
+        bldg:yjOxGScI ;
+    visu:positionX "875.0"^^xsd:float ;
+    visu:positionY "475.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:MsXwVqyy a s223:TemperatureSensor ;
+    rdfs:label "Supply air temperature sensor"^^xsd:string ;
+    s223:hasConnectionPoint bldg:CEHqsqHE,
+        bldg:nwFRgEAl ;
+    s223:hasObservationLocation bldg:CEHqsqHE ;
+    s223:hasRole s223:Role-Supply ;
+    s223:observes bldg:MsXwVqyy_T ;
+    visu:positionX "1262.5"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:MsXwVqyy_T a s223:QuantifiableObservableProperty ;
+    rdfs:label "Supply air temperature"^^xsd:string ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "-12.5"^^xsd:float ;
+    visu:positionY "-12.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+bldg:MwQzjZcB a s223:Pipe ;
+    s223:connectsAt bldg:pzJbnNtX,
+        bldg:yjOxGScI ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:RWKgWauk a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:hSusLiua ;
+    s223:hasMedium s223:Water-ChilledWater ;
+    s223:isConnectionPointOf bldg:zcPPUSJb ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:RziENHrk a s223:Pipe ;
+    s223:connectsAt bldg:JXKTCdXF,
+        bldg:MCVnSQUQ ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:TYJMqUtF a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty bldg:ljMooaIS_T ;
+    s223:isConnectionPointOf bldg:ljMooaIS ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:UHuJTrDp a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:dUOtFyUD ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:MDyximEG ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:VkkCfQSF a s223:TwoWayValve ;
+    s223:hasConnectionPoint bldg:cthZFFsC,
+        bldg:cycETtZv ;
+    s223:hasRole s223:Role-Heating ;
+    visu:positionX "975.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 270.0 .
+
+bldg:VphWryzC a s223:TemperatureSensor ;
+    rdfs:label "Extract air temperature sensor"^^xsd:string ;
+    s223:hasConnectionPoint bldg:HwQheIKM,
+        bldg:WlvdWViS ;
+    s223:hasObservationLocation bldg:HwQheIKM ;
+    s223:hasRole s223:Role-Return ;
+    s223:observes bldg:VphWryzC_T ;
+    visu:positionX "1262.5"^^xsd:float ;
+    visu:positionY "262.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:VphWryzC_T a s223:QuantifiableObservableProperty ;
+    rdfs:label "Extract air temperature"^^xsd:string ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "-12.5"^^xsd:float ;
+    visu:positionY "-12.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+bldg:WlvdWViS a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:cmVJnqnd ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:VphWryzC ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:bhuxVtHf a s223:TemperatureSensor ;
+    rdfs:label "Exhaust air temperature sensor"^^xsd:string ;
+    s223:hasConnectionPoint bldg:RPBuonmk,
+        bldg:cJauAhix ;
+    s223:hasObservationLocation bldg:cJauAhix ;
+    s223:hasRole s223:Role-Supply ;
+    s223:observes bldg:bhuxVtHf_T ;
+    visu:positionX "162.5"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:bhuxVtHf_T a s223:QuantifiableObservableProperty ;
+    rdfs:label "Exhaust air temperature"^^xsd:string ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "-12.5"^^xsd:float ;
+    visu:positionY "-12.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+bldg:cdMiZsZc a s223:Pipe ;
+    s223:connectsAt bldg:CSwQmqoe,
+        bldg:JCqVNzEz ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:cmVJnqnd a s223:Pipe ;
+    s223:connectsAt bldg:KuXshRLJ,
+        bldg:WlvdWViS ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:cycETtZv a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:FVnRaxsT ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:VkkCfQSF ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:dUOtFyUD a s223:Pipe ;
+    s223:connectsAt bldg:UHuJTrDp,
+        bldg:erFIIlrm ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:embXRfMP a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:EkwkVUDa ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:SvjltJPO ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:epvHcsux a s223:Pipe ;
+    s223:connectsAt bldg:AbQqBfPP,
+        bldg:iUFSkYjw ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:erFIIlrm a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:dUOtFyUD ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:SvjltJPO ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:fjPGmfbN a s223:Pipe ;
+    s223:connectsAt bldg:qfDYIuph,
+        bldg:vwuonjgt ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:gWyYRiaa a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:sYwoqhap ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XDedCRGJ ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:hSusLiua a s223:Pipe ;
+    s223:connectsAt bldg:EWYbRCzo,
+        bldg:RWKgWauk ;
+    s223:hasMedium s223:Water-ChilledWater .
+
+bldg:lMQMgTPU a s223:Pipe ;
+    s223:connectsAt bldg:nKUHtUzY,
+        bldg:xwNxEljg ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:ljMooaIS a s223:TemperatureSensor ;
+    rdfs:label "Outdoor air temperature sensor"^^xsd:string ;
+    s223:hasConnectionPoint bldg:TYJMqUtF,
+        bldg:qfDYIuph ;
+    s223:hasObservationLocation bldg:TYJMqUtF ;
+    s223:hasRole s223:Role-Supply ;
+    s223:observes bldg:ljMooaIS_T ;
+    visu:positionX "162.5"^^xsd:float ;
+    visu:positionY "262.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:ljMooaIS_T a s223:QuantifiableObservableProperty ;
+    rdfs:label "Outdoor air temperature"^^xsd:string ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "-12.5"^^xsd:float ;
+    visu:positionY "-12.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+bldg:opvrKuSp a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:FVnRaxsT ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:nNficZUJ ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:pzJbnNtX a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:MwQzjZcB ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:pPyZCbaM ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:qfDYIuph a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:fjPGmfbN ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:ljMooaIS ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:sYwoqhap a s223:Duct ;
+    s223:connectsAt bldg:CEHqsqHE,
+        bldg:gWyYRiaa ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:tlzLFvJd a s223:Duct ;
+    s223:connectsAt bldg:CHxEZNUq,
+        bldg:EXKrbKMm ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:vwuonjgt a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:fjPGmfbN ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:oNhcxbBA ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:xwNxEljg a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:lMQMgTPU ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:pPyZCbaM ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:yjOxGScI a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:MwQzjZcB ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:MgntrlpG ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:yryCrMMt a s223:Pipe ;
+    s223:connectsAt bldg:LQDPWOHW,
+        bldg:cJauAhix ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:zcPPUSJb a s223:TwoWayValve ;
+    s223:hasConnectionPoint bldg:RWKgWauk,
+        bldg:uAaXfLlT ;
+    s223:hasRole s223:Role-Cooling ;
+    visu:positionX "1125.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 270.0 .
+
+bldg:CEHqsqHE a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:sYwoqhap ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty bldg:MsXwVqyy_T ;
+    s223:isConnectionPointOf bldg:MsXwVqyy ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:MCVnSQUQ a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:RziENHrk ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XJePKJtv ;
+    s223:pairedConnectionPoint bldg:nKUHtUzY ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.3"^^xsd:float .
+
+bldg:SvjltJPO a s223:Junction ;
+    s223:hasConnectionPoint bldg:ZpzqqFAA,
+        bldg:embXRfMP,
+        bldg:erFIIlrm ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "465.0"^^xsd:float ;
+    visu:positionY "490.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:cJauAhix a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:yryCrMMt ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:hasProperty bldg:bhuxVtHf_T ;
+    s223:isConnectionPointOf bldg:bhuxVtHf ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:iUFSkYjw a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:epvHcsux ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XJePKJtv ;
+    s223:pairedConnectionPoint bldg:lXKpUSCR ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.3"^^xsd:float .
+
+bldg:lXKpUSCR a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:EkwkVUDa ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XJePKJtv ;
+    s223:pairedConnectionPoint bldg:iUFSkYjw ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.7"^^xsd:float .
+
+bldg:nKUHtUzY a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:lMQMgTPU ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XJePKJtv ;
+    s223:pairedConnectionPoint bldg:MCVnSQUQ ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.7"^^xsd:float .
+
+bldg:oNhcxbBA a s223:Junction ;
+    s223:hasConnectionPoint bldg:JXKTCdXF,
+        bldg:rkrSYpHU,
+        bldg:vwuonjgt ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "465.0"^^xsd:float ;
+    visu:positionY "265.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:pFabtsOK a s223:Junction ;
+    s223:hasConnectionPoint bldg:AbQqBfPP,
+        bldg:KuXshRLJ,
+        bldg:pWumDlJm ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "765.0"^^xsd:float ;
+    visu:positionY "265.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:pPyZCbaM a s223:Junction ;
+    s223:hasConnectionPoint bldg:MMdeCbyG,
+        bldg:pzJbnNtX,
+        bldg:xwNxEljg ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "765.0"^^xsd:float ;
+    visu:positionY "490.0"^^xsd:float ;
+    visu:rotation 180.0 .
+
+bldg:XDedCRGJ a s223:CoolingCoil ;
+    s223:hasConnectionPoint bldg:CHxEZNUq,
+        bldg:EWYbRCzo,
+        bldg:fThbjmHO,
+        bldg:gWyYRiaa ;
+    s223:hasRole s223:Role-Cooling ;
+    visu:positionX "1150.0"^^xsd:float ;
+    visu:positionY "450.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:XJePKJtv a s223:AirHeatExchanger ;
+    s223:hasConnectionPoint bldg:MCVnSQUQ,
+        bldg:iUFSkYjw,
+        bldg:lXKpUSCR,
+        bldg:nKUHtUzY ;
+    s223:hasRole s223:Role-HeatRecovery ;
+    visu:positionX "575.0"^^xsd:float ;
+    visu:positionY "325.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:nNficZUJ a s223:HeatingCoil ;
+    s223:hasConnectionPoint bldg:CCUPsVCm,
+        bldg:CSwQmqoe,
+        bldg:EXKrbKMm,
+        bldg:opvrKuSp ;
+    s223:hasRole s223:Role-Heating ;
+    visu:positionX "1000.0"^^xsd:float ;
+    visu:positionY "450.0"^^xsd:float ;
+    visu:rotation 0.0 .
+

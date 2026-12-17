@@ -1,7 +1,7 @@
 """Appearance: light / dark / system colour scheme of the user interface.
 
 - `apply_theme(mode)` switches the whole UI at runtime; `apply_saved_theme()` is called once in
-  `main.py` (setting `appearance/theme`: "system", "light" or "dark").
+  `open223Builder/__main__.py` (setting `appearance/theme`: "system", "light" or "dark").
 - Qt >= 6.8: `QStyleHints.setColorScheme`. If the active style ignores it (older Qt, or a style without
   dark support such as "windowsvista"), Fusion with an explicit palette is used instead.
 - The drawing paper stays white in every mode (symbols are black-line SVGs, see DEVELOPER_GUIDE

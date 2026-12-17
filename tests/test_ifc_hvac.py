@@ -1,6 +1,7 @@
 """
 Direct IFC -> 223 conversion (open223-ifc via ifc/converter.py) and the IFC path of File → Import IFC…
-Uses tests/data/HG.ifc (EON ERC main building, Revit IFC4X3); skipped without ifcopenshell.
+Uses HG.ifc (E.ON ERC main building, Revit IFC4X3; not in the public repository – put it in tests/data/ or set
+$OPEN223_TEST_IFC); skipped without it or without open223-ifc / ifcopenshell (extra [test]).
 
 Run from the project root:  python -m unittest tests.test_ifc_hvac -v
 """
@@ -28,8 +29,21 @@ from open223Builder.app.window import DiagramScene, scene_to_graph  # noqa: E402
 from open223Builder.app.scene.commands import CommandHistory  # noqa: E402
 from open223Builder.app.scene.items import PhysicalSpace  # noqa: E402
 
-HG_IFC = os.path.join(ROOT, "tests", "data", "HG.ifc")
-AVAILABLE = ifcmod.ifcopenshell_available() and os.path.isfile(HG_IFC)
+HG_IFC = os.environ.get("OPEN223_TEST_IFC") or os.path.join(ROOT, "tests", "data", "HG.ifc")  # not published: building model of the E.ON ERC main building
+
+
+def _ifc_tools_available() -> bool:
+    """open223-ifc (the converter) and ifcopenshell (used here to build small IFC files)."""
+    try:
+        import ifcopenshell  # noqa: F401
+        import open223_ifc  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+IFC_TOOLS = _ifc_tools_available()
+AVAILABLE = IFC_TOOLS and os.path.isfile(HG_IFC)
 
 
 def s223_type(g, node):
@@ -44,7 +58,7 @@ def new_scene():
     return scene
 
 
-@unittest.skipUnless(AVAILABLE, "needs ifcopenshell and tests/data/HG.ifc")
+@unittest.skipUnless(AVAILABLE, "needs open223-ifc, ifcopenshell and tests/data/HG.ifc")
 class ConvertTest(unittest.TestCase):
 
     @classmethod
@@ -183,7 +197,7 @@ def make_actuator_ifc(path):
     f.write(path)
 
 
-@unittest.skipUnless(ifcmod.ifcopenshell_available(), "needs ifcopenshell")
+@unittest.skipUnless(IFC_TOOLS, "needs open223-ifc and ifcopenshell")
 class ActuatorTest(unittest.TestCase):
 
     @classmethod
@@ -260,7 +274,7 @@ def make_terminal_box_ifc(path):
     f.write(path)
 
 
-@unittest.skipUnless(ifcmod.ifcopenshell_available(), "needs ifcopenshell")
+@unittest.skipUnless(IFC_TOOLS, "needs open223-ifc and ifcopenshell")
 class TerminalBoxTest(unittest.TestCase):
 
     @classmethod
@@ -287,7 +301,7 @@ class TerminalBoxTest(unittest.TestCase):
         self.assertEqual(self.type_of("0Box000000000000000004"), S223.TerminalUnit)   # "T-Stück": still a box
 
 
-@unittest.skipUnless(ifcmod.ifcopenshell_available(), "needs ifcopenshell")
+@unittest.skipUnless(IFC_TOOLS, "needs open223-ifc and ifcopenshell")
 class ClassMappingTest(unittest.TestCase):
     """IFC class + PredefinedType -> 223P class (EQUIPMENT_CLASSES), names never matter."""
     CASES = [  # (IFC class, PredefinedType, name, expected 223P class)
@@ -331,7 +345,7 @@ class ClassMappingTest(unittest.TestCase):
         self.assertEqual(g.value(co, S223.ofSubstance), S223["Constituent-CO"])
 
 
-@unittest.skipUnless(AVAILABLE, "needs ifcopenshell and tests/data/HG.ifc")
+@unittest.skipUnless(AVAILABLE, "needs open223-ifc, ifcopenshell and tests/data/HG.ifc")
 class ImportIfcTest(unittest.TestCase):
 
     def test_import_layout_undo_and_second_import(self):
@@ -479,7 +493,7 @@ def make_zone_ifc(path):
     f.write(path)
 
 
-@unittest.skipUnless(ifcmod.ifcopenshell_available(), "needs ifcopenshell")
+@unittest.skipUnless(IFC_TOOLS, "needs open223-ifc and ifcopenshell")
 class ZoneTest(unittest.TestCase):
 
     @classmethod

@@ -30,7 +30,7 @@ from open223Builder.core.namespaces import IFCOWL  # noqa: E402
 from open223Builder.core.namespaces import S223  # noqa: E402
 
 SAMPLE = os.path.join(ROOT, "tests", "data", "hvac_mapping_sample.ttl")
-HG_IFC = os.path.join(ROOT, "tests", "data", "HG.ifc")
+HG_IFC = os.environ.get("OPEN223_TEST_IFC") or os.path.join(ROOT, "tests", "data", "HG.ifc")  # not published: building model of the E.ON ERC main building
 
 
 def _have_ifc() -> bool:

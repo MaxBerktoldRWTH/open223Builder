@@ -58,7 +58,7 @@ class DatapointTabTest(unittest.TestCase):
         panel = PropertyPanel(None)
         panel.update_properties(Selection([fan]))
         self.assertTrue(panel.tabs.isTabVisible(panel.DATAPOINT_TAB))
-        self.assertEqual(panel.tabs.tabText(panel.DATAPOINT_TAB), "Datapoints (2)")
+        self.assertEqual(panel.tabs.tabText(panel.DATAPOINT_TAB), "s223.hasProperty (2)")
         self.assertIs(panel.datapoint_tab.owner, fan)
 
         # a selected property shows its owner's list, too

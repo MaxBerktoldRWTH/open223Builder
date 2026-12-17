@@ -27,7 +27,7 @@ from open223Builder.app.panels import datapoints as dp
 
 PROP_ROLE = Qt.UserRole
 OWNER_ROLE = Qt.UserRole + 1
-COLUMNS = ["Datapoint", "Kind", "Unit", "Brick class", "BACnet"]
+COLUMNS = ["Datapoint", "rdf.type", "qudt.hasUnit", "rdf.type (Brick)", "s223.hasExternalReference"]
 
 
 def can_own_datapoints(item) -> bool:

@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QShortcut
 
 from open223Builder.core.namespaces import (
-    BACNET, BLDG, BRICK, IFCOWL, OWL, QUDT, QUDTQK, QUDTU, RDF, RDFS, REF, S223, XSD,
+    BACNET, BLDG, BRICK, FLOW, IFCOWL, OWL, QUDT, QUDTQK, QUDTU, RDF, RDFS, REF, S223, XSD,
 )
 
 MAX_ROWS = 5000
@@ -30,7 +30,7 @@ PREFIXES = {
     prefix: str(ns) for prefix, ns in {
         "s223": S223, "bldg": BLDG, "rdf": RDF, "rdfs": RDFS, "owl": OWL, "xsd": XSD,
         "qudt": QUDT, "unit": QUDTU, "quantitykind": QUDTQK,
-        "brick": BRICK, "ref": REF, "bacnet": BACNET, "ifc": IFCOWL,
+        "brick": BRICK, "ref": REF, "bacnet": BACNET, "ifc": IFCOWL, "flow": FLOW,
     }.items()
 }
 
@@ -47,6 +47,39 @@ EXAMPLES = [
      "  OPTIONAL { ?from rdfs:label ?fromLabel }\n"
      "  OPTIONAL { ?to rdfs:label ?toLabel }\n"
      "} ORDER BY ?fromLabel"),
+    # open223-flow relations (../open223-flow/flow.ttl): one edge per Connection, typed by medium and role,
+    # through the parts of containers, never out of a room – so `+` paths stay meaningful
+    ("Flow: direct edges by medium / role (open223-flow)",
+     "SELECT ?from ?fromLabel ?relation ?to ?toLabel WHERE {\n"
+     "  ?from ?relation ?to .\n"
+     "  FILTER (STRSTARTS(STR(?relation), \"" + str(FLOW) + "\") && ?relation != flow:feeds)\n"
+     "  OPTIONAL { ?from rdfs:label ?fromLabel }\n"
+     "  OPTIONAL { ?to rdfs:label ?toLabel }\n"
+     "} ORDER BY ?relation ?fromLabel"),
+    ("Flow: terminal units supplied by each AHU",
+     "SELECT DISTINCT ?ahu ?ahuLabel ?terminal ?terminalLabel WHERE {\n"
+     "  ?ahu a/rdfs:subClassOf* s223:AirHandlingUnit ; s223:contains* ?part .\n"
+     "  ?part flow:suppliesAir+ ?terminal .\n"
+     "  ?terminal a/rdfs:subClassOf* s223:TerminalUnit .\n"
+     "  OPTIONAL { ?ahu rdfs:label ?ahuLabel }\n"
+     "  OPTIONAL { ?terminal rdfs:label ?terminalLabel }\n"
+     "} ORDER BY ?ahuLabel ?terminalLabel"),
+    ("Flow: rooms reached downstream of each terminal",
+     "SELECT DISTINCT ?terminal ?terminalLabel ?room ?roomLabel WHERE {\n"
+     "  ?terminal a/rdfs:subClassOf* s223:TerminalUnit ; flow:feeds+ ?ds .\n"
+     "  ?ds a s223:DomainSpace .\n"
+     "  OPTIONAL { ?room s223:encloses ?ds . OPTIONAL { ?room rdfs:label ?roomLabel } }\n"
+     "  OPTIONAL { ?terminal rdfs:label ?terminalLabel }\n"
+     "} ORDER BY ?terminalLabel"),
+    ("Flow: coils on each water supply path",
+     "SELECT DISTINCT ?source ?sourceLabel ?coil ?coilLabel WHERE {\n"
+     "  ?source flow:suppliesWater ?first .\n"
+     "  FILTER NOT EXISTS { ?upstream flow:suppliesWater ?source }\n"
+     "  ?source flow:suppliesWater+ ?coil .\n"
+     "  ?coil a/rdfs:subClassOf* s223:Coil .\n"
+     "  OPTIONAL { ?source rdfs:label ?sourceLabel }\n"
+     "  OPTIONAL { ?coil rdfs:label ?coilLabel }\n"
+     "} ORDER BY ?sourceLabel ?coilLabel"),
     ("Medium of every connection (inferred)",
      "SELECT ?connection ?label ?medium WHERE {\n"
      "  ?connection a/rdfs:subClassOf* s223:Connection ;\n"

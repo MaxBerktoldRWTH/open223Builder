@@ -18,20 +18,18 @@ from open223Builder.core.namespaces import BLDG  # noqa: E402
 class PackageLookupTest(unittest.TestCase):
 
     def test_missing_package_is_an_import_error(self):
-        with mock.patch.dict(sys.modules, {"open223_ifc": None}), \
-                mock.patch.object(ifc_converter, "SIBLING_SRC", "/does/not/exist"), \
-                mock.patch.dict(os.environ, {"OPEN223_IFC_SRC": ""}):
+        with mock.patch.dict(sys.modules, {"open223_ifc": None}):
             self.assertFalse(ifc_converter.available())
             with self.assertRaises(IfcImportError) as ctx:
                 ifc_converter.convert("x.ifc")
             self.assertIn("open223-ifc", str(ctx.exception))
 
-    @unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed and no ../open223-ifc checkout")
+    @unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed (pip install open223-ifc)")
     def test_errors_of_the_package_are_reraised(self):
         with self.assertRaises(IfcImportError):
             ifc_converter.convert(os.path.join(os.path.dirname(__file__), "data", "missing.ifc"))
 
-    @unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed and no ../open223-ifc checkout")
+    @unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed (pip install open223-ifc)")
     def test_base_iri_is_the_builder_namespace(self):
         captured = {}
 

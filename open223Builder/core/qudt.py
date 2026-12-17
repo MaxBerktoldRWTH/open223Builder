@@ -39,7 +39,8 @@ QUDT_CACHE_VERSION = 1
 # predicates of a unit / quantity kind that the 223P shapes and rules use
 _KEEP = (RDF.type, QUDT.hasDimensionVector, QUDT.hasQuantityKind)
 # relations in a model that point to units / quantity kinds
-_REFERENCES = (QUDT.hasUnit, QUDT.hasQuantityKind, BRICK.hasUnit)
+REFERENCES = (QUDT.hasUnit, QUDT.hasQuantityKind, BRICK.hasUnit)
+_REFERENCES = REFERENCES
 
 
 def qudt_files(qudt_dir: str = DEFAULT_QUDT_DIR):
@@ -120,3 +121,12 @@ def context_for(model: Graph, index: Optional[Graph]) -> Graph:
     for t in _hierarchy(index):
         context.add(t)
     return context
+
+
+def unknown_terms(model: Graph, index: Optional[Graph]) -> Set[URIRef]:
+    """Units / quantity kinds referenced in `model` that the QUDT index does not define (no rdf:type there).
+    Empty without an index (no QUDT files: nothing can be told apart)."""
+    if index is None:
+        return set()
+    terms = {o for p in REFERENCES for o in model.objects(None, p) if isinstance(o, URIRef)}
+    return {t for t in terms if (t, RDF.type, None) not in index}

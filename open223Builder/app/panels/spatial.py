@@ -17,7 +17,7 @@ Rooms and domain spaces do not have to be drawn on the canvas ("hidden"): a buil
 can live in the tree only, while the schematic shows the plant.
 
 Every element row can be dragged onto a diagram page (ELEMENT_MIME): elements not drawn yet appear
-there, elements drawn on another page get a proxy (app/scene/pages.py, documentation/PAGES_SPEC.md).
+there, elements drawn on another page get a proxy (app/scene/pages.py).
 """
 from typing import List, Optional
 

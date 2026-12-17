@@ -1,12 +1,14 @@
-"""Edit → Preferences… : application-wide settings (currently: appearance).
+"""Edit → Preferences… : application-wide settings (appearance, autosave).
 
-Changes are previewed immediately; OK saves them (QSettings), Cancel restores the previous state.
+Theme changes are previewed immediately; OK saves everything (QSettings), Cancel restores the previous state.
 New sections go into `PreferencesDialog` as further group boxes.
 """
 
-from PySide6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox, QLabel, QVBoxLayout
+from PySide6.QtCore import QSettings
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox, QLabel, QSpinBox,
+                               QVBoxLayout)
 
-from open223Builder.app import theme
+from open223Builder.app import autosave, theme
 
 
 class PreferencesDialog(QDialog):
@@ -28,12 +30,27 @@ class PreferencesDialog(QDialog):
         hint.setStyleSheet("color: gray;")
         form.addRow("", hint)
 
+        self.settings = QSettings("EONERC", "open223Builder")
+        saving = QGroupBox("Autosave")
+        saving_form = QFormLayout(saving)
+        self.autosave_spin = QSpinBox()
+        self.autosave_spin.setRange(0, 60)
+        self.autosave_spin.setSuffix(" min")
+        self.autosave_spin.setSpecialValueText("Off")
+        self.autosave_spin.setValue(autosave.interval_minutes(self.settings))
+        saving_form.addRow("Interval:", self.autosave_spin)
+        note = QLabel("Unsaved changes are kept in a recovery file and offered after a crash.")
+        note.setWordWrap(True)
+        note.setStyleSheet("color: gray;")
+        saving_form.addRow("", note)
+
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
         layout = QVBoxLayout(self)
         layout.addWidget(appearance)
+        layout.addWidget(saving)
         layout.addStretch(1)
         layout.addWidget(buttons)
         self.setMinimumWidth(340)
@@ -43,6 +60,7 @@ class PreferencesDialog(QDialog):
 
     def accept(self):
         theme.save_mode(self.mode())
+        self.settings.setValue(autosave.SETTINGS_KEY, self.autosave_spin.value())
         super().accept()
 
     def reject(self):

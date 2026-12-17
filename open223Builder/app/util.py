@@ -3,7 +3,8 @@ Small Qt helpers shared by the canvas, panels and the main window.
 """
 from PySide6.QtWidgets import QMainWindow, QMessageBox, QWidget
 
-from open223Builder.app.scene.commands import Command
+# Single definition lives with the items; re-exported here for panels and the window.
+from open223Builder.app.scene.items.base import push_command_to_scene  # noqa: F401
 
 
 def popup(window_title: str, text: str):
@@ -13,13 +14,6 @@ def popup(window_title: str, text: str):
     msg.setIcon(QMessageBox.Information)
     msg.setStandardButtons(QMessageBox.Ok)
     msg.exec()
-
-
-def push_command_to_scene(scene, command: 'Command'):
-    if hasattr(scene, 'command_history'):
-        return scene.command_history.push(command)
-
-    return None
 
 
 def find_status_bar(item):

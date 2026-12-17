@@ -105,6 +105,55 @@ class PortTest(unittest.TestCase):
             expected = {S223.InletConnectionPoint: -1, S223.OutletConnectionPoint: 1}.get(cp.type_uri, 0)
             self.assertEqual(direction, expected)
 
+    def test_maps_to_route_is_editable_saved_and_undoable(self):
+        """mapsTo lines get draggable segments like pipes/ducts: bends on the inner point,
+        layout-only undo step, saved sheet-relative as visu:mapsToRouteBends, reset to automatic."""
+        import tempfile
+        from open223Builder.core.namespaces import VISU
+        from open223Builder.app.scene.commands import ChangeAttributeCommand, layout_only
+        from open223Builder.app.scene.sheets import MapsToLink
+        scene, ahu = load()
+        scene.sheets.rect(ahu)
+        scene.sync_maps_to_links()
+        link = next((l for l in scene.items() if isinstance(l, MapsToLink) and l.cp.maps_to.connectable is ahu),
+                    None)
+        self.assertIsNotNone(link)
+        link.setSelected(True)
+        self.assertTrue(link.route_handles())                  # segment handles like a connection
+        cp = link.cp
+        auto = maps_to_route(scene.sheets, cp)[0]
+        vertical, values = link._route.bends
+        bends = (vertical, (values[0] + 50,))
+        command = ChangeAttributeCommand([link], 'route_bends', bends, update_func=lambda c: c.update_path())
+        self.assertTrue(layout_only(command))
+        scene.command_history.push(command)
+        self.assertEqual(cp.maps_to_bends, bends)
+        moved = maps_to_route(scene.sheets, cp)[0]
+        self.assertNotEqual([(p.x(), p.y()) for p in moved], [(p.x(), p.y()) for p in auto])
+        for p, q in zip(moved, moved[1:]):
+            self.assertTrue(abs(p.x() - q.x()) < 0.01 or abs(p.y() - q.y()) < 0.01)
+
+        # saved relative to the sheet, restored in scene coordinates
+        g = quiet(scene_to_graph, scene)
+        self.assertIsNotNone(g.value(cp.inst_uri, VISU.mapsToRouteBends))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "m.ttl")
+            g.serialize(path, format="turtle")
+            other = DiagramScene()
+            other.command_history = CommandHistory()
+            self.assertTrue(quiet(load_from_turtle, other, path, remap_uris=False))
+        from open223Builder.app.scene.items import shift_bends
+        loaded = next(i for i in other.items() if isinstance(i, ConnectionPoint) and i.inst_uri == cp.inst_uri)
+        o1 = scene.sheets.rect(ahu).topLeft()
+        o2 = other.sheets.rect(loaded.maps_to.connectable).topLeft()
+        self.assertEqual(loaded.maps_to_bends, shift_bends(bends, o2.x() - o1.x(), o2.y() - o1.y()))
+
+        scene.command_history.undo()
+        self.assertIsNone(cp.maps_to_bends)
+        scene.command_history.redo()
+        link._route_reset()                                     # double click = automatic route
+        self.assertIsNone(cp.maps_to_bends)
+
 
 if __name__ == "__main__":
     unittest.main()

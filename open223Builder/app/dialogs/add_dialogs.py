@@ -4,7 +4,7 @@ from PySide6.QtCore import Signal, Qt
 from PySide6.QtWidgets import (
     QGraphicsScene, QWidget, QFormLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout, QHBoxLayout,
     QComboBox, QDialog, QDoubleSpinBox, QTabWidget, QGroupBox, QListWidget, QListWidgetItem, QSpinBox,
-    QCompleter
+    QSplitter, QScrollArea, QTreeWidget, QTreeWidgetItem
 )
 
 from open223Builder.core.library import (
@@ -119,52 +119,70 @@ HEADER = "__header__"
 
 class AddDatapointDialog(QDialog):
     """
-    *Add Datapoint*: choose a datapoint type (curated list, fitting ones first, or any Brick point
-    class) – it fills the 223P, Brick and BACnet sections below, which stay editable.
+    *Add Datapoint*: left a type chooser (search field + tree: Custom, types suggested for the
+    owner, other curated types by group, the Brick point class hierarchy); choosing a type fills
+    the 223P, Brick and BACnet sections on the right, which stay editable.
     ``get_property_data()`` returns the dict for ``AddPropertyCommand`` / ``Property.new``.
     """
 
     def __init__(self, parent_item, parent=None):
         super().__init__(parent)
         from open223Builder.app.panels.brick_widgets import (
-            BrickClassPicker, BacnetReferenceEditor, BrickConsistencyLabel, identity_text)
+            BrickClassPicker, BacnetReferenceEditor, BrickConsistencyLabel, identity_text, SearchField)
         from open223Builder.core import datapoint_presets as presets
         self._presets = presets
         self._identity_text = identity_text
         self.parent_item = parent_item
         self.setWindowTitle(f"Add Datapoint to {_owner_name(parent_item)}")
-        self.setMinimumWidth(460)
+        self.resize(1000, 720)
         self.enumeration_kind = None
         self._filling = False
 
         outer = QVBoxLayout(self)
         intro = QLabel("A datapoint is <b>one RDF node</b>: a 223P property that can also be typed as a "
-                       "Brick point and carry a BACnet reference. Pick a type to fill all three.")
+                       "Brick point and carry a BACnet reference. Pick a type on the left to fill all three.")
         intro.setWordWrap(True)
         outer.addWidget(intro)
+        splitter = QSplitter(Qt.Horizontal)
+        outer.addWidget(splitter, 1)
 
-        # --- type ------------------------------------------------------------------------------
-        type_form = QFormLayout()
-        self.preset = QComboBox()
-        self.preset.setEditable(True)
-        self.preset.setInsertPolicy(QComboBox.NoInsert)
-        self.preset.setMaxVisibleItems(25)
-        self.preset.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
-        self.preset.setMinimumContentsLength(30)   # ~900 entries: do not size to the longest
-        completer = self.preset.completer()
-        completer.setFilterMode(Qt.MatchContains)
-        completer.setCompletionMode(QCompleter.PopupCompletion)
-        completer.setCaseSensitivity(Qt.CaseInsensitive)
+        # --- type chooser (left) ---------------------------------------------------------------
+        chooser = QWidget()
+        chooser_layout = QVBoxLayout(chooser)
+        chooser_layout.setContentsMargins(0, 0, 0, 0)
+        chooser_layout.addWidget(QLabel("<b>Type</b>"))
+        self.search = SearchField("Search types and Brick classes, e.g. supply air temp")
+        self.search.searchChanged.connect(self._apply_search)
+        chooser_layout.addWidget(self.search)
+        self.preset = QTreeWidget()
+        self.preset.setHeaderHidden(True)
+        self.preset.setUniformRowHeights(True)
+        self.search.tree = self.preset
         self._fill_presets()
-        self.preset.activated.connect(self._on_preset_activated)
-        type_label = QLabel("<b>Type:</b>")
-        type_label.setToolTip("Predefined datapoint types (fitting ones first) and every Brick point class – type to search")
-        type_form.addRow(type_label, self.preset)
+        self.preset.currentItemChanged.connect(lambda item, _prev: self._on_preset_item(item))
+        self.preset.itemActivated.connect(lambda item, _col: self.add_button.setFocus())
+        chooser_layout.addWidget(self.preset, 1)
+        self.preset_count = QLabel()
+        self.preset_count.setStyleSheet("color: gray;")
+        chooser_layout.addWidget(self.preset_count)
         self.preset_info = QLabel()
         self.preset_info.setWordWrap(True)
-        self.preset_info.setStyleSheet("color: gray;")
-        type_form.addRow("", self.preset_info)
-        outer.addLayout(type_form)
+        self.preset_info.setMinimumHeight(48)
+        self.preset_info.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        chooser_layout.addWidget(self.preset_info)
+        splitter.addWidget(chooser)
+
+        fields = QWidget()
+        fields_layout = QVBoxLayout(fields)
+        fields_layout.setContentsMargins(0, 0, 0, 0)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QScrollArea.NoFrame)
+        scroll.setWidget(fields)
+        splitter.addWidget(scroll)
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([440, 540])
 
         # --- 223P ------------------------------------------------------------------------------
         box_223 = QGroupBox("223P property")
@@ -197,17 +215,17 @@ class AddDatapointDialog(QDialog):
         self.enumeration_label.setToolTip("s223:hasEnumerationKind (set by the datapoint type)")
         self.value = QLineEdit()
         # s223:hasInternalReference (another datapoint) is picked in the Inspector after adding
-        layout.addRow("223P class:", self.property_type)
+        layout.addRow("rdf.type:", self.property_type)
         layout.addRow("Tag letter:", self.identifier)
-        layout.addRow("Label:", self.label_edit)
-        layout.addRow("Comment:", self.comment_edit)
-        layout.addRow("Aspect:", self.aspect)
-        layout.addRow("Medium:", self.medium)
-        layout.addRow("Quantity kind:", self.quantity_kind)
-        layout.addRow("Unit:", self.unit)
-        layout.addRow("Enumeration kind:", self.enumeration_label)
-        layout.addRow("Value:", self.value)
-        outer.addWidget(box_223)
+        layout.addRow("rdfs.label:", self.label_edit)
+        layout.addRow("rdfs.comment:", self.comment_edit)
+        layout.addRow("s223.hasAspect:", self.aspect)
+        layout.addRow("s223.ofMedium:", self.medium)
+        layout.addRow("qudt.hasQuantityKind:", self.quantity_kind)
+        layout.addRow("qudt.hasUnit:", self.unit)
+        layout.addRow("s223.hasEnumerationKind:", self.enumeration_label)
+        layout.addRow("s223.hasValue:", self.value)
+        fields_layout.addWidget(box_223)
 
         # --- Brick -----------------------------------------------------------------------------
         box_brick = QGroupBox("Brick point (extra rdf:type on the same node)")
@@ -215,20 +233,21 @@ class AddDatapointDialog(QDialog):
         self.brick_class = BrickClassPicker()
         self.brick_class.classChosen.connect(self._on_brick_chosen)
         self.brick_badge = BrickConsistencyLabel()
-        brick_layout.addRow("Brick class:", self.brick_class)
+        brick_layout.addRow("rdf.type (Brick):", self.brick_class)
         brick_layout.addRow("", self.brick_badge)
-        outer.addWidget(box_brick)
+        fields_layout.addWidget(box_brick)
 
         # --- BACnet ----------------------------------------------------------------------------
         box_bacnet = QGroupBox("BACnet reference (optional)")
         bacnet_layout = QVBoxLayout(box_bacnet)
         self.external_reference = BacnetReferenceEditor()
         bacnet_layout.addWidget(self.external_reference)
-        outer.addWidget(box_bacnet)
+        fields_layout.addWidget(box_bacnet)
 
         self.identity = QLabel()
         self.identity.setWordWrap(True)
-        outer.addWidget(self.identity)
+        fields_layout.addWidget(self.identity)
+        fields_layout.addStretch(1)
 
         for combo in (self.property_type, self.aspect, self.medium, self.quantity_kind):
             combo.currentIndexChanged.connect(self._on_223_changed)
@@ -246,51 +265,90 @@ class AddDatapointDialog(QDialog):
 
         self._brick_current = None
         self._on_223_changed()
+        self._apply_search("")
+        self.search.setFocus()
 
     # --- type list -----------------------------------------------------------------------------
-    def _header(self, text):
-        self.preset.addItem(text, HEADER)
-        index = self.preset.count() - 1
-        item = self.preset.model().item(index)
-        if item is not None:
-            item.setEnabled(False)
-            font = item.font()
-            font.setBold(True)
-            item.setFont(font)
+    def _header(self, text, parent=None):
+        from open223Builder.app.panels.brick_widgets import SEARCH_ROLE
+        item = QTreeWidgetItem(self.preset if parent is None else parent, [text])
+        item.setData(0, SEARCH_ROLE, text.lower())
+        item.setFlags(item.flags() & ~Qt.ItemIsSelectable)
+        font = item.font(0)
+        font.setBold(True)
+        item.setFont(0, font)
+        return item
 
-    def _add_preset_item(self, preset):
-        self.preset.addItem(preset.name, preset.id)
-        self.preset.setItemData(self.preset.count() - 1, preset.summary(), Qt.ToolTipRole)
+    def _add_preset_item(self, parent, preset):
+        from open223Builder.app.panels.brick_widgets import KEY_ROLE, SEARCH_ROLE, search_text
+        item = QTreeWidgetItem(parent, [preset.name])
+        item.setData(0, KEY_ROLE, preset.id)
+        item.setData(0, SEARCH_ROLE, search_text(preset.name, preset.group, preset.brick_class,
+                                                 preset.quantity_kind, preset.medium))
+        item.setToolTip(0, preset.summary() + (f"<br>{preset.description}" if preset.description else ""))
+        return item
 
     def _fill_presets(self):
+        from open223Builder.app.panels.brick_widgets import KEY_ROLE, SEARCH_ROLE, add_brick_hierarchy
         p = self._presets
         owner_medium = getattr(self.parent_item, 'medium', None)
         fitting, others = p.presets_for(datapoint_owner_classes(self.parent_item), owner_medium)
-        self.preset.addItem("Custom – fill in the fields below", CUSTOM)
+        custom = QTreeWidgetItem(self.preset, ["Custom – fill in the fields yourself"])
+        custom.setData(0, KEY_ROLE, CUSTOM)
+        custom.setData(0, SEARCH_ROLE, "custom")
         if fitting:
-            self._header(f"— Suggested for {_owner_name(self.parent_item)} —")
+            header = self._header(f"Suggested for {_owner_name(self.parent_item)}")
             for preset in fitting:
-                self._add_preset_item(preset)
+                self._add_preset_item(header, preset)
+            header.setExpanded(True)
         if others:
-            self._header("— Other types —")
+            header = self._header("Other types")
+            groups = {}
             for preset in others:
-                self._add_preset_item(preset)
-        self._header("— Brick point classes —")
-        for name in p.brick_preset_names():
-            self.preset.addItem("Brick: " + name, "brick:" + name)
-        self.preset.setCurrentIndex(0)
+                if preset.group not in groups:
+                    groups[preset.group] = self._header(preset.group, header)
+                self._add_preset_item(groups[preset.group], preset)
+        self._brick_header = self._header("Brick point classes (hierarchy)")
+        add_brick_hierarchy(self._brick_header)
+        self._brick_header.setExpanded(True)
+        self.preset.setCurrentItem(custom)
+
+    def _apply_search(self, text):
+        from open223Builder.app.panels.brick_widgets import filter_tree
+        from open223Builder.core.brick import load_brick_catalog
+        catalog = load_brick_catalog()
+
+        def accept(key):   # deprecated Brick classes stay out (shown only as context)
+            if key.startswith("brick:"):
+                point = catalog.points.get(key[len("brick:"):])
+                return point is not None and not point.deprecated
+            return True
+
+        n = filter_tree(self.preset, text, accept)
+        self.preset_count.setText(f"{n} matching types" if text.strip() else "")
+        if not text.strip():                    # back to the overview: collapse the Brick branches
+            for i in range(self._brick_header.childCount()):
+                self._brick_header.child(i).setExpanded(False)
+        item = self.preset.currentItem()
+        if item is not None and not item.isHidden():
+            from open223Builder.app.panels.brick_widgets import reveal
+            reveal(self.preset, item)
 
     def select_preset(self, preset_id: str) -> bool:
         """Choose a type by id (curated id or 'brick:<Class>'); used by tests and scripts."""
-        index = self.preset.findData(preset_id)
-        if index < 0:
+        from open223Builder.app.panels.brick_widgets import find_item, reveal
+        item = find_item(self.preset, preset_id)
+        if item is None:
             return False
-        self.preset.setCurrentIndex(index)
-        self._on_preset_activated(index)
+        if self.preset.currentItem() is item:
+            self._on_preset_item(item)
+        else:
+            reveal(self.preset, item)           # emits currentItemChanged → _on_preset_item
         return True
 
-    def _on_preset_activated(self, index):
-        key = self.preset.itemData(index)
+    def _on_preset_item(self, item):
+        from open223Builder.app.panels.brick_widgets import KEY_ROLE
+        key = item.data(0, KEY_ROLE) if item is not None else None
         if key in (None, HEADER):
             return
         if key == CUSTOM:
@@ -301,6 +359,11 @@ class AddDatapointDialog(QDialog):
         if preset is None:
             return
         self.apply_preset(preset)
+        if key.startswith("brick:"):               # show where the class sits in Brick
+            from open223Builder.core.brick import load_brick_catalog
+            path = " › ".join(load_brick_catalog().ancestors(key[len("brick:"):]))
+            self.preset_info.setText(f"<span style='color:gray'>Brick: {path}</span><br>"
+                                     + self.preset_info.text())
 
     def apply_preset(self, preset):
         u = preset.uris()
@@ -416,8 +479,8 @@ class AddConnectionPointDialog(QDialog):
         hint.setStyleSheet("color: gray;")
         hint.setWordWrap(True)
         layout.addRow("", hint)
-        layout.addRow("Medium:", self.medium)
-        layout.addRow("Connection Type:", self.type_uri)
+        layout.addRow("s223.hasMedium:", self.medium)
+        layout.addRow("rdf.type:", self.type_uri)
 
         button_box = QHBoxLayout()
         self.add_button = QPushButton("Add")

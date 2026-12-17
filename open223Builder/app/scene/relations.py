@@ -8,6 +8,8 @@ Composition relations of the 223P model, independent of how the items are drawn.
                                                                (e.g. one HVAC space over an open-plan area)
     s223:hasPhysicalLocation  Equipment -> PhysicalSpace       ConnectableItem.physical_location_uri
     s223:mapsTo               ConnectionPoint -> ConnectionPoint  ConnectionPoint.maps_to (inner -> container)
+    s223:pairedConnectionPoint ConnectionPoint <-> ConnectionPoint ConnectionPoint.paired_with (symmetric,
+                                                               same equipment; set_pairing_command)
 
 Relations are soft references: they are stored on the objects and only count for items that are in
 the scene. Deleting an item therefore needs no clean-up, and undo restores its relations for free.
@@ -28,6 +30,8 @@ from open223Builder.app.scene.commands import (
     Command, CompoundCommand, MoveItemsCommand, ChangeAttributeCommand,
     AddEnclosedSpaceCommand, RemoveEnclosedSpaceCommand,
 )
+from open223Builder.core.media import media_compatible
+from open223Builder.core.namespaces import S223
 
 
 # --- queries -----------------------------------------------------------------------------------
@@ -263,6 +267,72 @@ def set_location_command(items: Iterable, space) -> Optional[Command]:
     uri = space.inst_uri if space is not None else None
     targets = [i for i in items if is_equipment(i) and i.physical_location_uri != uri]
     return ChangeAttributeCommand(targets, 'physical_location_uri', uri) if targets else None
+
+
+# --- s223:pairedConnectionPoint ----------------------------------------------------------------
+
+def can_pair(a, b) -> bool:
+    """223P: pairedConnectionPoint is symmetric; an inlet pairs with an outlet or bidirectional point,
+    an outlet with an inlet or bidirectional point, a bidirectional point with any connection point.
+    Its definition adds "shares the same Medium" (checked here as compatible media), and the builder
+    only pairs connection points of the same equipment (the flow path through it, e.g. a heat exchanger)."""
+    if a is None or b is None or a is b or a.connectable is not b.connectable:
+        return False
+    bidirectional = S223.BidirectionalConnectionPoint
+    if bidirectional not in (a.type_uri, b.type_uri) and \
+            {a.type_uri, b.type_uri} != {S223.InletConnectionPoint, S223.OutletConnectionPoint}:
+        return False
+    return a.medium is None or b.medium is None or media_compatible(a.medium, b.medium)
+
+
+def pairing_candidates(cp) -> list:
+    """Connection points of the same equipment that `cp` may be paired with (its current partner included)."""
+    options = [other for other in getattr(cp.connectable, 'connection_points', []) if can_pair(cp, other)]
+    partner = getattr(cp, 'paired_with', None)
+    if partner is not None and partner not in options and partner is not cp:
+        options.append(partner)
+    return options
+
+
+class SetPairingCommand(Command):
+    """Set (or clear, partner=None) s223:pairedConnectionPoint of `cp`, keeping it symmetric: the old
+    partners of both points are unpaired first. Undo restores every touched point."""
+
+    def __init__(self, cp, partner):
+        self.cp = cp
+        self.partner = partner
+        touched = [cp, cp.paired_with, partner, getattr(partner, 'paired_with', None)]
+        self.old = {}
+        for point in touched:
+            if point is not None and point not in self.old:
+                self.old[point] = point.paired_with
+
+    @staticmethod
+    def _unpair(point):
+        old = point.paired_with
+        if old is not None and old.paired_with is point:
+            old.paired_with = None
+        point.paired_with = None
+
+    def _execute(self):
+        self._unpair(self.cp)
+        if self.partner is not None:
+            self._unpair(self.partner)
+            self.partner.paired_with = self.cp
+            self.cp.paired_with = self.partner
+
+    def _undo(self):
+        for point, value in self.old.items():
+            point.paired_with = value
+
+
+def set_pairing_command(cp, partner) -> Optional[Command]:
+    """Command pairing `cp` with `partner` (None clears it), or None if nothing would change."""
+    if partner is cp:
+        return None
+    if cp.paired_with is partner and (partner is None or partner.paired_with is cp):
+        return None
+    return SetPairingCommand(cp, partner)
 
 
 # --- equipment composition: moving between sheets ---------------------------------------------

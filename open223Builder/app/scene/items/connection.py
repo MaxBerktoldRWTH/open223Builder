@@ -41,6 +41,7 @@ class Connection(RouteEditMixin, QGraphicsPathItem):
         self.label: str = ""
         self.comment: str = ""
         self.role: rdflib.URIRef | None = None  # s223:hasRole (e.g. Role-Supply / Role-Return on a pipe)
+        self.extra_roles: list[rdflib.URIRef] = []  # further s223:hasRole values; `role` stays the primary
         self.source = source
         self.target = target
 

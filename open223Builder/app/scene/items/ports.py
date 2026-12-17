@@ -93,6 +93,7 @@ class ConnectionPoint(QGraphicsEllipseItem):
         self.label: str = ""
         self.comment: str = ""
         self.role: rdflib.URIRef | None = None  # s223:hasRole (e.g. Role-Supply on a supply-air outlet)
+        self.extra_roles: list[rdflib.URIRef] = []  # further s223:hasRole values; `role` stays the primary
         self.relative_x = position[0]
         self.relative_y = position[1]
 
@@ -116,8 +117,12 @@ class ConnectionPoint(QGraphicsEllipseItem):
         self.temp_connection = None
         # s223:mapsTo: CP of the containing equipment this (inner) CP stands for
         self.maps_to: Optional['ConnectionPoint'] = None
+        # manual route of the mapsTo line (route_bends format, scene coordinates; None = automatic);
+        # layout only, edited by dragging segments of the sheets.MapsToLink
+        self.maps_to_bends: Optional[tuple] = None
         # s223:pairedConnectionPoint: inlet/outlet of the same flow path through the equipment
-        # (e.g. heat exchanger); saved in both directions; load/save only, no widget yet
+        # (e.g. heat exchanger); saved in both directions; edited in the Inspector via
+        # relations.set_pairing_command (keeps both sides symmetric)
         self.paired_with: Optional['ConnectionPoint'] = None
 
         connectable.add_connection_point(connection_point=self)
@@ -466,6 +471,12 @@ class ConnectionPoint(QGraphicsEllipseItem):
         if scene is None or (outer is not None and not self.can_map_to(outer)) or outer is self.maps_to:
             return False
         command = ChangeAttributeCommand([self], 'maps_to', outer, update_func=lambda cp: scene.update())
+        if outer is not None and self.maps_to_bends is not None:
+            # a manual route belongs to the old target port: the new line starts automatic
+            compound = CompoundCommand("Map To")
+            compound.add_command(ChangeAttributeCommand([self], 'maps_to_bends', None))
+            compound.add_command(command)
+            command = compound
         return bool(push_command_to_scene(scene, command))
 
     def _default_connection_type(self):

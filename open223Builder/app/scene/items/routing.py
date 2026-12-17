@@ -53,7 +53,7 @@ def _owner_rect(cp: 'ConnectionPoint', rep=None) -> QRectF:
 # segments between the two stub ends a and b, alternating axes. values[i] is an x when segment i is
 # vertical (first_vertical for i = 0, then alternating), else a y. Corners:
 #   a -> (v0, a.y) -> (v0, v1) -> (v2, v1) -> ... -> b     (first_vertical = True)
-# One value = the old single movable middle segment (routeMid). None = automatic route.
+# One value = a single movable middle segment (`route_mid`). None = automatic route.
 
 ROUTE_MAGNET = 10       # px: a dragged segment this close to a port's line sticks to it
 ROUTE_HANDLE_MIN = 16   # px: shorter segments get no handle
@@ -109,7 +109,19 @@ def bends_corners(a: QPointF, b: QPointF, first_vertical: bool, values) -> List[
     return corners
 
 
-def _auto_mid(a: QPointF, source_dir: QPointF, b: QPointF, source_rect: QRectF, target_rect: QRectF):
+def _stub_length(sp: QPointF, sd: QPointF, tp: QPointF, td: QPointF) -> float:
+    """Stub length for both ends. Ports facing each other closer than two stubs get half the gap,
+    otherwise the stub ends would cross and the route would detour around both symbols."""
+    facing = abs(sd.x() + td.x()) < 0.01 and abs(sd.y() + td.y()) < 0.01
+    if facing:
+        gap = (tp.x() - sp.x()) * sd.x() + (tp.y() - sp.y()) * sd.y()
+        if 0 < gap < 2 * ROUTE_STUB:
+            return gap / 2
+    return ROUTE_STUB
+
+
+def _auto_mid(a: QPointF, source_dir: QPointF, b: QPointF, target_dir: QPointF,
+              source_rect: QRectF, target_rect: QRectF):
     """(middle segment vertical?, coordinate) of the automatic route."""
     # A horizontal exit normally gets a vertical middle segment (and vice versa). If the target
     # lies behind the exit direction, detour around the items with a middle segment parallel
@@ -119,6 +131,15 @@ def _auto_mid(a: QPointF, source_dir: QPointF, b: QPointF, source_rect: QRectF, 
         target_ahead = (b.x() - a.x()) * source_dir.x() >= 0
     else:
         target_ahead = (b.y() - a.y()) * source_dir.y() >= 0
+    # Perpendicular ports, each lying ahead of the other's opening: an L with a single corner.
+    # The middle segment sits on the target stub end's line, so its second corner coincides
+    # with b and is simplified away.
+    perpendicular = abs(source_dir.x() * target_dir.x() + source_dir.y() * target_dir.y()) < 0.01
+    if target_ahead and perpendicular:
+        if horizontal_exit and (a.y() - b.y()) * target_dir.y() >= 0:
+            return True, b.x()
+        if not horizontal_exit and (a.x() - b.x()) * target_dir.x() >= 0:
+            return False, b.y()
     if target_ahead:
         mid = (a.x() + b.x()) / 2 if horizontal_exit else (a.y() + b.y()) / 2
     else:
@@ -143,11 +164,11 @@ def compute_route(source, target, routing, bends, source_rep=None, target_rep=No
     sp, tp = port_scene_pos(source, source_rep), port_scene_pos(target, target_rep)
     if routing == ROUTING_STRAIGHT:
         return Route([sp, tp], [], None, (sp, sp, tp, tp))
-    sd = _port_direction(source, source_rep)
-    a = sp + sd * ROUTE_STUB
-    b = tp + _port_direction(target, target_rep) * ROUTE_STUB
+    sd, td = _port_direction(source, source_rep), _port_direction(target, target_rep)
+    stub = _stub_length(sp, sd, tp, td)
+    a, b = sp + sd * stub, tp + td * stub
     if bends is None or not bends[1]:
-        bends = (lambda v, m: (v, (m,)))(*_auto_mid(a, sd, b, _owner_rect(source, source_rep),
+        bends = (lambda v, m: (v, (m,)))(*_auto_mid(a, sd, b, td, _owner_rect(source, source_rep),
                                                     _owner_rect(target, target_rep)))
     corners = bends_corners(a, b, *bends)
     return Route(_simplify_polyline([sp] + corners + [tp]), corners, bends, (sp, a, b, tp))
@@ -382,9 +403,9 @@ def orthogonal_route(source_pos: QPointF, source_dir: QPointF, target_pos: QPoin
     *_dir: unit vectors pointing away from the element at each end. Returns
     (points, handle position of the middle segment, middle segment is vertical).
     """
-    a = source_pos + source_dir * ROUTE_STUB
-    b = target_pos + target_dir * ROUTE_STUB
-    mid_vertical, default_mid = _auto_mid(a, source_dir, b, source_rect, target_rect)
+    stub = _stub_length(source_pos, source_dir, target_pos, target_dir)
+    a, b = source_pos + source_dir * stub, target_pos + target_dir * stub
+    mid_vertical, default_mid = _auto_mid(a, source_dir, b, target_dir, source_rect, target_rect)
     m = route_mid if route_mid is not None else default_mid
     if mid_vertical:
         c1, c2 = QPointF(m, a.y()), QPointF(m, b.y())
@@ -518,7 +539,10 @@ def snap_on_polyline(points: List[QPointF], p: QPointF, grid: Optional[float] = 
         dist = math.hypot(q.x() - p.x(), q.y() - p.y())
         if dist < best_dist:
             best_dist = dist
-            if grid:
+            end = next((e for e in (a, b) if math.hypot(q.x() - e.x(), q.y() - e.y()) < 0.01), None)
+            if end is not None:
+                q = QPointF(end)            # on a corner: stays there (a corner off the grid would round either way)
+            elif grid:
                 if abs(dy) < 1e-6:          # horizontal
                     x = min(max(round(q.x() / grid) * grid, min(a.x(), b.x())), max(a.x(), b.x()))
                     q = QPointF(x, a.y())

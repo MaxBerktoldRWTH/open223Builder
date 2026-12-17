@@ -21,6 +21,8 @@ REF = Namespace("https://brickschema.org/schema/Brick/ref#")
 BACNET = Namespace("http://data.ashrae.org/bacnet/2020#")
 IFCOWL = Namespace("https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#")
 BACTWIN = Namespace("http://example.org/bactwin#")
+# open223-flow (../open223-flow): directed flow relations derived by its flow.ttl (placeholder IRI)
+FLOW = Namespace("http://example.org/open223-flow#")
 
 
 class VISU(DefinedNamespace):
@@ -45,9 +47,9 @@ class VISU(DefinedNamespace):
     height: URIRef  # The height of a domain space or physical space (equipment: see width).
 
     routing: URIRef  # Routing style of a connection ("orthogonal" or "straight").
-    routeMid: URIRef  # Older files: coordinate of the single movable middle segment (read only).
     routeBends: URIRef  # Manual orthogonal route: "v|h c1 c2 ..." = orientation of the first inner segment, then the coordinate of each inner segment (alternating x / y).
-    routeSource: URIRef  # Connection point the route starts at (routeMid and property anchors depend on it).
+    routeSource: URIRef  # Connection point the route starts at (route bends and property anchors depend on it).
+    mapsToRouteBends: URIRef  # On an inner connection point: manual route of its s223:mapsTo line (format of routeBends, relative to the container's interior sheet).
 
     onSheet: URIRef  # Equipment whose interior sheet the item is drawn on; positions are then relative to it.
     hidden: URIRef  # true: element is only in the model / space tree, not drawn on the canvas.
@@ -55,7 +57,10 @@ class VISU(DefinedNamespace):
 
     canvas: URIRef  # Subject holding the canvas settings of the diagram (width, height, gridSize).
     gridSize: URIRef  # Grid spacing of the diagram.
-    instanceFile: URIRef  # On visu:canvas: instance data file validated with the model (path relative to the model file).
+    instanceFile: URIRef  # Older files, read only: on visu:canvas an instance data file (= data in passes 1–2), path relative to the model file.
+    knowledgeFile: URIRef  # On visu:canvas: one project row of the validation pipeline (JSON of pipeline.encode_files, path relative to the model file).
+    pipelineOverride: URIRef  # On visu:canvas: true = the project rows replace the app pipeline for this model.
+    pipelinePass: URIRef  # On visu:canvas (with pipelineOverride): name / on-off of one pass (JSON of pipeline.encode_passes).
     anchor: URIRef  # Property of a connection: position along the route (0..1); positionX/Y are the offset.
     template: URIRef  # Property created from a datapoint template: "<template id>/<datapoint key>" (BACtwin).
 
@@ -68,7 +73,7 @@ class VISU(DefinedNamespace):
 
 
 __all__ = [
-    "S223", "VISU", "BLDG", "QUDT", "QUDTQK", "QUDTU", "BRICK", "REF", "BACNET", "IFCOWL", "BACTWIN",
+    "S223", "VISU", "BLDG", "QUDT", "QUDTQK", "QUDTU", "BRICK", "REF", "BACNET", "IFCOWL", "BACTWIN", "FLOW",
     "DCTERMS", "OWL", "RDF", "RDFS", "XSD",
     "bindings", "PREFIXES", "bind_namespaces", "split_uri", "find_abbreviation", "to_label", "short_uuid",
     "replace_namespace",
@@ -86,6 +91,7 @@ bindings = {
     QUDTQK: "qudtqk",
     QUDTU: "qudtu",
     BRICK: "brick",
+    FLOW: "flow",
 }
 
 # prefix -> namespace bound in saved model files (`bind_namespaces`)

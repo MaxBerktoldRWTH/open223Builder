@@ -6,7 +6,7 @@ RDF export with options (File -> Export -> RDF Model with Options...). No Qt: us
     write_export(graph, options, path, validator)      # + optional _report.ttl
 
 Steps of build_export_graph (in this order):
- 1. content     copy of the graph; optional 223P rule inferences (S223Validator.inferred_triples)
+ 1. content     copy of the graph; optional rule inferences of all validation passes (S223Validator.inferred_triples)
  2. filters     drop layout (visu:), IFC origin (ref:IFCReference nodes, ifc: classes/predicates),
                 Brick typing (rdf:type brick:*, brick:* predicates; BACnet reference nodes stay);
                 if Brick is kept: brick:hasPoint / isPointOf for Brick-typed properties (add_brick_points)

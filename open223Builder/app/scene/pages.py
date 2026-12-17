@@ -23,10 +23,8 @@ File format (layout only, `visu:` predicates, dropped by 'Export → RDF Model w
     visu:page_ab12 visu:pageLabel "Heating" ; visu:order 1 ; visu:width 3000 ; visu:height 2000 .
     bldg:pump  visu:onPage visu:page_ab12 ; visu:positionX … (relative to the page) .
     bldg:coil  visu:representation [ visu:onPage visu:page_ab12 ; visu:positionX … ; visu:rotation 0 ] .
-    bldg:cnx   visu:representation [ visu:onPage visu:page_ab12 ; visu:routeMid … ]   (proxy route)
+    bldg:cnx   visu:representation [ visu:onPage visu:page_ab12 ; visu:routeBends … ]   (proxy route)
     bldg:cnx   visu:representation [ visu:onPage visu:page_main ; visu:hidden true ]  (hidden there)
-
-See documentation/PAGES_SPEC.md.
 """
 import math
 from typing import Dict, List, Optional, Tuple
@@ -673,8 +671,7 @@ class PageManager:
                     self.hidden_connections.setdefault(conn, set()).add(page)
                 else:
                     pending.append((conn, page, g.value(node, VISU.routing),
-                                    bends_from_text(g.value(node, VISU.routeBends) or ""),
-                                    g.value(node, VISU.routeMid)))
+                                    bends_from_text(g.value(node, VISU.routeBends) or "")))
                 continue
             element = created_items.get(subject)
             if not isinstance(element, (ConnectableItem, PhysicalSpace)):
@@ -698,22 +695,18 @@ class PageManager:
             proxy.refresh_ports()
 
         # manual routes of connections drawn on a page are relative to the page (x only);
-        # the loader set them unshifted. Older files (routeMid) take the automatic orientation
-        # of the route where it is drawn, known only after refresh().
+        # the loader set them unshifted.
         relative = {}
         for subject, conn in connections.items():
             node = g.value(subject, V_ON_PAGE)
             if node in by_uri and not by_uri[node].is_main and conn.route_bends is not None:
-                relative[conn] = (by_uri[node], conn.route_bends, g.value(subject, VISU.routeBends) is None)
+                relative[conn] = (by_uri[node], conn.route_bends)
                 conn.route_bends = None
         self.refresh()
-        for conn, (page, bends, legacy) in relative.items():
-            if legacy:
-                conn.update_path()
-                bends = (conn._mid_vertical, bends[1])
+        for conn, (page, bends) in relative.items():
             conn.route_bends = shift_bends(bends, page.origin.x(), 0)
             conn.update_path()
-        for conn, page, routing, bends, mid in pending:
+        for conn, page, routing, bends in pending:
             proxy = self._conn_proxies.get((conn, page))
             if proxy is None:
                 continue
@@ -721,8 +714,6 @@ class PageManager:
                 proxy.routing = str(routing)
             proxy.route_bends = None
             proxy.update_path()
-            if bends is None and mid is not None:
-                bends = (proxy._mid_vertical, (float(mid),))
             if bends is not None:
                 proxy.route_bends = shift_bends(bends, page.origin.x(), 0)
                 proxy.update_path()

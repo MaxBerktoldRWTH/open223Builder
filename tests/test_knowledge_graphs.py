@@ -1,12 +1,13 @@
 """
-Knowledge graphs (core/validation.py, app/dialogs/knowledge_ui.py): further shapes see ontologies + instance files, their
-rules run together across files, findings outside the model carry a label and linked model nodes, colours per
-shapes file, instance files saved per project (visu:instanceFile), the Knowledge Graphs window.
+Knowledge graphs (core/pipeline.py, core/validation.py, app/dialogs/knowledge_ui.py): shapes of a pass see its data
+rows, their rules run together across files, findings outside the model carry a label and linked model nodes, rows
+saved in the app settings or the project (visu:knowledgeFile), the Knowledge Graphs window.
 
 Run from the project root:  python -m unittest tests.test_knowledge_graphs -v
 """
 import contextlib
 import io
+import json
 import os
 import shutil
 import sys
@@ -21,10 +22,10 @@ sys.path.insert(0, ROOT)
 
 import rdflib  # noqa: E402
 
-from open223Builder.core import validation  # noqa: E402
-from open223Builder.core.namespaces import BLDG, VISU  # noqa: E402
-from open223Builder.core.validation import (INSTANCE, MAIN_LABEL, ONTOLOGY, S223Validator, ShapesSource,  # noqa: E402
-                                       decode_sources, encode_sources)
+from open223Builder.core import pipeline, validation  # noqa: E402
+from open223Builder.core.namespaces import BLDG  # noqa: E402
+from open223Builder.core.pipeline import KnowledgeFile, ProjectPipeline, decode_files, encode_files  # noqa: E402
+from open223Builder.core.validation import MAIN_LABEL, S223Validator  # noqa: E402
 
 DATA = os.path.join(ROOT, "tests", "data", "knowledge")
 VOCAB = os.path.join(DATA, "rows_vocab.ttl")
@@ -51,6 +52,10 @@ def validator(shapes=(LINK, CHECKS), ontologies=(VOCAB,), instances=(ROWS,)):
 
 
 class ValidatorTest(unittest.TestCase):
+
+    def setUp(self):
+        pipeline.MTIME_TTL = 0.0        # a DiagramApplication built by an earlier test module sets 5 s
+        pipeline.forget_mtimes()
 
     @classmethod
     def setUpClass(cls):
@@ -85,7 +90,7 @@ class ValidatorTest(unittest.TestCase):
 
     def test_unreadable_file_becomes_a_warning(self):
         findings = validator(instances=(os.path.join(DATA, "missing.ttl"),)).validate(model())
-        problems = [f for f in findings if "Could not load instance file" in f.message]
+        problems = [f for f in findings if "Could not load data file" in f.message]
         self.assertEqual(len(problems), 1)
         self.assertEqual(problems[0].severity, "Warning")
 
@@ -117,16 +122,18 @@ class ValidatorTest(unittest.TestCase):
 class EncodingTest(unittest.TestCase):
 
     def test_color_and_label_round_trip(self):
-        sources = [ShapesSource(CHECKS, label="Room book", color="#1f8a70", enabled=False)]
-        decoded = decode_sources(encode_sources(sources))
-        self.assertEqual([(s.path, s.label, s.color, s.enabled) for s in decoded],
-                         [(CHECKS, "Room book", "#1f8a70", False)])
+        files = [KnowledgeFile(CHECKS, uses={2: pipeline.CHECKS}, label="Room book", color="#1f8a70", enabled=False)]
+        decoded = decode_files(encode_files(files))
+        self.assertEqual([(f.path, f.label, f.color, f.enabled, f.uses) for f in decoded],
+                         [(CHECKS, "Room book", "#1f8a70", False, {2: pipeline.CHECKS})])
 
 
 
 class SettingsAndPathsTest(unittest.TestCase):
 
-    def test_ontology_defaults_and_req_shapes_offered_once(self):
+    def test_default_pipeline_and_req_offered_once(self):
+        """Fresh settings: default pipeline incl. REQ vocabulary (data of pass 2) and REQ rules (pass 2, off).
+        Removed by the user, REQ rules are not offered again; old settings are migrated once."""
         from PySide6.QtCore import QSettings
         from open223Builder.app.dialogs import knowledge_ui
         with tempfile.TemporaryDirectory() as folder:
@@ -138,24 +145,24 @@ class SettingsAndPathsTest(unittest.TestCase):
             os.environ["REQ_DIR"] = req
             try:
                 settings = QSettings(os.path.join(folder, "s.ini"), QSettings.IniFormat)
-                ontologies = knowledge_ui.load_ontologies(settings)
-                self.assertEqual([os.path.basename(s.path) for s in ontologies], ["req.ttl"])
-                shapes = knowledge_ui.offer_req_shapes(settings, [ShapesSource(validation.DEFAULT_SHAPES_PATH)])
-                self.assertEqual([(os.path.basename(s.path), s.enabled) for s in shapes[1:]],
-                                 [("link_223p.ttl", False), ("requirements_223p.ttl", False)])
-                again = knowledge_ui.offer_req_shapes(settings, [ShapesSource(validation.DEFAULT_SHAPES_PATH)])
-                self.assertEqual(len(again), 1)       # offered only once (the user may remove them)
+                files = knowledge_ui.load_pipeline(settings)
+                rules = [f for f in files if f.path == os.path.join(req, "rules", "req.ttl")]
+                vocab = [f for f in files if f.path == os.path.join(req, "vocabulary", "req.ttl")]
+                self.assertEqual([(f.uses, f.enabled, f.label) for f in rules],
+                                 [({2: pipeline.CHECKS}, False, validation.REQ_SHAPES_LABEL)])
+                self.assertEqual([f.uses for f in vocab], [pipeline.uses_all(pipeline.KNOWN_ALL)])
+                knowledge_ui.save_pipeline(settings, [f for f in files if f not in rules])
+                again = knowledge_ui.load_pipeline(settings)
+                self.assertFalse([f for f in again if f.path == rules[0].path])     # removed stays removed
 
-                # older settings (flag only, req_rules.ttl offered and since removed from REQ): the stale entry
-                # is dropped, only the new file is offered
-                settings = QSettings(os.path.join(folder, "legacy.ini"), QSettings.IniFormat)
-                settings.setValue(knowledge_ui.REQ_SHAPES_KEY, True)
-                stale = ShapesSource(os.path.join(req, "rules", "req_rules.ttl"), enabled=True)
-                shapes = knowledge_ui.offer_req_shapes(
-                    settings, [ShapesSource(validation.DEFAULT_SHAPES_PATH), stale,
-                               ShapesSource(os.path.join(req, "rules", "link_223p.ttl"), enabled=True)])
-                self.assertEqual([(os.path.basename(s.path), s.enabled) for s in shapes[1:]],
-                                 [("link_223p.ttl", True), ("requirements_223p.ttl", False)])
+                legacy = QSettings(os.path.join(folder, "legacy.ini"), QSettings.IniFormat)
+                legacy.setValue(knowledge_ui.LEGACY_SHAPES_KEY, [
+                    json.dumps({"path": validation.DEFAULT_SHAPES_PATH, "enabled": True}),
+                    json.dumps({"path": CHECKS, "enabled": True, "color": "#123456"})])
+                migrated = knowledge_ui.load_pipeline(legacy)
+                checks = [f for f in migrated if f.path == CHECKS]
+                self.assertEqual([(f.uses, f.color) for f in checks], [({2: pipeline.CHECKS}, "#123456")])
+                self.assertIsNotNone(legacy.value(knowledge_ui.PIPELINE_KEY))
             finally:
                 if old is None:
                     os.environ.pop("REQ_DIR", None)
@@ -179,41 +186,84 @@ class WindowTest(unittest.TestCase):
         from PySide6.QtWidgets import QApplication
         cls.app = QApplication.instance() or QApplication([])
 
-    def test_instance_files_saved_with_the_model(self):
+    def test_project_rows_saved_with_the_model(self):
+        """Project rows go into the model file (relative paths, visu:knowledgeFile) with the override flag; older
+        files with visu:instanceFile are read as data of pass 2."""
         from open223Builder.app.window import DiagramScene, load_from_turtle, save_to_turtle
+        from open223Builder.core.namespaces import VISU as V
         with tempfile.TemporaryDirectory() as folder:
             book = os.path.join(folder, "books", "roombook.ttl")
             os.makedirs(os.path.dirname(book))
             shutil.copy(ROWS, book)
             scene = DiagramScene()
-            scene.instance_files = [book]
+            scene.project_pipeline = ProjectPipeline((KnowledgeFile(book, uses={2: pipeline.DATA}, project=True),
+                                                      KnowledgeFile(CHECKS, uses={3: pipeline.CHECKS}, project=True)),
+                                                     override=True, passes=(pipeline.PassSetting("A"),
+                                                                            pipeline.PassSetting("", False)))
             path = os.path.join(folder, "model.ttl")
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertTrue(save_to_turtle(scene, path))
-            stored = list(rdflib.Graph().parse(path).objects(VISU.canvas, VISU.instanceFile))
-            self.assertEqual([str(o) for o in stored], ["books/roombook.ttl"])
+            g = rdflib.Graph().parse(path)
+            stored = sorted(str(o) for o in g.objects(V.canvas, V.knowledgeFile))
+            self.assertTrue(any('"books/roombook.ttl"' in v for v in stored), stored)
             loaded = DiagramScene()
             with contextlib.redirect_stdout(io.StringIO()):
                 load_from_turtle(loaded, path, remap_uris=False)
-            self.assertEqual(loaded.loaded_instance_files, [os.path.normpath(book)])
+            project = loaded.loaded_project_pipeline
+            self.assertTrue(project.override)
+            self.assertEqual(list(project.passes), [pipeline.PassSetting("A"), pipeline.PassSetting("", False)])
+            self.assertEqual(sorted((f.path, f.uses) for f in project.files),
+                             sorted([(os.path.normpath(book), {2: pipeline.DATA}),
+                                     (os.path.normpath(CHECKS), {3: pipeline.CHECKS})], key=lambda t: t[0]))
+
+            g.remove((None, V.knowledgeFile, None))                       # older file: visu:instanceFile
+            g.add((V.canvas, V.instanceFile, rdflib.Literal("books/roombook.ttl")))
+            g.serialize(destination=path, format="turtle")
+            with contextlib.redirect_stdout(io.StringIO()):
+                load_from_turtle(loaded, path, remap_uris=False)
+            self.assertEqual([(f.path, f.uses) for f in loaded.loaded_project_pipeline.files],
+                             [(os.path.normpath(book), pipeline.uses_all(pipeline.DATA))])
 
     def test_dialog_values(self):
+        """Matrix window: cells per pass, new files filled from their content, Checks greyed out without shapes,
+        + Pass copies knowledge / data, removing a pass shifts the later ones."""
         from open223Builder.app.dialogs import knowledge_ui
-        shapes = [ShapesSource(validation.DEFAULT_SHAPES_PATH), ShapesSource(CHECKS, color="#123456")]
-        dialog = knowledge_ui.KnowledgeGraphsDialog(shapes, [ShapesSource(VOCAB, kind=ONTOLOGY)],
-                                                    [ShapesSource(ROWS, kind=INSTANCE)])
-        dialog.shapes.add_paths([LINK, CHECKS])          # CHECKS already listed
-        dialog.instances.tree.topLevelItem(0).setText(0, "Room book")
+        files = [KnowledgeFile(validation.DEFAULT_SHAPES_PATH, uses={1: pipeline.CHECKS}),
+                 KnowledgeFile(CHECKS, uses={2: pipeline.CHECKS}, color="#123456"),
+                 KnowledgeFile(VOCAB, uses=pipeline.uses_all(pipeline.KNOWN_ALL)),
+                 KnowledgeFile(ROWS, uses={2: pipeline.DATA}, project=True)]
+        dialog = knowledge_ui.KnowledgeGraphsDialog(files, model_path=os.path.join(DATA, "m.ttl"))
+        table = dialog.table
+        table.add_paths([LINK, CHECKS])          # CHECKS already listed
+        table.tree.topLevelItem(3).setText(0, "Room book")
         values = dialog.values()
-        self.assertEqual([os.path.basename(s.path) for s in values['shapes']],
-                         ["223p.ttl", "rows_checks.ttl", "rows_link.ttl"])
-        self.assertEqual(values['shapes'][1].color, "#123456")
-        self.assertTrue(values['shapes'][2].color)                   # new file gets a palette colour
-        self.assertNotEqual(values['shapes'][2].color, "#123456")
-        self.assertEqual([s.label for s in values['instances']], ["Room book"])
-        # the built-in rows (223P, Brick, QUDT) are not returned as ontologies
-        self.assertEqual([os.path.basename(s.path) for s in values['ontologies']], ["rows_vocab.ttl"])
-        self.assertIn("shapes", dialog.shapes.tree.topLevelItem(1).text(2))     # status column
+        self.assertEqual([os.path.basename(f.path) for f in values['files']],
+                         ["223p.ttl", "rows_checks.ttl", "rows_vocab.ttl", "rows.ttl", "rows_link.ttl"])
+        link = values['files'][4]
+        self.assertEqual(link.uses, {2: pipeline.CHECKS})                # shapes file -> checks in the last pass
+        self.assertTrue(link.color and link.color != "#123456")        # new file gets a palette colour
+        self.assertEqual([(f.label, f.project) for f in values['files'] if f.path == ROWS], [("Room book", True)])
+        self.assertIn("shapes", table.tree.topLevelItem(1).text(table.COL_STATUS))
+        cell = lambda i, n: table.tree.itemWidget(table.tree.topLevelItem(i), table.col(n))
+        checks_item = lambda i: cell(i, 1).model().item(knowledge_ui.USE_ORDER.index(pipeline.CHECKS))
+        self.assertTrue(checks_item(1).isEnabled())                    # rows_checks: shapes -> can be checks
+        self.assertFalse(checks_item(2).isEnabled())                   # rows_vocab: no shapes
+        table.add_pass()
+        files3 = dialog.values()['files']
+        self.assertEqual(files3[2].uses, pipeline.uses_all(pipeline.KNOWN_ALL, 3))     # knowledge copied
+        self.assertEqual(files3[1].uses, {2: pipeline.CHECKS})                         # checks not copied
+        table.remove_pass(1)
+        files2 = dialog.values()['files']
+        self.assertEqual(files2[1].uses, {1: pipeline.CHECKS})                         # pass 2 -> pass 1
+        self.assertIn("Pass 1", table.tree.headerItem().text(table.col(1)))
+        table.rename_pass(1, "Checks")                                  # names and on / off per pass
+        table.set_pass_enabled(2, False)
+        self.assertEqual(dialog.values()['passes'], [pipeline.PassSetting("Checks"), pipeline.PassSetting("", False)])
+        self.assertIn("Pass 1 · Checks", table.tree.headerItem().text(table.col(1)))
+        self.assertIn("turned off", table.tree.headerItem().text(table.col(2)))
+        table.tree.setCurrentItem(table.tree.topLevelItem(4))           # row order: rows_link up
+        table.move_row(-1)
+        self.assertEqual(os.path.basename(dialog.values()['files'][3].path), "rows_link.ttl")
         dialog.deleteLater()
 
 
@@ -236,7 +286,7 @@ class ReqExampleTest(unittest.TestCase):
         for path in (model_path, book, *validation.req_files(("vocabulary/req.ttl", "vocabulary/rec_rooms.ttl"))):
             data.parse(path)
         shapes = rdflib.Graph()
-        for path in shapes_files:
+        for path in (*shapes_files, validation.FLOW_PATH):    # req.ttl needs open223-flow (../open223-flow/flow.ttl)
             shapes.parse(path)
         _ok, report, _text = shifty.PreparedValidator(shapes).validate(data)
         expected = sorted((str(report.value(r, SH.resultSeverity)).split("#")[-1], str(report.value(r, SH.focusNode)),

@@ -7,6 +7,7 @@ import open223Builder.core.enumerations as enums
 from open223Builder.core.library import connection_point_library
 from open223Builder.app.dialogs.add_dialogs import AddDatapointDialog, AddConnectionPointDialog, PortPlacementEditor
 import rdflib
+import shiboken6
 from PySide6.QtCore import Qt
 from open223Builder.app.scene.commands import (
     AddConnectionPointCommand, AddPropertyCommand, ChangeAttributeCommand, ChangeConnectionMediumCommand, ChangeConnectionTypeCommand, Command,
@@ -17,7 +18,7 @@ from open223Builder.app.scene.items import (
     Selection, SystemItem, ZoneItem, push_command_to_scene
 )
 from open223Builder.core.library import connection_library, medium_library
-from open223Builder.core.namespaces import to_label
+from open223Builder.core.namespaces import S223, to_label
 from open223Builder.app.scene import relations
 from open223Builder.app.scene import relation_picker
 from open223Builder.app.panels.brick_widgets import (
@@ -275,8 +276,13 @@ class BasePropertyPanel(QFormLayout):
         self.addRow(QLabel("<b>rdfs.label:</b>"), self.label)
         self.addRow(QLabel("<b>rdfs.comment:</b>"), self.comment)
 
+    def _alive_items(self) -> list:
+        """Selected items whose Qt object still exists (editingFinished can fire after a scene was cleared)."""
+        self.selected_items = [i for i in self.selected_items if shiboken6.isValid(i)]
+        return self.selected_items
+
     def on_label_changed(self):
-        if not self.selected_items: return
+        if not self._alive_items(): return
         new_label = str(self.label.text())
         scene = self.selected_items[0].scene()
 
@@ -284,7 +290,7 @@ class BasePropertyPanel(QFormLayout):
         push_command_to_scene(scene, command)
 
     def on_comment_changed(self):
-        if not self.selected_items: return
+        if not self._alive_items(): return
         new_comment = str(self.comment.text())
         scene = self.selected_items[0].scene()
 
@@ -365,7 +371,7 @@ class ConnectableProperties(BasePropertyPanel):
         self.part_of.setToolTip("Equipment that contains this one (reverse of s223:contains; 223P defines "
                                 "no inverse relation). Use 'Move Into' / 'Move Out' in the canvas context "
                                 "menu to change it.")
-        self.addRow(QLabel("<b>contained in:</b>"), self.part_of)
+        self.addRow(QLabel("<b>^s223.contains:</b>"), self.part_of)
         # the IFC origin is shown in the property panel's *IFC Metadata* tab (app/panels/ifc_tab.py)
 
     def _setup_action_buttons(self):
@@ -507,7 +513,7 @@ class ConnectableProperties(BasePropertyPanel):
     def _setup_standard_properties(self):
         self.instance_uri = QLabel("No entity selected")
         self.type_uri = QLabel("No entity selected")
-        self._add_identity_rows(self.instance_uri, "rdfs.type:", self.type_uri)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.type_uri)
         self._setup_role_selector()
 
     def _setup_role_selector(self):
@@ -516,6 +522,9 @@ class ConnectableProperties(BasePropertyPanel):
         self.role.setToolTip("s223:hasRole – e.g. Role-Heating. Not defined for junctions in 223P.")
         self.role_label = QLabel("<b>s223.hasRole:</b>")
         self.addRow(self.role_label, self.role)
+        self.extra_roles = ExtraRolesRow(lambda: self._role_items())
+        self.extra_roles_label = QLabel("<b>s223.hasRole (additional):</b>")
+        self.addRow(self.extra_roles_label, self.extra_roles)
 
     def _role_items(self, items=None):
         """Selected items that may carry s223:hasRole (not junctions)."""
@@ -526,7 +535,11 @@ class ConnectableProperties(BasePropertyPanel):
         targets = self._role_items(items)
         self.role.setVisible(bool(targets))
         self.role_label.setVisible(bool(targets))
+        self.extra_roles.setVisible(bool(targets))
+        self.extra_roles_label.setVisible(bool(targets))
         show_role(self.role, targets)
+        if targets:
+            self.extra_roles.refresh()
 
     def _setup_rotation_controls(self):
         self.position = QLabel("No entity selected")
@@ -656,6 +669,100 @@ def push_role_change(combo: QComboBox, items, index):
         push_command_to_scene(targets[0].scene(), ChangeAttributeCommand(targets, 'role', role, update_func=repaint))
 
 
+class ExtraRolesRow(QWidget):
+    """Further s223:hasRole values (`extra_roles`; the role combo above edits the primary `role`):
+    one line per role with '✕', '+ Add role' offers the same list as the role combo. Roles not on
+    every selected item are marked '(some)'. Every change is one undoable command."""
+
+    def __init__(self, items_of):
+        super().__init__()
+        self.items_of = items_of            # () -> items that may carry roles
+        self.setToolTip("Additional s223:hasRole values – 223P allows several roles per element "
+                        "(e.g. Role-Heating and Role-Cooling for a reversible coil). The primary role "
+                        "above decides the supply/return colors.")
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(2)
+        self.entries = QVBoxLayout()
+        self.entries.setSpacing(1)
+        layout.addLayout(self.entries)
+        bottom = QHBoxLayout()
+        bottom.addStretch(1)
+        self.add_button = QToolButton()
+        self.add_button.setText("+ Add role")
+        self.add_button.setToolTip("Add a further s223:hasRole")
+        self.add_button.setPopupMode(QToolButton.InstantPopup)
+        self.add_menu = QMenu(self.add_button)
+        self.add_menu.aboutToShow.connect(self._fill_menu)
+        self.add_button.setMenu(self.add_menu)
+        bottom.addWidget(self.add_button)
+        layout.addLayout(bottom)
+        self.rows = []      # (role, QLabel, remove button)
+
+    def _items(self):
+        return [i for i in self.items_of() if getattr(i, 'supports_role', True) and hasattr(i, 'extra_roles')]
+
+    def refresh(self):
+        items = self._items()
+        while self.entries.count():
+            widget = self.entries.takeAt(0).widget()
+            if widget is not None:
+                widget.deleteLater()
+        self.rows = []
+        roles = []
+        for item in items:
+            for role in item.extra_roles:
+                if role not in roles and role != item.role:
+                    roles.append(role)
+        if not roles:
+            self.entries.addWidget(QLabel(NONE_TEXT))
+        for role in roles:
+            on_all = all(role in item.extra_roles for item in items)
+            line = QWidget()
+            row = QHBoxLayout(line)
+            row.setContentsMargins(0, 0, 0, 0)
+            label = QLabel(to_label(role) + ("" if on_all else "  (some)"))
+            row.addWidget(label, 1)
+            remove = QToolButton()
+            remove.setText("✕")
+            remove.setToolTip("Remove this role")
+            remove.clicked.connect(lambda _=False, r=role: self.remove_role(r))
+            row.addWidget(remove)
+            self.entries.addWidget(line)
+            self.rows.append((role, label, remove))
+        self.add_button.setEnabled(bool(items))
+
+    def _fill_menu(self):
+        self.add_menu.clear()
+        items = self._items()
+        for role_uri in enums.roles:
+            action = self.add_menu.addAction(to_label(role_uri))
+            action.setEnabled(not all(role_uri == i.role or role_uri in i.extra_roles for i in items))
+            action.triggered.connect(lambda _=False, r=role_uri: self.add_role(r))
+
+    def _push(self, compound):
+        items = self._items()
+        if compound.commands and items and items[0].scene() is not None:
+            push_command_to_scene(items[0].scene(), compound)
+        self.refresh()
+
+    def add_role(self, role):
+        """Add `role` to every selected item that does not have it yet (primary or extra) – one undo step."""
+        compound = CompoundCommand(f"Add role {to_label(role)}")
+        for item in self._items():
+            if role != item.role and role not in item.extra_roles:
+                compound.add_command(ChangeAttributeCommand([item], 'extra_roles', list(item.extra_roles) + [role]))
+        self._push(compound)
+
+    def remove_role(self, role):
+        compound = CompoundCommand(f"Remove role {to_label(role)}")
+        for item in self._items():
+            if role in item.extra_roles:
+                compound.add_command(ChangeAttributeCommand(
+                    [item], 'extra_roles', [r for r in item.extra_roles if r != role]))
+        self._push(compound)
+
+
 def _section_label(title: str, note: str = "") -> QLabel:
     """Spanning header row that separates the 223P / Brick / BACnet parts of a datapoint form."""
     text = f"<b>{title}</b>" + (f" <span style='color:gray'>({note})</span>" if note else "")
@@ -677,14 +784,14 @@ class PropertyProperties(BasePropertyPanel):
         self.identity.setToolTip("A datapoint is ONE RDF node: a 223P property, optionally also typed as a "
                                  "Brick point (extra rdf:type) and linked to a BACnet reference.")
         self.addRow(self.identity)
-        self.addRow(_section_label("223P property"))
+        self.addRow(_section_label("223P property", "s223:Property"))
 
         self.property_type = QComboBox()
 
         for p_type in Property.allowed_types:
             self.property_type.addItem(to_label(p_type), userData=str(p_type))
         self.property_type.currentIndexChanged.connect(self.on_property_type_changed)
-        self._add_identity_rows(self.instance_uri, "223P class:", self.property_type)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.property_type)
 
         self.identifier = QLineEdit()
         self.identifier.setMaxLength(1)
@@ -697,51 +804,63 @@ class PropertyProperties(BasePropertyPanel):
         for aspect_uri in enums.aspects:
             self.aspect.addItem(to_label(aspect_uri), userData=str(aspect_uri))
         self.aspect.currentIndexChanged.connect(self.on_aspect_changed)
-        self.addRow(QLabel("<b>Aspect:</b>"), self.aspect)
+        self.addRow(QLabel("<b>s223.hasAspect:</b>"), self.aspect)
 
         self.medium = QComboBox()
         self.medium.addItem("Select medium", userData=None)
         for medium_uri in medium_library:
             self.medium.addItem(to_label(medium_uri), userData=str(medium_uri))
         self.medium.currentIndexChanged.connect(self.on_medium_changed)
-        self.addRow(QLabel("<b>Medium:</b>"), self.medium)
+        self.addRow(QLabel("<b>s223.ofMedium:</b>"), self.medium)
 
         self.quantity_kind = QComboBox()
         self.quantity_kind.addItem("Select Quantity Kind", userData=None)
         for qk_uri in enums.quantity_kinds:
             self.quantity_kind.addItem(to_label(qk_uri), userData=str(qk_uri))
         self.quantity_kind.currentIndexChanged.connect(self.on_quantity_kind_changed)
-        self.addRow(QLabel("<b>Quantity kind:</b>"), self.quantity_kind)
+        self.addRow(QLabel("<b>qudt.hasQuantityKind:</b>"), self.quantity_kind)
 
         self.unit = QComboBox()
         self.unit.addItem("Select Unit", userData=None)
         for unit_uri in enums.units:
             self.unit.addItem(to_label(unit_uri), userData=str(unit_uri))
         self.unit.currentIndexChanged.connect(self.on_unit_changed)
-        self.addRow(QLabel("<b>Unit:</b>"), self.unit)
+        self.addRow(QLabel("<b>qudt.hasUnit:</b>"), self.unit)
 
-        self.delta_quantity = QCheckBox("value is a difference (qudt:isDeltaQuantity)")
+        # s223:hasEnumerationKind – same value set as the Add Datapoint types (enums.enumeration_kinds)
+        self.enumeration_kind = QComboBox()
+        self.enumeration_kind.addItem(NONE_TEXT, userData=None)
+        for kind_uri in enums.enumeration_kinds:
+            self.enumeration_kind.addItem(to_label(kind_uri), userData=str(kind_uri))
+        self.enumeration_kind.setToolTip(
+            "s223:hasEnumerationKind – the value set of an enumerable datapoint (e.g. Binary-OnOff). 223P: an "
+            "EnumerableProperty (incl. enumerated observable/actuatable) needs exactly one; its value must be "
+            "an instance of that kind. Editable for enumerable 223P classes only.")
+        self.enumeration_kind.currentIndexChanged.connect(self.on_enumeration_kind_changed)
+        self.addRow(QLabel("<b>s223.hasEnumerationKind:</b>"), self.enumeration_kind)
+
+        self.delta_quantity = QCheckBox("value is a difference")
         self.delta_quantity.setToolTip(
             "Differential measurement, e.g. a pressure difference. 223P requires it exactly when the observing "
             "sensor has a reference location (s223:hasReferenceLocation); picking or clearing the reference "
             "location sets it. Only written for quantifiable properties.")
         self.delta_quantity.clicked.connect(self.on_delta_quantity_changed)
-        self.addRow(QLabel("<b>Delta:</b>"), self.delta_quantity)
+        self.addRow(QLabel("<b>qudt.isDeltaQuantity:</b>"), self.delta_quantity)
 
         self.value = QLineEdit()
         self.value.editingFinished.connect(self.on_value_changed)
-        self.addRow(QLabel("<b>Value:</b>"), self.value)
+        self.addRow(QLabel("<b>s223.hasValue:</b>"), self.value)
 
         self.internal_reference = RelationRow(
             "internal", lambda: self.selected_items,
             "Another datapoint this one stands for (s223:hasInternalReference), e.g. a zone temperature that "
             "is the temperature measured in one of its rooms. Not together with a value or a BACnet reference.")
-        self.addRow(QLabel("<b>Internal reference:</b>"), self.internal_reference)
+        self.addRow(QLabel("<b>s223.hasInternalReference:</b>"), self.internal_reference)
 
         self.addRow(_section_label("Brick point", "extra rdf:type on the same node"))
         self.brick_class = BrickClassPicker()
         self.brick_class.classChosen.connect(self.on_brick_class_changed)
-        self.addRow(QLabel("<b>Brick class:</b>"), self.brick_class)
+        self.addRow(QLabel("<b>rdf.type (Brick):</b>"), self.brick_class)
         self.brick_badge = BrickConsistencyLabel()
         self.fill_from_brick = QPushButton("Fill 223P fields from Brick class")
         self.fill_from_brick.setToolTip("Set 223P class, aspect, quantity kind, unit, medium and tag letter "
@@ -757,7 +876,7 @@ class PropertyProperties(BasePropertyPanel):
         self.addRow(_section_label("BACnet reference", "s223: and ref:hasExternalReference"))
         self.external_reference = BacnetReferenceEditor()
         self.external_reference.changed.connect(self.on_external_reference_changed)
-        self.addRow(QLabel("<b>BACnet:</b>"), self.external_reference)
+        self.addRow(QLabel("<b>s223.hasExternalReference:</b>"), self.external_reference)
 
         self._hide()
 
@@ -825,6 +944,7 @@ class PropertyProperties(BasePropertyPanel):
         self.external_reference.set_reference(item.external_reference)
         self.internal_reference.refresh()
         self._refresh_delta()
+        self._refresh_enumeration_kind()
         self.value.setText(str(item.value))
         self.value.setEnabled(True)
 
@@ -870,6 +990,7 @@ class PropertyProperties(BasePropertyPanel):
             None, enabled=False, placeholder="Multiselection: edit references one at a time")
         self.internal_reference.refresh()
         self._refresh_delta()
+        self._refresh_enumeration_kind()
         self.value.setText("")
         self.value.setPlaceholderText("Multiselection")
         self.value.setEnabled(True)
@@ -904,6 +1025,35 @@ class PropertyProperties(BasePropertyPanel):
         push_command_to_scene(scene, command)
         self._refresh_brick()
         self._refresh_delta()
+        self._refresh_enumeration_kind()
+
+    ENUMERABLE_TYPES = (S223.EnumerableProperty, S223.EnumeratedObservableProperty, S223.EnumeratedActuatableProperty)
+
+    def _refresh_enumeration_kind(self):
+        """Common kind of the selection (blank if mixed); enabled for enumerable 223P classes, or to clear
+        a kind that a non-enumerable datapoint carries."""
+        items = self.selected_items
+        kinds = {getattr(i, 'enumeration_kind', None) for i in items}
+        combo = self.enumeration_kind
+        combo.blockSignals(True)
+        if len(kinds) == 1:
+            kind = next(iter(kinds))
+            _ensure_option(combo, kind)            # e.g. a BACtwin multi-state kind
+            combo.setCurrentIndex(combo.findData(str(kind)) if kind is not None else 0)
+        else:
+            combo.setCurrentIndex(-1)
+        combo.setEnabled(bool(items) and (all(i.property_type in self.ENUMERABLE_TYPES for i in items)
+                                          or any(k is not None for k in kinds)))
+        combo.blockSignals(False)
+
+    def on_enumeration_kind_changed(self, index):
+        if not self.selected_items or index < 0:
+            return
+        data = self.enumeration_kind.itemData(index)
+        kind = rdflib.URIRef(data) if data else None
+        targets = [i for i in self.selected_items if getattr(i, 'enumeration_kind', None) != kind]
+        if targets and targets[0].scene() is not None:
+            push_command_to_scene(targets[0].scene(), ChangeAttributeCommand(targets, 'enumeration_kind', kind))
 
     def on_identifier_changed(self):
         if not self.selected_items: return
@@ -1048,7 +1198,7 @@ class DomainSpaceProperties(BasePropertyPanel):
 
         self.instance_uri = QLabel("No domain space selected")
         self.type_uri = QLabel("s223:DomainSpace")
-        self._add_identity_rows(self.instance_uri, "rdfs.type:", self.type_uri)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.type_uri)
 
         self.domain = QComboBox()
         self.domain.addItem("Please select domain", userData=None)
@@ -1060,7 +1210,7 @@ class DomainSpaceProperties(BasePropertyPanel):
         self.room = LinkRow("Rooms…", self._on_edit_rooms)
         self.room.setToolTip("PhysicalSpaces that enclose this DomainSpace (s223:encloses). "
                              "223P allows several, e.g. one HVAC space over an open-plan area.")
-        self.addRow(QLabel("<b>enclosed by:</b>"), self.room)
+        self.addRow(QLabel("<b>^s223.encloses:</b>"), self.room)
 
         self.width_spin = QDoubleSpinBox()
         self.width_spin.setRange(DomainSpace.MIN_SIZE, 5000)
@@ -1217,7 +1367,7 @@ class ConnectionProperties(BasePropertyPanel):
         for connection_uri in connection_library:
             self.type_uri.addItem(to_label(connection_uri), userData=str(connection_uri))
         self.type_uri.currentIndexChanged.connect(self.on_type_uri_changed)
-        self._add_identity_rows(self.instance_uri, "rdfs.type:", self.type_uri)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.type_uri)
 
         self.medium = QComboBox()
         for medium_uri in medium_library:
@@ -1227,6 +1377,8 @@ class ConnectionProperties(BasePropertyPanel):
 
         self.role = make_role_combo(lambda i: push_role_change(self.role, self.selected_items, i))
         self.addRow(QLabel("<b>s223.hasRole:</b>"), self.role)
+        self.extra_roles = ExtraRolesRow(lambda: self.selected_items)
+        self.addRow(QLabel("<b>s223.hasRole (additional):</b>"), self.extra_roles)
 
         self.source_uri = QLabel("No entity selected")
         self.addRow(QLabel("<b>s223.connectsAt:</b>"), self.source_uri)
@@ -1309,6 +1461,7 @@ class ConnectionProperties(BasePropertyPanel):
         self.source_uri.setText(to_label(connection.source.inst_uri))
         self.target_uri.setText(to_label(connection.target.inst_uri))
         show_role(self.role, [connection])
+        self.extra_roles.refresh()
 
     def update_multiple_connections(self, connections):
         self.instance_uri.setText("Multiselection")
@@ -1324,6 +1477,7 @@ class ConnectionProperties(BasePropertyPanel):
         self.medium.blockSignals(False)
 
         show_role(self.role, connections)
+        self.extra_roles.refresh()
 
 
 class ConnectionPointProperties(BasePropertyPanel):
@@ -1337,7 +1491,7 @@ class ConnectionPointProperties(BasePropertyPanel):
         for connection in connection_point_library:
             self.type_uri.addItem(to_label(connection), userData=str(connection))
         self.type_uri.currentIndexChanged.connect(self.on_type_uri_changed)
-        self._add_identity_rows(self.instance_uri, "rdfs.type:", self.type_uri)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.type_uri)
 
         self.medium = QComboBox()
         for medium_uri in medium_library:
@@ -1347,6 +1501,8 @@ class ConnectionPointProperties(BasePropertyPanel):
 
         self.role = make_role_combo(lambda i: push_role_change(self.role, self.selected_items, i))
         self.addRow(QLabel("<b>s223.hasRole:</b>"), self.role)
+        self.extra_roles = ExtraRolesRow(lambda: self.selected_items)
+        self.addRow(QLabel("<b>s223.hasRole (additional):</b>"), self.extra_roles)
 
         self.connected_to = QLabel("No entity selected")
         self.addRow(QLabel("<b>s223.connectsThrough:</b>"), self.connected_to)
@@ -1355,6 +1511,16 @@ class ConnectionPointProperties(BasePropertyPanel):
         self.maps_to.setToolTip("Connection point of the containing equipment this one stands for (s223:mapsTo). "
                                 "Set it inside the container by dragging to a port on the frame.")
         self.addRow(QLabel("<b>s223.mapsTo:</b>"), self.maps_to)
+
+        # s223:pairedConnectionPoint (symmetric): inlet/outlet of the same flow path through the equipment
+        self.paired = QComboBox()
+        self.paired.setToolTip("Paired connection point (s223:pairedConnectionPoint, symmetric): the inlet/outlet "
+                               "of the same flow path through this equipment, e.g. the two air streams of a heat "
+                               "exchanger. Offered: connection points of the same equipment with a fitting type "
+                               "(inlet ↔ outlet, bidirectional ↔ any) and medium. Setting it also unpairs the old "
+                               "partners.")
+        self.paired.currentIndexChanged.connect(self._on_paired_changed)
+        self.addRow(QLabel("<b>s223.pairedConnectionPoint:</b>"), self.paired)
 
         self.placement = PortPlacementEditor()
         self.placement.setToolTip("Or Shift+drag the connection point on the canvas (snaps to the grid "
@@ -1367,6 +1533,40 @@ class ConnectionPointProperties(BasePropertyPanel):
         self.addRow("", self.add_property_button)
 
         self._hide()
+
+    @staticmethod
+    def _point_text(cp) -> str:
+        medium = f" · {to_label(cp.medium)}" if cp.medium is not None else ""
+        name = cp.label or to_label(cp.type_uri)
+        return f"{name}{medium}" if cp.label else f"{name}{medium}  ({to_label(cp.inst_uri)})"
+
+    def _update_paired(self, items):
+        """Single selection: '— none —' + pairing candidates (relations.pairing_candidates); else disabled."""
+        self.paired.blockSignals(True)
+        self.paired.clear()
+        if len(items) != 1:
+            self.paired.addItem("Multiselection", "mixed")
+            self.paired.setEnabled(False)
+        else:
+            cp = items[0]
+            self.paired.addItem(NONE_TEXT, None)
+            for other in relations.pairing_candidates(cp):
+                self.paired.addItem(self._point_text(other), other)
+            index = next((i for i in range(self.paired.count()) if self.paired.itemData(i) is cp.paired_with), 0)
+            self.paired.setCurrentIndex(index)
+            self.paired.setEnabled(True)
+        self.paired.blockSignals(False)
+
+    def _on_paired_changed(self, index):
+        if len(self.selected_items) != 1 or index < 0:
+            return
+        partner = self.paired.itemData(index)
+        if isinstance(partner, str):
+            return
+        cp = self.selected_items[0]
+        command = relations.set_pairing_command(cp, partner)
+        if command is not None and cp.scene() is not None:
+            push_command_to_scene(cp.scene(), command)
 
     def _on_clear_maps_to(self):
         for point in list(self.selected_items):
@@ -1416,6 +1616,8 @@ class ConnectionPointProperties(BasePropertyPanel):
         self.medium.blockSignals(False)
 
         show_role(self.role, [item])
+        self.extra_roles.refresh()
+        self._update_paired([item])
 
         self.placement.set_position(item.relative_x, item.relative_y)
         self.placement.setDisabled(False)
@@ -1456,6 +1658,8 @@ class ConnectionPointProperties(BasePropertyPanel):
         self.medium.setDisabled(False)
 
         show_role(self.role, connection_points)
+        self.extra_roles.refresh()
+        self._update_paired(list(connection_points))
 
         self.placement.setDisabled(True)
 
@@ -1554,15 +1758,18 @@ class SystemProperties(BasePropertyPanel):
 
         self.instance_uri = QLabel("No system selected")
         self.type_uri = QLabel("s223:System")
-        self._add_identity_rows(self.instance_uri, "rdfs.type:", self.type_uri)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.type_uri)
 
         # s223:hasRole exists for System, not for Zone (ZoneItem is a SystemItem here): row hidden for zones
         self.role = make_role_combo(lambda i: push_role_change(self.role, self.selected_items, i))
         self.role_label = QLabel("<b>s223.hasRole:</b>")
         self.addRow(self.role_label, self.role)
+        self.extra_roles = ExtraRolesRow(lambda: self.selected_items)
+        self.extra_roles_label = QLabel("<b>s223.hasRole (additional):</b>")
+        self.addRow(self.extra_roles_label, self.extra_roles)
 
         self.member_count = QLabel("0")
-        self.addRow(QLabel("<b>s223.hasMember (count):</b>"), self.member_count)
+        self.addRow(QLabel("<b>s223.hasMember:</b>"), self.member_count)
 
         self._hide()
 
@@ -1570,8 +1777,11 @@ class SystemProperties(BasePropertyPanel):
         visible = not any(isinstance(item, ZoneItem) for item in items)
         self.role_label.setVisible(visible)
         self.role.setVisible(visible)
+        self.extra_roles_label.setVisible(visible)
+        self.extra_roles.setVisible(visible)
         if visible:
             show_role(self.role, items)
+            self.extra_roles.refresh()
 
     def update_properties(self, selection: Selection):
         if selection.isEmpty or not all(isinstance(item, SystemItem) for item in selection):
@@ -1608,7 +1818,7 @@ class PhysicalSpaceProperties(BasePropertyPanel):
 
         self.instance_uri = QLabel("No physical space selected")
         self.type_uri = QLabel("s223:PhysicalSpace")
-        self._add_identity_rows(self.instance_uri, "rdfs.type:", self.type_uri)
+        self._add_identity_rows(self.instance_uri, "rdf.type:", self.type_uri)
 
         self.contained = QLabel(NONE_TEXT)
         self.contained.setWordWrap(True)
@@ -1619,7 +1829,7 @@ class PhysicalSpaceProperties(BasePropertyPanel):
         self.container.setToolTip("PhysicalSpace that contains this one, e.g. the floor of a room "
                                   "(reverse of s223:contains; 223P defines no inverse relation)")
         self.container.currentIndexChanged.connect(self._on_container_changed)
-        self.addRow(QLabel("<b>contained in:</b>"), self.container)
+        self.addRow(QLabel("<b>^s223.contains:</b>"), self.container)
 
         self.enclosed = QLabel(NONE_TEXT)
         self.enclosed.setWordWrap(True)
@@ -1627,12 +1837,12 @@ class PhysicalSpaceProperties(BasePropertyPanel):
 
         self.located = QLabel(NONE_TEXT)
         self.located.setWordWrap(True)
-        self.addRow(QLabel("<b>equipment located here:</b>"), self.located)
+        self.addRow(QLabel("<b>^s223.hasPhysicalLocation:</b>"), self.located)
 
         self.quantities = QLabel(NONE_TEXT)
         self.quantities.setWordWrap(True)
         self.quantities.setToolTip("s223:QuantifiableProperty with a value (e.g. imported from IFC)")
-        self.addRow(QLabel("<b>quantities:</b>"), self.quantities)
+        self.addRow(QLabel("<b>s223.hasProperty:</b>"), self.quantities)
 
         self.width_spin = QDoubleSpinBox()
         self.width_spin.setRange(PhysicalSpace.MIN_SIZE, 5000)

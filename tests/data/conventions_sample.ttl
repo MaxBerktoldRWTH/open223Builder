@@ -10,3 +10,15 @@ bldg:vc a s223:QuantifiableActuatableProperty , brick:Valve_Position_Command .
 bldg:p a s223:Pump ; s223:hasProperty bldg:s1, bldg:s2 .
 bldg:s1 a s223:EnumeratedActuatableProperty, brick:Start_Stop_Command .
 bldg:s2 a s223:EnumeratedObservableProperty, brick:Run_Status .
+bldg:room a s223:DomainSpace ; s223:hasDomain s223:Domain-HVAC ; s223:hasProperty bldg:hsp_old, bldg:hsp_min, bldg:hsp .
+bldg:hsp_old a s223:QuantifiableActuatableProperty, brick:Zone_Air_Heating_Temperature_Setpoint .
+bldg:hsp_min a s223:QuantifiableActuatableProperty, brick:Min_Air_Temperature_Setpoint .
+bldg:hsp a s223:QuantifiableActuatableProperty, brick:Heating_Zone_Air_Temperature_Setpoint .
+# A1-A5 (conventions for open223-acd templates)
+bldg:orphan a s223:QuantifiableObservableProperty, brick:Air_Temperature_Sensor .
+bldg:sens a s223:Sensor ; s223:observes bldg:tz ; s223:hasObservationLocation bldg:room .
+bldg:tz a s223:QuantifiableObservableProperty, brick:Air_Temperature_Sensor .
+bldg:office a s223:PhysicalSpace ; s223:encloses bldg:room ; s223:hasProperty bldg:co2 .
+bldg:co2 a s223:QuantifiableObservableProperty, brick:CO2_Sensor .
+bldg:p2 a s223:Pump ; s223:hasProperty bldg:pspeed ; s223:actuatedByProperty bldg:pspeed .
+bldg:pspeed a s223:QuantifiableActuatableProperty, brick:Speed_Setpoint .

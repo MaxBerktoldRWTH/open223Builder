@@ -1,181 +1,279 @@
-# open223 Builder – Diagram Editor
+# open223 Builder
 
-A desktop app (Python / PySide6, Qt 6) to model building systems with the ASHRAE 223P ontology (https://open223.info/).
-You draw a system diagram; the app writes a 223P-conformant RDF/Turtle model and checks it live against the 223P SHACL shapes.
+**Draw a building system, get a validated ASHRAE 223P knowledge graph.**
 
-![open223 Builder main window](documentation/gui.png "open223 Builder")
+open223 Builder is a desktop editor (Python, PySide6 / Qt 6) for [ASHRAE Standard 223P](https://open223.info/) models. You draw equipment, rooms, connection points and ducts/pipes on a canvas; the editor writes a standard-conformant RDF/Turtle model and validates it live against the 223P SHACL shapes and any further rule sets you add.
 
-*The example model `tests/data/boptest.ttl`: heating system with boiler, mixing valve, pump and six radiator circuits. Left: entity browser; right: properties of the selected radiator; bottom: live 223P validation with red/yellow badges on the canvas.*
+![open223 Builder with the NIST Example Building 1](documentation/readme/overview.png)
 
-New to the code? Read [DEVELOPER_GUIDE.md](documentation/DEVELOPER_GUIDE.md). For a quick 223P refresher see [ASHRAE-223-Cheat-Sheet.md](documentation/ASHRAE-223-Cheat-Sheet.md).
+*NIST Example Building 1 (`examples/open223/nist-bdg1-1.ttl`), page **Air**: the AHU (fan symbol) in the open office, ducts to the HVAC domain spaces of the rooms, lighting and occupancy domain spaces next to them. Left: 223P class browser. Right: building tree and Inspector for the selected VAV box. Bottom: live validation – the model conforms to 223P; two further rule sets (open223-flow, modelling conventions) report warnings.*
 
-## Installation
+---
 
-Requires Python 3.9 or newer.
+## Contents
+
+1. [Quick start](#quick-start)
+2. [A tour with NIST Example Building 1](#a-tour-with-nist-example-building-1)
+3. [Validation](#validation)
+4. [Querying and exporting](#querying-and-exporting)
+5. [More features](#more-features)
+6. [File format](#file-format)
+7. [Development](#development)
+8. [Licence and attribution](#licence-and-attribution)
+
+---
+
+## Quick start
+
+Python 3.9 or newer.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt  # rdflib, PySide6, pyshifty[rdflib]
-# or as a package: pip install -e .   (extras: .[ifc])
+.venv\Scripts\activate             # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt     # rdflib, PySide6, pyshifty, open223-ifc (brings ifcopenshell)
+python main.py                      # or, after `pip install -e .`: open223-builder
 ```
 
-## Start
+Then *File → Open…* `examples/open223/nist-bdg1-1.ttl` and follow the tour below.
 
-```bash
-python main.py
-```
+The first start builds the 223P class catalog from the bundled `223p.ttl` (a few seconds) and caches it in `~/.open223builder/cache`.
 
-On first start the 223P class catalog is built from `open223Builder/data/223p.ttl` (a few seconds) and cached in `~/.open223builder/cache`. Later starts are fast.
+Optional: clone [open223-flow](#validation) next to this repository (`../open223-flow`, or set `$OPEN223_FLOW_DIR`) to get directed flow relations (`flow:suppliesAir`, …) in validation and queries.
 
-Validate a file without the GUI:
+---
 
-```bash
-python -m open223Builder.core.validation model.ttl   # old form python -m open223Builder.validation still works
-```
+## A tour with NIST Example Building 1
 
-## Use
+The example comes from [models.open223.info](https://models.open223.info/) and was converted with `tools/import_open223_model.py`. It contains a single-floor office with five rooms, an AHU with economizer and hot/chilled water coils, two VAV boxes with reheat, a boiler loop, a breaker panel, luminaires and occupancy sensing – 219 elements on four pages.
 
-The window shows entities, templates and scene hierarchy (left), canvas (center) and properties (right), with menu and toolbar on top. The validation panel can be docked at the bottom.
+### 1. Drawing on pages
 
-You drag components onto the canvas, connect them, group them into systems, annotate them with properties, and save/load the model as RDF/Turtle. There is a grid canvas, an entities browser, a scene hierarchy, a properties panel and full undo/redo.
+A model can be split into **pages** (tabs above the canvas) – here *Air*, *Hydronic*, *Electrical* and *Lighting*. Each element has one home page; where a connection leaves the page, a small reference tag (`→ Air: AHU`) shows where it continues. *Edit → Paste as Reference* shows an existing element on a further page without copying it.
 
-### Entities (from the ontology)
+![Electrical page](documentation/readme/page_electrical.png)
 
-The *Entities* tab lists all Equipment, Junction, DomainSpace and PhysicalSpace classes of `223p.ttl`. Classes with a drawn symbol are bold; others get a generic box or inherit the symbol of their superclass (e.g. *Gauge Pressure Sensor*). Default connection points come from `library.port_library` or, if there is no entry, from the connection points the 223P shapes require (e.g. a *Fan Coil Unit* gets an air inlet and outlet). Use the filter field to find a class.
+*The Electrical page: a breaker panel (`s223:System`, dashed frame) feeding the AHU and the lighting circuits, plus a generator.*
 
-### Rooms, DomainSpaces and Zones
+Drawing works by drag and drop:
 
-- PhysicalSpaces and DomainSpaces are resized by dragging their border or a corner; edges snap to the grid.
-- A DomainSpace shows its domain by color and badge. Dropping it onto a room box makes the room enclose it (`s223:encloses`). Dragging it somewhere else keeps the room: where a space is drawn is layout, the room is a model relation. Items drawn inside a room box move along when you drag the room.
-- Equipment and DomainSpaces show their room as a small tag when they are not drawn inside it.
-- Drag a new connection from a connection point onto a DomainSpace: a matching connection point is created on its border (outlet → inlet, bidirectional → bidirectional). The context menu *Add Port* adds ports directly.
-- Right-click a room → *Add Domain Spaces…* creates one DomainSpace per selected domain inside the room.
-- Select DomainSpaces of one domain and press Ctrl+G (or *Create Zone from Selection*) to group them into an `s223:Zone`.
+- **Entities** browser (left) lists every Equipment, Junction, DomainSpace and PhysicalSpace class of 223P. Classes with their own symbol are bold; the rest inherit their superclass's symbol. Default connection points come from the 223P shapes (a *Fan Coil Unit* gets an air inlet and outlet).
+- **Drag from a connection point** to another to create a connection. Media must be compatible (`Water-HotWater` → `Fluid-Water` is fine); colour shows medium and supply/return role. Routes are orthogonal, every segment is draggable.
+- **Shift+drag** a connection point moves the port; **R** rotates; **Ctrl+G** groups the selection into a system (or a zone, for domain spaces).
+- **Auto Layout** (toolbar) places elements that came without coordinates, e.g. from foreign files.
 
-### Spaces & Composition (tree)
+### 2. Rooms, domain spaces and zones
 
-The *Spaces & Composition* dock shows the building as a tree: rooms in rooms (`s223:contains`), their DomainSpaces (`s223:encloses`) and the equipment located in them (`s223:hasPhysicalLocation`). Drag rows onto a room to change these relations (hold Ctrl to give a DomainSpace an additional room: 223P allows several rooms to enclose one DomainSpace, e.g. an open-plan area); right-click for *New Space Inside*, *Add Domain Spaces…* (for many rooms at once), *Create Zone*, *Show/Hide on Canvas* and *Delete*.
-Rooms and DomainSpaces do not have to be drawn: spaces created in the tree live only in the model until you choose *Show on Canvas*, so a building with many rooms does not clutter the schematic.
-The property panel edits the same relations inline (*hasPhysicalLocation*, *hasObservationLocation*, *contained in*, *enclosed by*).
+![Spaces & Composition tree](documentation/readme/spaces.png)
 
-### Equipment inside equipment (drill-down)
+The **Spaces & Composition** dock shows the building as 223P sees it:
 
-Double-click equipment (or *Open Inside*, Ctrl+E) to open its inside in a new tab. Equipment dropped there is contained (`s223:contains`). The container's connection points are drawn as ports on the frame; drag from an inner connection point to a port (or back) to set `s223:mapsTo`. *Move Into* / *Move Out* in the context menu move existing equipment between levels. Containers show a small badge with the number of contained items.
+- `PhysicalSpace`s in `PhysicalSpace`s (`s223:contains`): *Building → Floor1 → Bathroom, Corridor, …*
+- the `DomainSpace`s each room encloses (`s223:encloses`) – coloured by domain: HVAC (blue), Lighting (yellow), Occupancy (violet),
+- equipment located in a room (`s223:hasPhysicalLocation`), shown greyed,
+- below *Equipment composition*: what each piece of equipment contains.
 
-### Connections
+Drag rows to change these relations. Rooms do not have to be drawn – a building with 200 rooms can live in the tree and only the relevant ones appear on the canvas (*Show on Canvas*). Select domain spaces and press Ctrl+G to make an `s223:Zone`; NIST Building 1 has eight zones.
 
-Connections are routed orthogonally. Select a connection and drag the small square handle to move its middle segment; double-click resets the route. The context menu switches between orthogonal and straight lines.
-Connection points with compatible media can be connected (e.g. `Water-HotWater` to `Fluid-Water`).
+### 3. Equipment inside equipment
 
-### Templates
+Double-click the AHU (or *Model → Open Inside*, Ctrl+E) to open its interior in a new tab:
 
-The *Templates* tab lists all `.ttl` files of a template folder (default `examples/templates`) with a preview; each subfolder is a collapsible group (`my_templates/` = hand-made templates, `nrel/` = generated from NREL's BuildingMOTIF templates).
-Drag a template onto the canvas or double-click it. *Save Selection as Template…* (Model menu, canvas context menu or the `+` button) stores the selected elements as a new template in `my_templates/`.
+![Inside the AHU](documentation/readme/interior_ahu.png)
 
-![Template browser](documentation/gui_templates.png "Templates tab")
+*Inside the AHU: dampers, filter, coils with their valves, supply and return fans. The AHU's own connection points sit on the frame; lines from inner ports to the frame are `s223:mapsTo` relations.*
 
-*Templates tab with the bundled templates; the canvas shows the `hydraulic_addmix` template.*
+Equipment dropped here is `s223:contains`-ed by the AHU. *Move Into* / *Move Out* in the context menu shift existing equipment between levels; a badge on the container shows how many parts it holds.
 
-### Canvas
+### 4. Datapoints – 223P, Brick and BACnet on one node
 
-*File → Diagram Settings…* (or *Diagram Settings…* in the *Display* popup) sets the canvas size (presets or *Fit to content*), the grid size, and whether the grid is shown and used for snapping. Location tags / lines and page references are toggled in the *Display* popup. Size and grid size are saved with the diagram and can be stored as default for new diagrams. The canvas grows automatically when elements are placed beyond its edge. *Toggle Grid* switches display and snapping together.
+In 223P a measured or commanded value is an `s223:Property`. The editor calls it a **datapoint** and lets the same RDF node also be a **Brick point** (extra `rdf:type brick:…`) with a **BACnet reference** – one node, three views.
 
-### Properties
-
-Properties (data points) can hang on equipment, domain spaces, connection points and pipes/ducts. On a pipe or duct: right-click it → *Add Property Here…* (or *Add Property* in its panel); the tag is attached at that point of the route and follows when the route changes. Shift+drag the tag to slide the attachment point along the pipe.
-
-### Brick points and BACnet references
-
-- A property can carry a **Brick class** (property panel). The list is filtered by the 223P property class, aspect, quantity kind and medium (*all* shows every Brick 1.4 point class); the class is saved as an additional `rdf:type` of the same node.
-- **External Ref. (BACnet)** is a small form (object type + instance, object name, device instance). It is saved as an `s223:BACnetExternalReference` / `ref:BACnetReference` node, valid for 223P and Brick 1.4. Plain-string references in older files are converted on load (string → object name).
-- **Point List** dock (*File → Load Point List (Brick/BACnet)…*): load a Brick/BACnet Turtle file (e.g. a BOPTEST `bacnet.ttl`) and drag a point onto equipment, a domain space or a connection point. The new property uses the point's IRI, Brick class, unit and BACnet reference, so the 223P model and the point list can be merged and queried together.
-
-### Validation (ASHRAE 223P)
-
-Validation uses [pyshifty](https://github.com/gtfierro/shifty) against `open223Builder/data/223p.ttl` (further shapes files are set in *Validate → Validation Settings…*).
-223P imports QUDT: the units and quantity kinds a model uses are looked up in the QUDT files in `open223Builder/data/qudt/` (schema, quantity kinds, units; CC BY 4.0, see `QUDT.LICENSE`). They are reduced to the needed triples once and cached in `~/.open223builder/cache`.
-With *Live Validation* enabled, the model is checked in the background after each edit: elements with violations get a red badge, warnings a yellow one (hover for the messages).
-The validation panel lists all findings; double-click selects the element, right-click offers quick fixes (e.g. add a missing role or connection point). Quick fixes are also available in the canvas context menu.
-
-## Save / Load Format
-
-Models are serialized to Turtle using s223 (entities/relations), VISU (visual metadata, `http://example.org/visualization#`), RDF/RDFS and QUDT. New instances live in the BLDG namespace (`http://example.org/building#`). Loading re-creates spaces, connectables, domain spaces, connection points, connections, properties and systems, preserving labels, comments, roles, media, units, quantity kinds and layout.
-
-- **Open** keeps the instance URIs of the file, so external references stay valid.
-- Templates generate fresh URIs under the BLDG namespace to avoid collisions (one undo step).
-- **Export → RDF Model with Options…** (Ctrl+Shift+X) writes the model with a choice of content (layout, IFC references, Brick typing, 223P inferences, class hierarchy), ontologies (owl:imports or inlined), renamed namespaces (e.g. a project IRI instead of `http://example.org/building#`), an `owl:Ontology` header, skolemized blank nodes, Turtle / N-Triples / JSON-LD / RDF/XML and an optional validation report. Presets: *223 model only*, *Full project*, *For other tools*, *Self-contained*.
-- **Validate → Query Reasoned Graph…** (Ctrl+Shift+Q) runs SPARQL on the model plus everything the 223P rules infer (refreshed with every validation run).
-- **Export → SVG / PDF** writes the diagram (without grid and overlays), e.g. for papers.
-
-Example models are in `examples/` (`examples/open223/`: ASHRAE G36 A-2 and A-9 and NIST Example Building 1 from models.open223.info; templates in `examples/templates/`). The older demo models `boptest.ttl`, `office_ahu.ttl` and `flg.ttl` are test fixtures in `tests/data/`.
-
-`tests/data/office_ahu.ttl` shows the composition features (it validates without violations or warnings):
-
-- *Building → Ground Floor → rooms* in the space tree; building, floor, corridor and plant room exist only in the tree (not drawn).
-- One *Open-Plan HVAC* DomainSpace enclosed by two rooms (*Open-Plan Office West* and *East*); lighting DomainSpaces only in the tree.
-- *AHU-1* contains filter, heating coil and supply fan (double-click it): their connection points map to the AHU's ports (`s223:mapsTo`), including the coil's hot-water ports.
-- Two VAV terminals, each containing a damper; AHU, boiler and pump are located in the plant room, the VAVs in the corridor (see the room tags).
-- Zones for both HVAC DomainSpaces, a supply air and a heating water system.
-
-## Shortcuts
-
-| Keys | Action |
+| Inspector → *Datapoints* tab | *Datapoints → Add Datapoint to Selection…* |
 |---|---|
-| Ctrl+N / Ctrl+O / Ctrl+I | New / Open / Import IFC |
-| Ctrl+S / Ctrl+Shift+S | Save / Save as |
-| Ctrl+Z / Ctrl+Y | Undo / Redo |
-| Ctrl+C / Ctrl+V | Copy / Paste |
-| Ctrl+A | Select all |
-| R | Rotate 90° |
-| Ctrl+G | Create system (or zone, for DomainSpaces) |
-| Delete | Remove |
-| Ctrl+L | Location lines |
-| Shift + drag a connection point | Move the port (snaps to the grid and to the element's border; on an interior sheet also the ports on the frame) |
-| Ctrl+E / Ctrl+Shift+E | Open inside selected equipment / back to main diagram |
-| F5 | Validate now |
-| Ctrl+0 / Ctrl+1 | Zoom to fit / Reset zoom |
-| Ctrl + mouse wheel | Zoom |
-| Middle mouse drag | Pan |
+| ![Datapoints of a luminaire](documentation/readme/datapoints.png) | ![Add Datapoint dialog](documentation/readme/add_datapoint.png) |
+| All datapoints of the selected element; select one to edit 223P class, quantity kind, unit (QUDT), aspect, medium and Brick class. | Pick a type on the left: suggestions for the owner (a VAV here), common types by group, or the whole Brick class hierarchy – searchable (`discharge air temp`). One click fills all three sections. |
 
-## Modelling rules enforced by the editor
+Further tools in the *Datapoints* menu:
 
-Snapping to grid applies to item and property moves. A PhysicalSpace can contain PhysicalSpaces and enclose DomainSpaces (a DomainSpace may be enclosed by several rooms); cycles are refused. Equipment can contain equipment (not DomainSpaces/PhysicalSpaces); contained equipment is drawn inside its container. `mapsTo` needs the same kind of connection point and a compatible medium. Equipment can set a PhysicalSpace as its physical location and any connectable/connection/connection point as its observation location.
+- **Add Datapoints to Many Elements…** (Ctrl+Shift+B) – e.g. a zone temperature for every HVAC domain space at once.
+- **BACnet References in Bulk…** – assign object types / instances in a table.
+- **Load Point List (Brick/BACnet)…** – load an existing point list (e.g. a BOPTEST `bacnet.ttl`) and drag points onto equipment; the datapoint keeps the point's IRI, Brick class, unit and BACnet reference.
+- **BACtwin templates** – compare an element's datapoints with the AMEV BACtwin template for its type (linked / found / missing) and add the missing ones.
 
-## Tests
+---
 
+## Validation
+
+Validation is the core of the tool: every edit is checked in the background (700 ms after you stop typing). Findings show up as badges on the canvas (red = violation, orange = warning, other rule sets in their own colour) and in the **Validation** panel.
+
+![Validation panel](documentation/readme/validation.png)
+
+In the panel:
+
+- **double-click** a finding to select and show the element (switching page or opening the container if needed),
+- **right-click** for **quick fixes** – *Set role Supply*, *Add a missing connection point*, *Map to port … of the AHU*, *Link from … (actuatedByProperty)*, *Set domain …*,
+- filter by source and severity, sort by column, copy rows (Ctrl+C) or *Save Report…* as SHACL Turtle, CSV or Markdown.
+
+### What is checked: a pipeline of knowledge graphs
+
+Validation is not a single shapes file. *Validate → Knowledge Graphs…* (Ctrl+Shift+F5) shows the **pipeline** as a matrix – one row per file, one column per pass:
+
+![Knowledge Graphs window](documentation/readme/knowledge_graphs.png)
+
+Each cell says what the file does in that pass:
+
+| Use | Meaning |
+|---|---|
+| **Checks** | the file's SHACL shapes and SHACL-AF rules run against the model; rules add inferred triples |
+| **Knowledge: used terms / hierarchy / everything** | background knowledge (classes, units), never checked itself. *Used terms* loads only what the model refers to – e.g. a few hundred of QUDT's ~14 000 triples |
+| **Data** | checked together with the model (e.g. a room book with requirements) |
+
+Passes run in order; **the inferences of one pass are the input of the next**. The default pipeline for the NIST example:
+
+| Pass | What runs | Result for NIST Building 1 |
+|---|---|---|
+| 1 | **223P** shapes and rules + **open223-flow** rules; Brick and QUDT as used terms | 2.5 s · **+1 583 inferred triples** (`s223:connectedTo`, `s223:hasMedium`, `flow:suppliesAir`, …) · 223P: 0 violations, 0 warnings · open223-flow: 13 warnings |
+| 2 | **Conventions** (`data/shapes/conventions_223.ttl`), which need the flow relations of pass 1; 223P class hierarchy as knowledge | 0.1 s · 3 warnings |
+
+So the model is valid 223P, and the extra rule sets point at gaps a downstream tool would hit: the boiler-loop pipes have no supply/return role, so open223-flow cannot tell which way the hot water flows; and the VAV dampers lack a position command (an ACD modelling convention).
+
+What you can do with the pipeline:
+
+- **Add your own files** (*Add Files… / Add Folder…*): shapes go to the last pass as checks, ontologies become knowledge, everything else data. Each file gets a colour for its canvas badges.
+- **Add passes** (*+ Pass*) for rule sets that depend on earlier inferences, rename them, or switch a pass off.
+- **Project-specific pipeline**: the table is saved inside the model file instead of the app settings, so a project carries its own rules. A file `<model>.shapes.ttl` next to the model is picked up automatically for the session.
+- **Validation Settings…** (Ctrl+F5) switches off the slowest 223P checks (medium compatibility, closed world) – about half the 223P time on large models, typically without changing the findings.
+
+Related rule sets that plug in here:
+
+- **open223-flow** (sibling repository `../open223-flow`) – directed, medium- and role-aware flow relations (`flow:feeds`, `flow:suppliesAir`, `flow:returnsWater`, …) derived by SHACL rules, with checks L1–H3 for missing roles and media.
+- **REQ** (`../REQ`) – room-book requirements (supply air, temperature ranges per room) checked against the model.
+
+### Validation without the GUI
+
+```bash
+python -m open223Builder.core.validation examples/open223/nist-bdg1-1.ttl            # 223P (+ open223-flow, Brick/QUDT terms)
+python -m open223Builder.core.validation model.ttl --conventions --report out.ttl   # with conventions, SHACL report
+python -m open223Builder.core.validation model.ttl --pipeline my_pipeline.json      # a saved pipeline
+python -m open223Builder.core.validation model.ttl --skip-check medium --reasoned reasoned.ttl
 ```
-python -m unittest discover -s tests -v
+
+Prints one line per pass and exits with 1 on violations – usable in CI. `--help` lists all options.
+
+---
+
+## Querying and exporting
+
+### SPARQL on the reasoned graph
+
+Every validation run also produces the **reasoned graph**: model + all inferences + the class hierarchy. *Validate → Query Reasoned Graph…* (Ctrl+Shift+Q) runs SPARQL on it; *Examples…* contains ready-made queries (sensors and what they observe, equipment per room, units and BACnet references, and open223-flow paths such as *terminal units supplied by each AHU*). Double-click a result row to select the element on the canvas.
+
+![SPARQL panel](documentation/readme/query.png)
+
+```sparql
+# Which terminal units does each AHU supply? (example query, needs open223-flow)
+SELECT DISTINCT ?ahu ?terminal WHERE {
+  ?ahu a/rdfs:subClassOf* s223:AirHandlingUnit ; s223:contains* ?part .
+  ?part flow:suppliesAir+ ?terminal .
+  ?terminal a/rdfs:subClassOf* s223:TerminalUnit .
+}
 ```
 
-Round-trip tests on all example files and tests for the composition features (Qt runs offscreen).
+On NIST Building 1 this query returns no rows: `flow:suppliesAir` is only derived along connections that carry `s223:Role-Supply`, and the imported model has hardly any roles – the kind of gap the open223-flow warnings in the validation panel point out. The sensor query in the screenshot works on plain 223P.
 
-## Project layout
+### RDF export
 
+*File → Export → RDF Model with Options…* (Ctrl+Shift+X) prepares the model for other tools:
+
+![RDF export dialog](documentation/readme/rdf_export.png)
+
+- **Content**: with or without layout, IFC references, Brick typing, 223P inferences, class hierarchy.
+- **Ontologies**: not included, `owl:imports`, or inlined (QUDT reduced to the units used).
+- **Namespaces**: replace the placeholder `http://example.org/building#` by your project IRI.
+- **Output**: Turtle, N-Triples, JSON-LD or RDF/XML; optional `owl:Ontology` header, skolemized blank nodes, validation report.
+- Presets: *223 model only*, *Full project*, *For other tools*, *Self-contained*.
+
+*File → Export → Diagram as SVG / PDF* (or *All Pages as PDF*) writes the drawing without grid and overlays, e.g. for papers.
+
+---
+
+## More features
+
+| Feature | Where |
+|---|---|
+| **IFC import** – HVAC systems, spaces and floor plan from an `.ifc` file via [open223-ifc](https://pypi.org/project/open223-ifc/); data problems listed in the import dialog | *File → Import IFC…* (Ctrl+I) |
+| **Templates** – drag reusable fragments (radiator circuits, mixing loops, NREL BuildingMOTIF templates) onto the canvas; save your own selection as template | *Templates* tab, *Model → Save Selection as Template…* |
+| **Foreign models** – any 223P Turtle file opens; elements without layout go to *Auto Layout*, unknown triples are kept unchanged on save | *File → Open…* |
+| **Copy / paste** with interior, relations and fresh IRIs; *Paste as Reference* shows an element on a second page | Ctrl+C / Ctrl+V / Ctrl+Shift+V |
+| **Find element** by label, IRI or IFC GlobalId | Ctrl+F |
+| **Display layers** – hide rooms, domain spaces, ducts, pipes, systems, zones, datapoint tags, …; location lines | *Display* toolbar menu, Ctrl+L |
+| **Undo / redo** for every model and layout change; **autosave** with crash recovery | Ctrl+Z / Ctrl+Y, *Edit → Preferences…* |
+| **Light / dark theme** | *Edit → Preferences…* |
+| **223P cheat sheet** and a short guide on datapoints, Brick and BACnet | *Help* menu |
+
+All shortcuts: *Help → Keyboard Shortcuts…* (Ctrl+/).
+
+---
+
+## File format
+
+A saved model is one Turtle file with two layers:
+
+1. **223P model** – `s223:` classes and relations, QUDT units, Brick point types, BACnet references. This is what other tools consume.
+2. **Layout** – `visu:` triples (`http://example.org/visualization#`): positions, routes, pages, sheet sizes, project pipeline. Only for redrawing; stripped before validation and optional in the export.
+
+*Open* keeps the instance IRIs of the file; templates and paste create fresh IRIs in the `bldg:` namespace (`http://example.org/building#`, renameable on export).
+
+Examples in `examples/`:
+
+| File | Content |
+|---|---|
+| `open223/nist-bdg1-1.ttl` | NIST Example Building 1 – air, hydronic, electrical, lighting on four pages |
+| `open223/guideline36-2021-A-9.ttl` | ASHRAE Guideline 36 A-9: multi-zone AHU with VAV terminals |
+| `open223/guideline36-2021-A-2.ttl` | Guideline 36 A-2: single VAV box with reheat |
+| `boptest/multizone_residential_hydronic.ttl` | [BOPTEST](https://ibpsa.github.io/project1-boptest/) *multizone_residential_hydronic*: boiler, pump and radiators in 10 rooms; all BOPTEST points as Brick/BACnet datapoints |
+| `boptest/multizone_residential_hydronic_from_ifc.ttl` | the same test case imported from its IFC model (IRIs = IFC GlobalIds) and enriched with the BOPTEST points |
+| `boptest/multizone_office_simple_air.ttl` | BOPTEST *multizone_office_simple_air*: AHU with 5 VAV boxes, heat pump and chiller |
+| `boptest/multizone_office_simple_hydronic.ttl` | BOPTEST *multizone_office_simple_hydronic*: 2 zones, 2 AHUs, fan coil units, heat pump and chiller |
+| `boptest/multizone_office_complex_air.ttl` | BOPTEST *multizone_office_complex_air*: 3 AHUs, 15 VAV terminals, boilers, chillers and cooling towers |
+| `templates/` | hand-made templates (`my_templates/`) and templates generated from NREL BuildingMOTIF (`nrel/`) |
+
+The BOPTEST models share their point IRIs (`urn:example#<BOPTEST signal name>`) with the BOPTEST BACnet point lists, so they can be merged with them.
+
+---
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v       # Qt runs offscreen
+python tools/readme_screenshots.py            # regenerate the screenshots in documentation/readme/
 ```
-main.py                     entry point (starts the Qt app)
-pyproject.toml              package metadata (pip install -e .)
-open223Builder/
-  core/                     no Qt: namespaces, 223P/Brick/QUDT catalogs, symbols (library.py), enumerations,
-                            validation (SHACL + reasoning), RDF export, BACtwin, datapoint presets
-  ifc/                      no Qt: IFC import via open223-ifc (converter, options, content filters, references)
-  data/                     bundled 223p.ttl, Brick.ttl, QUDT, shapes, JSON data, icons
-  app/                      GUI (PySide6)
-    window.py               main window (menus, docks, wiring)
-    persistence.py          save / load (scene <-> RDF)
-    scene/                  scene, canvas, items/, commands (undo), relations, pages, sheets, proxies
-    layout/                 auto layout, port layout, floor-plan layout
-    panels/                 docks and Inspector forms
-    dialogs/                dialogs (add datapoint, bulk edits, IFC import, export, preferences, ...)
-examples/                   example models and templates
-tests/                      unittest suite (Qt runs offscreen)
-tools/                      data importers and headless helpers
-documentation/              developer guide, specs and screenshots
-ASHRAE-223-Cheat-Sheet.md   short 223P reference
-```
 
-Details on architecture and code: [DEVELOPER_GUIDE.md](documentation/DEVELOPER_GUIDE.md).
+- Code structure, conventions and pitfalls: [documentation/DEVELOPER_GUIDE.md](documentation/DEVELOPER_GUIDE.md)
+- Short 223P reference: [documentation/ASHRAE-223-Cheat-Sheet.md](documentation/ASHRAE-223-Cheat-Sheet.md)
 
-## Attribution
+`core/` and `ifc/` contain no Qt code, so validation, export and IFC conversion can be used as a library or from scripts.
 
-The whole code is created by AI.
+The IFC import tests use a building model that is not part of this repository; they are skipped unless an IFC file is placed at `tests/data/HG.ifc` or `$OPEN223_TEST_IFC` points to one.
+
+---
+
+## Licence and attribution
+
+open223 Builder is released under the [BSD 3-Clause License](LICENSE) – © 2026 RWTH Aachen University, E.ON Energy Research Center. Bug reports and questions: [GitHub issues](https://github.com/MaxBerktoldRWTH/open223Builder/issues).
+
+The code of this project was written by AI.
+
+### Third-party data
+
+Bundled data keeps the licence of its source:
+
+| Data | Source | Licence |
+|---|---|---|
+| `open223Builder/data/223p.ttl` | ASHRAE Standard 223P ontology, [open223.info](https://open223.info/) | see source |
+| `open223Builder/data/Brick.ttl` | [Brick Schema](https://brickschema.org/) 1.4.4 | BSD 3-Clause |
+| `open223Builder/data/qudt/` | [QUDT](https://qudt.org/) units, quantity kinds, schema | CC BY 4.0 (`QUDT.LICENSE`) |
+| `open223Builder/data/bactwin_aggregates.json` | derived from the AMEV BACtwin 2024 libraries ([AMEV](https://www.amev-online.de/)) | see source |
+| `examples/open223/` | [models.open223.info](https://models.open223.info/) (NIST Example Building 1, ASHRAE Guideline 36 examples) | see source |
+| `examples/templates/nrel/` | generated from NREL [BuildingMOTIF](https://github.com/NREL/BuildingMOTIF) templates | BSD 3-Clause (BuildingMOTIF) |
+| `examples/boptest/` | modelled after the [BOPTEST](https://github.com/ibpsa/project1-boptest) test cases | 223P models: this project; BOPTEST: BSD-style licence |

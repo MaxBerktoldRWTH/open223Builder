@@ -3,15 +3,22 @@ from typing import Union
 from open223Builder.core.namespaces import S223
 
 from PySide6.QtCore import Qt, QPointF, QByteArray, QMimeData, QPoint, QTimer, QRectF, QRect
+import logging
+
+log = logging.getLogger(__name__)
 
 
 class Command:
+    # True: changes only the drawing (visu: layout), never the 223P model. The main window then skips
+    # model refreshes (trees, datapoint lists, validation) after it – see `layout_only`.
+    layout_only = False
+
     def execute(self):
         try:
             self._execute()
             return True
         except Exception as e:
-            print(f"Command execution failed: {e}")
+            log.error(f"Command execution failed: {e}")
             raise e
             return False
 
@@ -20,7 +27,7 @@ class Command:
             self._undo()
             return True
         except Exception as e:
-            print(f"Command undo failed: {e}")
+            log.error(f"Command undo failed: {e}")
             return False
 
     def redo(self):
@@ -33,7 +40,18 @@ class Command:
         pass
 
 
+def layout_only(command) -> bool:
+    """Does the command (or every part of a CompoundCommand) change only the layout?"""
+    if command is None:
+        return False
+    if isinstance(command, CompoundCommand):
+        return bool(command.commands) and all(layout_only(c) for c in command.commands)
+    return bool(command.layout_only)
+
+
 class MoveCommand(Command):
+    layout_only = True
+
     def __init__(self, items, old_position, new_position):
 
         # self.items = Selection(items).getConnectable
@@ -53,6 +71,8 @@ class MoveCommand(Command):
 
 
 class RotateCommand(Command):
+    layout_only = True
+
     def __init__(self, items, old_rotations, new_rotations):
         self.items = items
         self.old_rotations = old_rotations
@@ -68,6 +88,8 @@ class RotateCommand(Command):
 
 
 class ResizeCommand(Command):
+    layout_only = True
+
     def __init__(self, item, old_size, new_size):
         self.item = item
         self.old_width, self.old_height = old_size
@@ -188,6 +210,10 @@ class RemoveItemCommand(Command):
                                           if cp in getattr(cp.connectable, 'connection_points', []) else None)}
                            for cp in self.all_cps}
         self.system_members = {sys: list(sys.members) for sys in self.all_systems}
+        # memberships in systems/zones that stay in the scene (ConnectableItem.remove drops them)
+        from open223Builder.app.scene.items.groups import systems_of
+        self.kept_memberships = [(system, item) for item in self.connectables_selected
+                                 for system in systems_of(scene, item) if system not in self.all_systems]
 
         self.parent_details = {item: item.parentItem() for item in
                                self.all_connectables | self.all_cps | self.all_props}
@@ -253,7 +279,7 @@ class RemoveItemCommand(Command):
                     self.scene.addItem(item)
                     item.update_path()
                 else:
-                    print(f"Undo Warning: Cannot restore connection {item.inst_uri}, points already connected.")
+                    log.warning(f"Undo Warning: Cannot restore connection {item.inst_uri}, points already connected.")
 
         # properties after connections: a property may hang on a pipe/duct
         for item in self.all_props:
@@ -273,6 +299,10 @@ class RemoveItemCommand(Command):
                 if member_item.scene():
                     item.add_member(member_item)
             item.update_bounding_rect()
+
+        for system, member in self.kept_memberships:
+            if system.scene() is self.scene and member.scene():
+                system.add_member(member)
 
 
 class AddPropertyCommand(Command):
@@ -323,6 +353,7 @@ class AddPropertyCommand(Command):
 
 class MovePropertyAnchorCommand(Command):
     """Property of a connection: anchor fraction along the route and tag position."""
+    layout_only = True
 
     def __init__(self, prop, old_t, old_pos, new_t, new_pos):
         self.prop = prop
@@ -343,6 +374,8 @@ class MovePropertyAnchorCommand(Command):
 
 
 class MovePropertyCommand(Command):
+    layout_only = True
+
     def __init__(self, property_item, new_position, old_position):
         self.property = property_item
 
@@ -413,6 +446,7 @@ class AddConnectionPointCommand(Command):
 
 class MovePortCommand(Command):
     """Relative position of a connection point (port). `old` defaults to the current position."""
+    layout_only = True
 
     def __init__(self, point, new, old=None):
         self.point = point
@@ -427,9 +461,12 @@ class MovePortCommand(Command):
 
 
 class ChangeAttributeCommand(Command):
+    LAYOUT_ATTRIBUTES = {'route_bends', 'routing', 'anchor_t', 'maps_to_bends'}
+
     def __init__(self, items, attribute_name, new_value, update_func=None):
         self.items = items
         self.attribute_name = attribute_name
+        self.layout_only = attribute_name in self.LAYOUT_ATTRIBUTES
         self.new_value = new_value
         self.old_values = [getattr(item, attribute_name) for item in items]
         self.update_func = update_func
@@ -567,6 +604,7 @@ class CompoundCommand(Command):
 
 class MoveItemsCommand(Command):
     """Records a finished drag of several items (positions are already applied)."""
+    layout_only = True
 
     def __init__(self, items, old_positions, new_positions):
         self.items = list(items)
@@ -585,6 +623,7 @@ class MoveItemsCommand(Command):
 
 class GeometryCommand(Command):
     """Position + size change of a resizable item (PhysicalSpace, DomainSpace)."""
+    layout_only = True
 
     def __init__(self, item, old_geometry, new_geometry):
         self.item = item
@@ -601,6 +640,7 @@ class GeometryCommand(Command):
 class OutlineCommand(Command):
     """Polygon outline of a PhysicalSpace changed (vertex moved/added/removed, converted, reset).
     State = (QPointF pos, width, height, outline: list of (fx, fy) fractions or None)."""
+    layout_only = True
 
     def __init__(self, space, old_state, new_state, text="Edit Room Outline"):
         self.item = space
@@ -708,13 +748,16 @@ class CommandHistory:
         self.max_history = max_history
         # Callables invoked after every change (push/undo/redo/clear), e.g. dirty flag, live validation
         self.listeners = []
+        # command of the change being notified (None after clear) – listeners may refresh less for
+        # layout-only commands (`layout_only`)
+        self.last_command = None
 
     def _notify(self):
         for listener in list(self.listeners):
             try:
                 listener()
             except Exception as e:
-                print(f"CommandHistory listener failed: {e}")
+                log.error(f"CommandHistory listener failed: {e}")
 
     def state(self):
         """Identifies the current position in the history (used to detect unsaved changes)."""
@@ -727,6 +770,7 @@ class CommandHistory:
 
             if len(self.undo_stack) > self.max_history:
                 self.undo_stack.pop(0)
+            self.last_command = command
             self._notify()
             return True
         return False
@@ -738,6 +782,7 @@ class CommandHistory:
         command = self.undo_stack.pop()
         if command.undo():
             self.redo_stack.append(command)
+            self.last_command = command
             self._notify()
             return True
 
@@ -751,6 +796,7 @@ class CommandHistory:
         command = self.redo_stack.pop()
         if command.execute():
             self.undo_stack.append(command)
+            self.last_command = command
             self._notify()
             return True
 
@@ -760,4 +806,5 @@ class CommandHistory:
     def clear(self):
         self.undo_stack.clear()
         self.redo_stack.clear()
+        self.last_command = None
         self._notify()

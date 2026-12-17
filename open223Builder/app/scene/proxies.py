@@ -12,7 +12,6 @@ Rule: proxies are NOT subclasses of ConnectableItem / PhysicalSpace / Connection
 relations, BACtwin, datapoints) therefore sees every element exactly once. Code that needs the
 drawing of one page asks the PageManager (app/scene/pages.py) for representations.
 
-See documentation/PAGES_SPEC.md.
 """
 from typing import Dict, Optional
 

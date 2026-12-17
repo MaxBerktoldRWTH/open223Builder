@@ -52,11 +52,11 @@ def resolve_ports(type_uri) -> list:
 
 
 def push_command_to_scene(scene, command: 'Command'):
+    """Push `command` onto the scene's shared undo history; None if the scene has none.
+    The only definition – `app.util` re-exports it."""
     if hasattr(scene, 'command_history'):
         return scene.command_history.push(command)
-
     return None
-
 
 
 def call_later(method):

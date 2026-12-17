@@ -493,12 +493,13 @@ def compute_layout(inp: LayoutInput) -> LayoutResult:
         if target in res.positions:
             tx, ty = res.positions[target]
             sw, sh = inp.sizes[sensor]
-            x, y = _up(tx + inp.sizes.get(target, (0, 0))[0], g), _snap(ty, g) - _up(sh, g)
-            spot = _free_spot(occ, (x, y), (sw, sh), g, radius=12, centred=False)
+            # sx/sy, not x/y: `y` is the running bottom of the layout used for the leftover grid below
+            sx, sy = _up(tx + inp.sizes.get(target, (0, 0))[0], g), _snap(ty, g) - _up(sh, g)
+            spot = _free_spot(occ, (sx, sy), (sw, sh), g, radius=12, centred=False)
             if spot is not None:
-                x, y = spot
-            res.positions[sensor] = (x, y)
-            occ.add((x, y, sw, sh))
+                sx, sy = spot
+            res.positions[sensor] = (sx, sy)
+            occ.add((sx, sy, sw, sh))
         else:
             pending.append(sensor)
     y = _layout_grid(inp, pending, res, x0, y)

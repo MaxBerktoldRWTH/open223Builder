@@ -1,16 +1,20 @@
 """
-*Validation* dock: findings list, quick fixes (`quick_fixes_for`), `find_item_by_uri`.
+*Validation* dock: findings list, quick fixes (`quick_fixes_for`), `find_item_by_uri`, *Save Report…*
+(`save_report` → `core.validation.write_findings`: .ttl / .csv / .md).
 """
+import logging
+import os
 import re
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor
+from PySide6.QtCore import QEvent, Qt
+from PySide6.QtGui import QColor, QKeySequence
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QGraphicsScene, QHBoxLayout, QLabel, QMenu, QPushButton, QTreeWidget,
-    QTreeWidgetItem, QVBoxLayout, QWidget
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QFileDialog, QGraphicsScene, QHBoxLayout, QLabel, QMenu, QMessageBox,
+    QPushButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 )
 
 import open223Builder.core.enumerations as enums
+from open223Builder.core import validation
 from open223Builder.app.dialogs import knowledge_ui
 from open223Builder.app.scene import relations
 from open223Builder.app.scene.commands import AddConnectionPointCommand, ChangeAttributeCommand
@@ -20,6 +24,8 @@ from open223Builder.app.util import push_command_to_scene
 from open223Builder.core.namespaces import S223, to_label
 from open223Builder.core.validation import MAIN_LABEL
 
+
+log = logging.getLogger(__name__)
 
 _ROLE_RE = re.compile(r"shall have the role ((?:`Role-[\w-]+`(?:,? or |, )?)+)")
 _CP_RE = re.compile(
@@ -95,6 +101,21 @@ def find_item_by_uri(scene, uri):
     return None
 
 
+class _FindingRow(QTreeWidgetItem):
+    """Findings row: Severity sorts by rank (Violation < Warning < Info), other columns by text (case-insensitive);
+    ties keep the validator's order (finding index)."""
+
+    def __lt__(self, other):
+        tree = self.treeWidget()
+        column = tree.sortColumn() if tree is not None else 0
+        if column == 0:
+            key = lambda r: validation.SEVERITY_ORDER.get(r.text(0), 9)
+        else:
+            key = lambda r: r.text(column).casefold()
+        index = lambda r: r.data(0, Qt.UserRole) or 0
+        return (key(self), index(self)) < (key(other), index(other))
+
+
 class ValidationPanel(QWidget):
     """Shows SHACL findings; double-click a row to select the element, right-click for quick fixes."""
 
@@ -108,6 +129,7 @@ class ValidationPanel(QWidget):
         super().__init__(parent)
         self.scene = scene
         self.findings = []
+        self.validated = False      # findings belong to a real run (enables *Save Report…*)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(4, 4, 4, 4)
@@ -120,7 +142,8 @@ class ValidationPanel(QWidget):
         self.source_filter.addItem("All sources", None)
         self.source_filter.currentIndexChanged.connect(lambda _: self._rebuild())
         top.addWidget(self.source_filter)
-        # severity filters (rows only; summary and canvas markers are not affected)
+        # severity filters: rows here; violations/warnings also canvas badges + tooltips (window connects
+        # toggled -> _on_severity_filter_changed); the summary is not affected
         self.show_violation = QCheckBox("Show violations")
         self.show_warning = QCheckBox("Show warnings")
         self.show_info = QCheckBox("Show info")
@@ -133,6 +156,16 @@ class ValidationPanel(QWidget):
         self.validate_button = QPushButton("Validate Now")   # connected by the main window
         self.validate_button.setToolTip("Validate against all enabled shapes files (F5)")
         top.addWidget(self.validate_button)
+        self.save_button = QPushButton("Save Report…")
+        self.save_button.setToolTip("Save all findings of the last run (Turtle SHACL report, CSV or Markdown)")
+        self.save_button.clicked.connect(
+            lambda: self.save_report(model_path=getattr(self.window(), 'current_file', None) or ""))
+        top.addWidget(self.save_button)
+        self.copy_button = QPushButton("Copy")
+        self.copy_button.setToolTip("Copy the selected findings (none selected: all shown ones) to the clipboard "
+                                    "as tab-separated text – pastes as a table into Excel / Word (Ctrl+C)")
+        self.copy_button.clicked.connect(lambda: self.copy_to_clipboard())
+        top.addWidget(self.copy_button)
         self.knowledge_button = QPushButton("Knowledge Graphs…")   # connected by the main window
         self.knowledge_button.setToolTip("Shapes files, ontologies and instance data used by the validation")
         top.addWidget(self.knowledge_button)
@@ -147,6 +180,10 @@ class ValidationPanel(QWidget):
         self.tree.setHeaderLabels(["Severity", "Source", "Element", "Path", "Message"])
         self.tree.setRootIsDecorated(False)
         self.tree.setAlternatingRowColors(True)
+        self.tree.setSelectionMode(QAbstractItemView.ExtendedSelection)   # Shift/Ctrl+click, Ctrl+C copies
+        self.tree.installEventFilter(self)
+        self.tree.setSortingEnabled(True)       # click a header to sort (_FindingRow.__lt__)
+        self.tree.sortByColumn(0, Qt.AscendingOrder)
         self.tree.itemDoubleClicked.connect(self._select_focus_item)
         self.tree.setContextMenuPolicy(Qt.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(self._context_menu)
@@ -181,6 +218,7 @@ class ValidationPanel(QWidget):
 
     def show_findings(self, findings, elapsed: float):
         self.findings = findings
+        self.validated = elapsed > 0      # show_findings([], 0.0) = cleared (new/opened model)
         self._update_sources()
         counts = self._rebuild()
         main = [f for f in findings if f.source == MAIN_LABEL]
@@ -215,6 +253,7 @@ class ValidationPanel(QWidget):
             self.source_filter.blockSignals(False)
 
     def _rebuild(self):
+        self.tree.setSortingEnabled(False)      # no re-sort per inserted row; the chosen sort is kept
         self.tree.clear()
         counts = {"Violation": 0, "Warning": 0, "Info": 0}
         only = self.source_filter.currentData()
@@ -225,7 +264,7 @@ class ValidationPanel(QWidget):
                 continue
             if only is not None and finding.source != only:
                 continue
-            row = QTreeWidgetItem([
+            row = _FindingRow([
                 finding.severity,
                 finding.source,
                 self._element_name(finding.focus_node, finding),
@@ -246,9 +285,66 @@ class ValidationPanel(QWidget):
                 row.setToolTip(2, str(finding.focus_node) + (
                     "\nDouble-click: show the linked element" if finding.linked else ""))
             self.tree.addTopLevelItem(row)
+        self.tree.setSortingEnabled(True)
         for column in range(4):
             self.tree.resizeColumnToContents(column)
         return counts
+
+    def save_report(self, path: str = None, model_path: str = "") -> bool:
+        """Write all findings of the last run (filters ignored). Without `path` a file dialog asks;
+        format by extension (validation.REPORT_FORMATS)."""
+        if not self.validated and path is None:
+            self.summary.setText("Nothing to save – validate first (F5).")
+            return False
+        if path is None:
+            base = os.path.splitext(model_path)[0] if model_path else "model"
+            filters = ";;".join(f"{label} (*{ext})" for ext, label in validation.REPORT_FORMATS.items())
+            path, chosen = QFileDialog.getSaveFileName(self, "Save Validation Report",
+                                                       f"{base}_validation.ttl", filters)
+            if not path:
+                return False
+            if os.path.splitext(path)[1].lower() not in validation.REPORT_FORMATS:
+                ext = next((e for e, label in validation.REPORT_FORMATS.items() if chosen.startswith(label)), ".ttl")
+                path += ext
+        title = os.path.basename(model_path) if model_path else ""
+        try:
+            validation.write_findings(self.findings, path, lambda f: self._element_name(f.focus_node, f), title)
+        except (OSError, ValueError) as exc:
+            QMessageBox.warning(self, "Save Validation Report", f"Could not write {path}:\n{exc}")
+            return False
+        log.info("validation report (%d findings) written to %s", len(self.findings), path)
+        return True
+
+    def clipboard_text(self, selected_only: bool = True) -> str:
+        """Tab-separated header + rows in the shown order (sort + filters); selected rows if any, else all shown."""
+        rows = [self.tree.topLevelItem(i) for i in range(self.tree.topLevelItemCount())]
+        if selected_only and any(r.isSelected() for r in rows):
+            rows = [r for r in rows if r.isSelected()]
+        header = self.tree.headerItem()
+        columns = range(self.tree.columnCount())
+        clean = lambda text: text.replace("\t", " ").replace("\n", " ")
+        lines = ["\t".join(header.text(c) for c in columns)]
+        for row in rows:
+            finding = self._finding_for_row(row)
+            message = finding.message if finding is not None else row.text(4)    # full text, not the shortened one
+            lines.append("\t".join(clean(message if c == 4 else row.text(c)) for c in columns))
+        return "\n".join(lines)
+
+    def copy_to_clipboard(self, selected_only: bool = True) -> int:
+        """Copy findings as tab-separated text; returns the number of rows copied."""
+        text = self.clipboard_text(selected_only)
+        QApplication.clipboard().setText(text)
+        return text.count("\n")
+
+    def eventFilter(self, obj, event):
+        # Ctrl+C in the list copies findings instead of triggering the window-wide canvas *Copy*
+        if obj is self.tree and event.type() in (QEvent.ShortcutOverride, QEvent.KeyPress) \
+                and event.matches(QKeySequence.Copy):
+            event.accept()
+            if event.type() == QEvent.KeyPress:
+                self.copy_to_clipboard()
+            return True
+        return super().eventFilter(obj, event)
 
     def show_error(self, text: str):
         self.summary.setText(f"Validation failed: {text}")
@@ -274,19 +370,28 @@ class ValidationPanel(QWidget):
     def _context_menu(self, pos):
         row = self.tree.itemAt(pos)
         finding = self._finding_for_row(row)
-        if finding is None:
-            return
-        item = find_item_by_uri(self.scene, finding.focus_node)
         menu = QMenu(self)
-        for label, fix in quick_fixes_for(finding, item, self.scene):
-            menu.addAction(label).triggered.connect(fix)
-        if menu.actions():
+        if row is not None and not row.isSelected():
+            self.tree.setCurrentItem(row)       # right-click on an unselected row selects just that row
+        if finding is not None:
+            item = find_item_by_uri(self.scene, finding.focus_node)
+            fixes = quick_fixes_for(finding, item, self.scene)
+            for label, fix in fixes:
+                menu.addAction(label).triggered.connect(fix)
+            if fixes:
+                menu.addSeparator()
+            select_action = menu.addAction("Select Element" if item is not None else "Select Linked Element")
+            select_action.setEnabled(self._target_item(finding) is not None)
+            select_action.triggered.connect(lambda: self._select_focus_item(row))
             menu.addSeparator()
-        select_action = menu.addAction("Select Element" if item is not None else "Select Linked Element")
-        select_action.setEnabled(self._target_item(finding) is not None)
-        select_action.triggered.connect(lambda: self._select_focus_item(row))
-        copy_action = menu.addAction("Copy Message")
-        copy_action.triggered.connect(lambda: QApplication.clipboard().setText(finding.message))
-        iri_action = menu.addAction("Copy Focus Node IRI")
-        iri_action.triggered.connect(lambda: QApplication.clipboard().setText(str(finding.focus_node)))
+        selected = len(self.tree.selectedItems())
+        if selected:
+            menu.addAction(f"Copy Selected Findings ({selected})\tCtrl+C").triggered.connect(
+                lambda: self.copy_to_clipboard(True))
+        menu.addAction("Copy All Shown Findings").triggered.connect(lambda: self.copy_to_clipboard(False))
+        if finding is not None:
+            menu.addAction("Copy Message").triggered.connect(
+                lambda: QApplication.clipboard().setText(finding.message))
+            menu.addAction("Copy Focus Node IRI").triggered.connect(
+                lambda: QApplication.clipboard().setText(str(finding.focus_node)))
         menu.exec(self.tree.viewport().mapToGlobal(pos))

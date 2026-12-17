@@ -1,0 +1,4032 @@
+@prefix bacnet: <http://data.ashrae.org/bacnet/2020#> .
+@prefix bldg: <http://example.org/building#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix pt: <urn:example#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ref: <https://brickschema.org/schema/Brick/ref#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bldg:0nMx3clirD086SHO4z_v3K a s223:PhysicalSpace ;
+    rdfs:label "Default"^^xsd:string ;
+    s223:contains bldg:0nMx3clirD086SHO4z_v3N ;
+    visu:height "150.0"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "200.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "0nMx3clirD086SHO4z_v3K"^^xsd:string ;
+            ref:ifcName "Default"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMU9k3 a s223:System ;
+    rdfs:label "H_RL 1"^^xsd:string ;
+    s223:hasMember bldg:2ASIa5HlTAk9fOMyR7uyEh,
+        bldg:2ASIa5HlTAk9fOMyR7uyEz,
+        bldg:2SARi53299hgaBWHAMUDt4,
+        bldg:2SARi53299hgaBWHAMUMGE,
+        bldg:2Yu6jnxnnCA8JRcY912eOw,
+        bldg:2Yu6jnxnnCA8JRcY912eQW,
+        bldg:2Yu6jnxnnCA8JRcY912eSx,
+        bldg:2Yu6jnxnnCA8JRcY912eZ6,
+        bldg:2Yu6jnxnnCA8JRcY912eau .
+
+bldg:2SARi53299hgaBWHAMU9lb a s223:System ;
+    rdfs:label "H_VL 1"^^xsd:string ;
+    s223:hasMember bldg:0MHCqob7bEi9ZGcMSMKQdB,
+        bldg:2ASIa5HlTAk9fOMyR7uyEY,
+        bldg:2ASIa5HlTAk9fOMyR7uyEq,
+        bldg:2ASIa5HlTAk9fOMyR7uyEz,
+        bldg:2SARi53299hgaBWHAMUDt4,
+        bldg:2SARi53299hgaBWHAMUMGE,
+        bldg:2Yu6jnxnnCA8JRcY912eOw,
+        bldg:2Yu6jnxnnCA8JRcY912eQW,
+        bldg:2Yu6jnxnnCA8JRcY912eQb,
+        bldg:2Yu6jnxnnCA8JRcY912eSu,
+        bldg:2Yu6jnxnnCA8JRcY912eSx,
+        bldg:2Yu6jnxnnCA8JRcY912eZ6,
+        bldg:2Yu6jnxnnCA8JRcY912eZB,
+        bldg:2Yu6jnxnnCA8JRcY912eau,
+        bldg:2Yu6jnxnnCA8JRcY912eaz .
+
+bldg:2oDdxvdqz8KhhkMkm5DQC5 a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7455554"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi4_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi4 ;
+    s223:observes pt:reaTHal_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1662.5"^^xsd:float ;
+    visu:positionY "737.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2oDdxvdqz8KhhkMkm5DQC5"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7455554"^^xsd:string ] .
+
+bldg:2oDdxvdqz8KhhkMkm5DQGl a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7455848"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi7_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi7 ;
+    s223:observes pt:conHeaBth_reaTZon_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1637.5"^^xsd:float ;
+    visu:positionY "1062.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2oDdxvdqz8KhhkMkm5DQGl"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7455848"^^xsd:string ] .
+
+bldg:2oDdxvdqz8KhhkMkm5DQJm a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7455927"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi2_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi2 ;
+    s223:observes pt:conHeaRo3_reaTZon_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2037.5"^^xsd:float ;
+    visu:positionY "1062.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2oDdxvdqz8KhhkMkm5DQJm"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7455927"^^xsd:string ] .
+
+bldg:2oDdxvdqz8KhhkMkm5DQLw a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456061"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi8_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi8 ;
+    s223:observes pt:conHeaRo1_reaTZon_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1637.5"^^xsd:float ;
+    visu:positionY "412.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2oDdxvdqz8KhhkMkm5DQLw"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456061"^^xsd:string ] .
+
+bldg:2oDdxvdqz8KhhkMkm5DQNI a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456149"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAiD_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiD ;
+    s223:observes pt:conHeaRo2_reaTZon_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2112.5"^^xsd:float ;
+    visu:positionY "412.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2oDdxvdqz8KhhkMkm5DQNI"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456149"^^xsd:string ] .
+
+bldg:2oDdxvdqz8KhhkMkm5DQR6 a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456385"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAhs_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAhs ;
+    s223:observes pt:conHeaLiv_reaTZon_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "787.5"^^xsd:float ;
+    visu:positionY "387.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2oDdxvdqz8KhhkMkm5DQR6"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456385"^^xsd:string ] .
+
+bldg:37zkpqA412swC39UX85wC5 a s223:TemperatureSensor ;
+    rdfs:label "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456673"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAiB_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:observes pt:reaTGar_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "312.5"^^xsd:float ;
+    visu:positionY "687.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "37zkpqA412swC39UX85wC5"^^xsd:string ;
+            ref:ifcName "Electrical_Control Unit_ABB_Room_temperature_controller:SAR-A1.0.1-24:7456673"^^xsd:string ] .
+
+bldg:sensor_boi_reaGasBoi_y a s223:Sensor ;
+    rdfs:label "Boiler gas meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUMGE ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:observes pt:boi_reaGasBoi_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "362.5"^^xsd:float ;
+    visu:positionY "937.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual gas power meter (BOPTEST output of the boiler model)."^^xsd:string .
+
+bldg:sensor_boi_reaPpum_y a s223:Sensor ;
+    rdfs:label "Pump power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2ASIa5HlTAk9fOMyR7uyEY ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:observes pt:boi_reaPpum_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "137.5"^^xsd:float ;
+    visu:positionY "762.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_conCooBth_reaPCoo_y a s223:Sensor ;
+    rdfs:label "Bth cooling power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi7_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi7 ;
+    s223:observes pt:conCooBth_reaPCoo_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1637.5"^^xsd:float ;
+    visu:positionY "1137.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual meter: ideal cooling in BOPTEST, no physical cooling equipment."^^xsd:string .
+
+bldg:sensor_conCooHal_reaPCoo_y a s223:Sensor ;
+    rdfs:label "Hal cooling power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi4_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi4 ;
+    s223:observes pt:conCooHal_reaPCoo_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1662.5"^^xsd:float ;
+    visu:positionY "812.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual meter: ideal cooling in BOPTEST, no physical cooling equipment."^^xsd:string .
+
+bldg:sensor_conCooLiv_reaPCoo_y a s223:Sensor ;
+    rdfs:label "Liv cooling power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAhs_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAhs ;
+    s223:observes pt:conCooLiv_reaPCoo_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "787.5"^^xsd:float ;
+    visu:positionY "462.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual meter: ideal cooling in BOPTEST, no physical cooling equipment."^^xsd:string .
+
+bldg:sensor_conCooRo1_reaPCoo_y a s223:Sensor ;
+    rdfs:label "Ro1 cooling power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi8_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi8 ;
+    s223:observes pt:conCooRo1_reaPCoo_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1637.5"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual meter: ideal cooling in BOPTEST, no physical cooling equipment."^^xsd:string .
+
+bldg:sensor_conCooRo2_reaPCoo_y a s223:Sensor ;
+    rdfs:label "Ro2 cooling power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAiD_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiD ;
+    s223:observes pt:conCooRo2_reaPCoo_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2112.5"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual meter: ideal cooling in BOPTEST, no physical cooling equipment."^^xsd:string .
+
+bldg:sensor_conCooRo3_reaPCoo_y a s223:Sensor ;
+    rdfs:label "Ro3 cooling power meter"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi2_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi2 ;
+    s223:observes pt:conCooRo3_reaPCoo_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2037.5"^^xsd:float ;
+    visu:positionY "1137.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual meter: ideal cooling in BOPTEST, no physical cooling equipment."^^xsd:string .
+
+bldg:sensor_extBth_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Bth CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi7_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi7 ;
+    s223:observes pt:extBth_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1637.5"^^xsd:float ;
+    visu:positionY "1100.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_extLiv_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Liv CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAhs_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAhs ;
+    s223:observes pt:extLiv_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "787.5"^^xsd:float ;
+    visu:positionY "425.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_infAti_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Ati CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Ati ;
+    s223:hasPhysicalLocation bldg:space_Ati ;
+    s223:observes pt:infAti_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2562.5"^^xsd:float ;
+    visu:positionY "1175.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_infGar_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Gar CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAiB_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:observes pt:infGar_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "312.5"^^xsd:float ;
+    visu:positionY "725.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_infHal_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Hal CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi4_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi4 ;
+    s223:observes pt:infHal_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1662.5"^^xsd:float ;
+    visu:positionY "775.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_infRo1_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Ro1 CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi8_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi8 ;
+    s223:observes pt:infRo1_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1637.5"^^xsd:float ;
+    visu:positionY "450.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_infRo2_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Ro2 CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAiD_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiD ;
+    s223:observes pt:infRo2_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2112.5"^^xsd:float ;
+    visu:positionY "450.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_infRo3_reaCO2RooAir_y a s223:ConcentrationSensor ;
+    rdfs:label "Ro3 CO2 sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUAi2_HVAC ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi2 ;
+    s223:observes pt:infRo3_reaCO2RooAir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2037.5"^^xsd:float ;
+    visu:positionY "1100.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_reaHeaBth_y a s223:Sensor ;
+    rdfs:label "Heat meter Bth"^^xsd:string ;
+    s223:hasObservationLocation bldg:2Yu6jnxnnCA8JRcY912eau ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi7 ;
+    s223:observes pt:reaHeaBth_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1362.5"^^xsd:float ;
+    visu:positionY "1287.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual heat meter: BOPTEST reports the heat delivered to the zone."^^xsd:string .
+
+bldg:sensor_reaHeaHal_y a s223:Sensor ;
+    rdfs:label "Heat meter Hal"^^xsd:string ;
+    s223:hasObservationLocation bldg:2Yu6jnxnnCA8JRcY912eOw ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi4 ;
+    s223:observes pt:reaHeaHal_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2137.5"^^xsd:float ;
+    visu:positionY "737.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual heat meter: BOPTEST reports the heat delivered to the zone."^^xsd:string .
+
+bldg:sensor_reaHeaLiv_y a s223:Sensor ;
+    rdfs:label "Heat meter Liv"^^xsd:string ;
+    s223:hasObservationLocation bldg:2SARi53299hgaBWHAMUDt4 ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAhs ;
+    s223:observes pt:reaHeaLiv_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "662.5"^^xsd:float ;
+    visu:positionY "162.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual heat meter: BOPTEST reports the heat delivered to the zone."^^xsd:string .
+
+bldg:sensor_reaHeaRo1_y a s223:Sensor ;
+    rdfs:label "Heat meter Ro1"^^xsd:string ;
+    s223:hasObservationLocation bldg:2Yu6jnxnnCA8JRcY912eSx ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi8 ;
+    s223:observes pt:reaHeaRo1_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1512.5"^^xsd:float ;
+    visu:positionY "162.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual heat meter: BOPTEST reports the heat delivered to the zone."^^xsd:string .
+
+bldg:sensor_reaHeaRo2_y a s223:Sensor ;
+    rdfs:label "Heat meter Ro2"^^xsd:string ;
+    s223:hasObservationLocation bldg:2Yu6jnxnnCA8JRcY912eQW ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiD ;
+    s223:observes pt:reaHeaRo2_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2037.5"^^xsd:float ;
+    visu:positionY "162.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual heat meter: BOPTEST reports the heat delivered to the zone."^^xsd:string .
+
+bldg:sensor_reaHeaRo3_y a s223:Sensor ;
+    rdfs:label "Heat meter Ro3"^^xsd:string ;
+    s223:hasObservationLocation bldg:2Yu6jnxnnCA8JRcY912eZ6 ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi2 ;
+    s223:observes pt:reaHeaRo3_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1937.5"^^xsd:float ;
+    visu:positionY "1287.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual heat meter: BOPTEST reports the heat delivered to the zone."^^xsd:string .
+
+bldg:sensor_reaTAti_y a s223:TemperatureSensor ;
+    rdfs:label "Ati temperature sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Ati ;
+    s223:hasPhysicalLocation bldg:space_Ati ;
+    s223:observes pt:reaTAti_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2562.5"^^xsd:float ;
+    visu:positionY "1137.5"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaCeiHei_y a s223:Sensor ;
+    rdfs:label "Cloud ceiling height sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaCeiHei_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "560.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaCloTim_y a s223:Sensor ;
+    rdfs:label "Clock time sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaCloTim_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "830.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaHDifHor_y a s223:Sensor ;
+    rdfs:label "Diffuse horizontal irradiation sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaHDifHor_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "380.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaHDirNor_y a s223:Sensor ;
+    rdfs:label "Direct normal irradiation sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaHDirNor_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "470.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaHGloHor_y a s223:Sensor ;
+    rdfs:label "Global horizontal irradiation sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaHGloHor_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "380.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaHHorIR_y a s223:Sensor ;
+    rdfs:label "Horizontal infrared irradiation sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaHHorIR_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "470.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaLat_y a s223:Sensor ;
+    rdfs:label "Latitude sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaLat_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "740.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaLon_y a s223:Sensor ;
+    rdfs:label "Longitude sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaLon_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "740.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaNOpa_y a s223:Sensor ;
+    rdfs:label "Opaque sky cover sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaNOpa_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "560.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaNTot_y a s223:Sensor ;
+    rdfs:label "Total sky cover sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaNTot_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "560.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaPAtm_y a s223:PressureSensor ;
+    rdfs:label "Atmospheric pressure sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaPAtm_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "290.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaRelHum_y a s223:HumiditySensor ;
+    rdfs:label "Outdoor relative humidity sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaRelHum_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "290.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaSolAlt_y a s223:Sensor ;
+    rdfs:label "Solar altitude angle sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaSolAlt_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaSolDec_y a s223:Sensor ;
+    rdfs:label "Solar declination angle sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaSolDec_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "740.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaSolHouAng_y a s223:Sensor ;
+    rdfs:label "Solar hour angle sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaSolHouAng_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaSolTim_y a s223:Sensor ;
+    rdfs:label "Solar time sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaSolTim_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "830.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaSolZen_y a s223:Sensor ;
+    rdfs:label "Solar zenith angle sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaSolZen_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaTBlaSky_y a s223:TemperatureSensor ;
+    rdfs:label "Black-body sky temperature sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaTBlaSky_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "470.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaTDewPoi_y a s223:TemperatureSensor ;
+    rdfs:label "Outdoor dew point temperature sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaTDewPoi_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2565.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaTDryBul_y a s223:TemperatureSensor ;
+    rdfs:label "Outdoor dry-bulb temperature sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaTDryBul_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaTWetBul_y a s223:TemperatureSensor ;
+    rdfs:label "Outdoor wet-bulb temperature sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaTWetBul_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    rdfs:comment "Virtual sensor: BOPTEST calculates this value from the weather data."^^xsd:string .
+
+bldg:sensor_weatherStation_reaWeaWinDir_y a s223:Sensor ;
+    rdfs:label "Wind direction sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaWinDir_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2350.0"^^xsd:float ;
+    visu:positionY "380.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:sensor_weatherStation_reaWeaWinSpe_y a s223:Sensor ;
+    rdfs:label "Wind speed sensor"^^xsd:string ;
+    s223:hasObservationLocation bldg:domain_Out ;
+    s223:hasPhysicalLocation bldg:space_Out ;
+    s223:observes pt:weatherStation_reaWeaWinSpe_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2780.0"^^xsd:float ;
+    visu:positionY "290.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+visu:canvas visu:gridSize 25 ;
+    visu:height 1650 ;
+    visu:width 3100 .
+
+bldg:0nMx3clirD086SHO4z_v3N a s223:PhysicalSpace ;
+    rdfs:label "bldg.0nMx3clirD086SHO4z_v3N"^^xsd:string ;
+    s223:contains <http://example.org/building#2o4x$k7$z43xcBKegF6GKg>,
+        bldg:space_Ati ;
+    visu:height "150.0"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "200.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "0nMx3clirD086SHO4z_v3N"^^xsd:string ] .
+
+bldg:1eLDHVYX2AjNs8kndzwbbs a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUMGE ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEh a s223:TemperatureSensor ;
+    rdfs:label "TemperatureSensorPipe:2138 - DN32 - G1\"1/4 - MF (213 0019):7460696"^^xsd:string ;
+    s223:hasObservationLocation bldg:2ASIa5HlTAk9fOMyR7uyEh_junction ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:observes bldg:2ASIa5HlTAk9fOMyR7uyEh_value ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "137.5"^^xsd:float ;
+    visu:positionY "162.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2ASIa5HlTAk9fOMyR7uyEh"^^xsd:string ;
+            ref:ifcName "TemperatureSensorPipe:2138 - DN32 - G1\"1/4 - MF (213 0019):7460696"^^xsd:string ] .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEq a s223:TemperatureSensor ;
+    rdfs:label "TemperatureSensorPipe:2138 - DN32 - G1\"1/4 - MF (213 0019):7460679"^^xsd:string ;
+    s223:hasObservationLocation bldg:2ASIa5HlTAk9fOMyR7uyEq_junction ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:observes pt:reaTSup_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "62.5"^^xsd:float ;
+    visu:positionY "112.5"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2ASIa5HlTAk9fOMyR7uyEq"^^xsd:string ;
+            ref:ifcName "TemperatureSensorPipe:2138 - DN32 - G1\"1/4 - MF (213 0019):7460679"^^xsd:string ] .
+
+<http://example.org/building#2o4x$k7$z43xcBKegF6GKg> a s223:PhysicalSpace ;
+    rdfs:label "Ground Floor"^^xsd:string ;
+    s223:contains bldg:2SARi53299hgaBWHAMUAhs,
+        bldg:2SARi53299hgaBWHAMUAi2,
+        bldg:2SARi53299hgaBWHAMUAi4,
+        bldg:2SARi53299hgaBWHAMUAi7,
+        bldg:2SARi53299hgaBWHAMUAi8,
+        bldg:2SARi53299hgaBWHAMUAiB,
+        bldg:2SARi53299hgaBWHAMUAiD ;
+    visu:height "150.0"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "200.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2o4x$k7$z43xcBKegF6GKg"^^xsd:string ;
+            ref:ifcName "Ground Floor"^^xsd:string ] .
+
+<http://example.org/building#2xjEO$8Hrmblwf2FylV6yC> a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUMGE ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+pt:conCooBth_oveCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Cooling_Command ;
+    rdfs:label "Bth ideal cooling signal"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooBth_oveCoo_u ;
+    visu:identifier "Uc"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Cooling control signal as fraction of maximum for zone Bth. Ideal cooling Bth as fraction of maximum 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conCooBth_oveCoo_u .
+
+pt:conCooBth_oveTSetCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Max_Air_Temperature_Setpoint ;
+    rdfs:label "Bth cooling setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conCooBth_oveTSetCoo_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sc"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature cooling setpoint for zone Bth"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conCooBth_oveTSetCoo_u .
+
+pt:conCooHal_oveCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Cooling_Command ;
+    rdfs:label "Hal ideal cooling signal"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooHal_oveCoo_u ;
+    visu:identifier "Uc"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Cooling control signal as fraction of maximum for zone Hal. Ideal cooling Hal as fraction of maximum 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conCooHal_oveCoo_u .
+
+pt:conCooHal_oveTSetCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Max_Air_Temperature_Setpoint ;
+    rdfs:label "Hal cooling setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conCooHal_oveTSetCoo_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sc"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature cooling setpoint for zone Hal"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conCooHal_oveTSetCoo_u .
+
+pt:conCooLiv_oveCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Cooling_Command ;
+    rdfs:label "Liv ideal cooling signal"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooLiv_oveCoo_u ;
+    visu:identifier "Uc"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Cooling control signal as fraction of maximum for zone Liv. Ideal cooling Liv as fraction of maximum 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conCooLiv_oveCoo_u .
+
+pt:conCooLiv_oveTSetCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Max_Air_Temperature_Setpoint ;
+    rdfs:label "Liv cooling setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conCooLiv_oveTSetCoo_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sc"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature cooling setpoint for zone Liv"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conCooLiv_oveTSetCoo_u .
+
+pt:conCooRo1_oveCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Cooling_Command ;
+    rdfs:label "Ro1 ideal cooling signal"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooRo1_oveCoo_u ;
+    visu:identifier "Uc"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Cooling control signal as fraction of maximum for zone Ro1. Ideal cooling Ro1 as fraction of maximum 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conCooRo1_oveCoo_u .
+
+pt:conCooRo1_oveTSetCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Max_Air_Temperature_Setpoint ;
+    rdfs:label "Ro1 cooling setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conCooRo1_oveTSetCoo_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sc"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature cooling setpoint for zone Ro1"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conCooRo1_oveTSetCoo_u .
+
+pt:conCooRo2_oveCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Cooling_Command ;
+    rdfs:label "Ro2 ideal cooling signal"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooRo2_oveCoo_u ;
+    visu:identifier "Uc"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Cooling control signal as fraction of maximum for zone Ro2. Ideal cooling Ro2 as fraction of maximum 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conCooRo2_oveCoo_u .
+
+pt:conCooRo2_oveTSetCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Max_Air_Temperature_Setpoint ;
+    rdfs:label "Ro2 cooling setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conCooRo2_oveTSetCoo_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sc"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature cooling setpoint for zone Ro2"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conCooRo2_oveTSetCoo_u .
+
+pt:conCooRo3_oveCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Cooling_Command ;
+    rdfs:label "Ro3 ideal cooling signal"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooRo3_oveCoo_u ;
+    visu:identifier "Uc"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Cooling control signal as fraction of maximum for zone Ro3. Ideal cooling Ro3 as fraction of maximum 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conCooRo3_oveCoo_u .
+
+pt:conCooRo3_oveTSetCoo_u a s223:QuantifiableActuatableProperty,
+        brick:Max_Air_Temperature_Setpoint ;
+    rdfs:label "Ro3 cooling setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conCooRo3_oveTSetCoo_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sc"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature cooling setpoint for zone Ro3"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conCooRo3_oveTSetCoo_u .
+
+bldg:00WVRZWdHevjXFBuaVfGVw a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:357_pjI81wyNaFGNgbgnpD_to_00WVRZWdHevjXFBuaVfGVw ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eSx ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:07f_t1gRVa0KM4HyOx2Rq4 a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:3wsUs41AIPJQi3omVXgeu4_to_07f_t1gRVa0KM4HyOx2Rq4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUDt4 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0AtjhU7ykSjUPa9pP5FUHI a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:3edCUIl28jyoDMq_YaXDnU_to_0AtjhU7ykSjUPa9pP5FUHI ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eQW ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0ExH95RH7C5S2qR8tYLkgE a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:0ExH95RH7C5S2qR8tYLkgE_to_0UqT0ASLXTfnxQX2ZsLn54 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eaz ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0ExH95RH7C5S2qR8tYLkgE_to_0UqT0ASLXTfnxQX2ZsLn54 a s223:Pipe ;
+    s223:connectsAt bldg:0ExH95RH7C5S2qR8tYLkgE,
+        bldg:0UqT0ASLXTfnxQX2ZsLn54 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 1625"^^xsd:string ;
+    visu:routeSource bldg:0UqT0ASLXTfnxQX2ZsLn54 ;
+    rdfs:comment "6 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eah"^^xsd:string .
+
+bldg:0Fe5xjVGaHpNXjZrx0n6EC a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:1rq9NJ2K0cttsvq0_zC3Bo_to_0Fe5xjVGaHpNXjZrx0n6EC ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eOw ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#0S6eTbR6MomtCLmsKbbCsH_to_0SQc$sVRCzzDKRZvMoykA5> a s223:Pipe ;
+    s223:connectsAt bldg:0S6eTbR6MomtCLmsKbbCsH,
+        <http://example.org/building#0SQc$sVRCzzDKRZvMoykA5> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:0S6eTbR6MomtCLmsKbbCsH ;
+    rdfs:comment "7 IFC segment(s)/fitting(s), first 2ASIa5HlTAk9fOMyR7uyEv"^^xsd:string .
+
+<http://example.org/building#0SQc$sVRCzzDKRZvMoykA5> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#0S6eTbR6MomtCLmsKbbCsH_to_0SQc$sVRCzzDKRZvMoykA5> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwZ6 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0W1LNZpN_2HVTCbBBDKCi7_to_14KBWj0jZ77eHOHdTKewMX a s223:Pipe ;
+    s223:connectsAt bldg:0W1LNZpN_2HVTCbBBDKCi7,
+        bldg:14KBWj0jZ77eHOHdTKewMX ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:0W1LNZpN_2HVTCbBBDKCi7 ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eaX"^^xsd:string .
+
+bldg:0hDbNsV6cX8J17EyjFfbXk a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2cy48M92j2ObaofpvcW$ki_to_0hDbNsV6cX8J17EyjFfbXk> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uwz9 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#0hGeb1Tzv1lCCzK93Bmx$7> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#0hGeb1Tzv1lCCzK93Bmx$7_to_0d4wR5HC$SYA8_k6q1oTSi> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uw_i ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+<http://example.org/building#0hGeb1Tzv1lCCzK93Bmx$7_to_0d4wR5HC$SYA8_k6q1oTSi> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#0d4wR5HC$SYA8_k6q1oTSi>,
+        <http://example.org/building#0hGeb1Tzv1lCCzK93Bmx$7> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 1400"^^xsd:string ;
+    visu:routeSource <http://example.org/building#0d4wR5HC$SYA8_k6q1oTSi> ;
+    rdfs:comment "7 IFC segment(s)/fitting(s), first 1mAER6Rvv1aQ_nCu68Uw_v"^^xsd:string .
+
+bldg:0puksKBwIQPGGnaumZgdBj a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3uE2LXqpDF$XCG0SWn9waA_to_0puksKBwIQPGGnaumZgdBj> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwdP ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:14KBWj0jZ77eHOHdTKewMX a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:0W1LNZpN_2HVTCbBBDKCi7_to_14KBWj0jZ77eHOHdTKewMX ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eau ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#14nZI7nXnQhsrEpO4aTa$u> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2VDcQX3DubYhF$12$lNmAm_to_14nZI7nXnQhsrEpO4aTa$u> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEz ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:170lhkTkZeVdty6Ni1bXL5 a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#170lhkTkZeVdty6Ni1bXL5_to_1bIeBXXsCoTFX0PTjyJC$p> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uwwg ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://example.org/building#170lhkTkZeVdty6Ni1bXL5_to_1bIeBXXsCoTFX0PTjyJC$p> a s223:Pipe ;
+    s223:connectsAt bldg:170lhkTkZeVdty6Ni1bXL5,
+        <http://example.org/building#1bIeBXXsCoTFX0PTjyJC$p> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 825"^^xsd:string ;
+    visu:routeSource <http://example.org/building#1bIeBXXsCoTFX0PTjyJC$p> ;
+    rdfs:comment "5 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eOl"^^xsd:string .
+
+<http://example.org/building#1FbeC$HcnYBfuglZuBOwmb> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1FbeC$HcnYBfuglZuBOwmb_to_3hJ_vr_zNFK0XHxQrtGS3t> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwXk ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#1FbeC$HcnYBfuglZuBOwmb_to_3hJ_vr_zNFK0XHxQrtGS3t> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#1FbeC$HcnYBfuglZuBOwmb>,
+        bldg:3hJ_vr_zNFK0XHxQrtGS3t ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:3hJ_vr_zNFK0XHxQrtGS3t ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eRP"^^xsd:string .
+
+bldg:1HLR739WBu4OT1TnH0ysk8_to_1XtbjvzRjhVOIe5bXxlmFo a s223:Pipe ;
+    s223:connectsAt bldg:1HLR739WBu4OT1TnH0ysk8,
+        bldg:1XtbjvzRjhVOIe5bXxlmFo ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 2300 350"^^xsd:string ;
+    visu:routeSource bldg:1HLR739WBu4OT1TnH0ysk8 ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 1mAER6Rvv1aQ_nCu68UwbJ"^^xsd:string .
+
+<http://example.org/building#1NQN1CPg4$SVxP6kiVEef6> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1NQN1CPg4$SVxP6kiVEef6_to_0$uNPWN3Jd9oJb2o3JIc4D> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEq_junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://example.org/building#1NQN1CPg4$SVxP6kiVEef6_to_0$uNPWN3Jd9oJb2o3JIc4D> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#0$uNPWN3Jd9oJb2o3JIc4D>,
+        <http://example.org/building#1NQN1CPg4$SVxP6kiVEef6> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource <http://example.org/building#0$uNPWN3Jd9oJb2o3JIc4D> ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2ASIa5HlTAk9fOMyR7uyEb"^^xsd:string .
+
+bldg:1XtbjvzRjhVOIe5bXxlmFo a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:1HLR739WBu4OT1TnH0ysk8_to_1XtbjvzRjhVOIe5bXxlmFo ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwwZ ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1ZYMhp9BCJbA317WgBXl7R a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:1ZYMhp9BCJbA317WgBXl7R_to_1KpPS_awcWOAdSU5RIkCU1 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUMGE ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:1ZYMhp9BCJbA317WgBXl7R_to_1KpPS_awcWOAdSU5RIkCU1 a s223:Pipe ;
+    s223:connectsAt bldg:1KpPS_awcWOAdSU5RIkCU1,
+        bldg:1ZYMhp9BCJbA317WgBXl7R ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 1100"^^xsd:string ;
+    visu:routeSource bldg:1KpPS_awcWOAdSU5RIkCU1 ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 2xxiaCiIzB$AzlV8MUXNIJ"^^xsd:string .
+
+<http://example.org/building#1df0dJmDg1JIQEAr_2z824_to_3kHhi3v$Pq0Sn0__zyJC7a> a s223:Pipe ;
+    s223:connectsAt bldg:1df0dJmDg1JIQEAr_2z824,
+        <http://example.org/building#3kHhi3v$Pq0Sn0__zyJC7a> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:1df0dJmDg1JIQEAr_2z824 ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eTK"^^xsd:string .
+
+<http://example.org/building#1jNZM47LOhIhEd1YUAmYY$_to_3ckivgHQe16lIJ9uAL7VPi> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#1jNZM47LOhIhEd1YUAmYY$>,
+        bldg:3ckivgHQe16lIJ9uAL7VPi ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource <http://example.org/building#1jNZM47LOhIhEd1YUAmYY$> ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2ASIa5HlTAk9fOMyR7uyEe"^^xsd:string .
+
+bldg:1lmdjRrMELREZiMmQLO0R_ a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:1lmdjRrMELREZiMmQLO0R__to_3nm5s86hcJgcdHPui1xzno ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEh_junction ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1lmdjRrMELREZiMmQLO0R__to_3nm5s86hcJgcdHPui1xzno a s223:Pipe ;
+    s223:connectsAt bldg:1lmdjRrMELREZiMmQLO0R_,
+        bldg:3nm5s86hcJgcdHPui1xzno ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:3nm5s86hcJgcdHPui1xzno ;
+    rdfs:comment "13 IFC segment(s)/fitting(s), first 2ASIa5HlTAk9fOMyR7u$EL"^^xsd:string .
+
+bldg:1rq9NJ2K0cttsvq0_zC3Bo_to_0Fe5xjVGaHpNXjZrx0n6EC a s223:Pipe ;
+    s223:connectsAt bldg:0Fe5xjVGaHpNXjZrx0n6EC,
+        bldg:1rq9NJ2K0cttsvq0_zC3Bo ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 2100"^^xsd:string ;
+    visu:routeSource bldg:1rq9NJ2K0cttsvq0_zC3Bo ;
+    rdfs:comment "4 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912ePN"^^xsd:string .
+
+bldg:1vZbSUOO4IQcjFSI3fgyBO a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:1vZbSUOO4IQcjFSI3fgyBO_to_1dlcPycggwuuYJeVG2c3sp ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uwwg ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1vZbSUOO4IQcjFSI3fgyBO_to_1dlcPycggwuuYJeVG2c3sp a s223:Pipe ;
+    s223:connectsAt bldg:1dlcPycggwuuYJeVG2c3sp,
+        bldg:1vZbSUOO4IQcjFSI3fgyBO ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 2275"^^xsd:string ;
+    visu:routeSource bldg:1dlcPycggwuuYJeVG2c3sp ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 1mAER6Rvv1aQ_nCu68Uwvy"^^xsd:string .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEh_value a s223:QuantifiableObservableProperty,
+        brick:Entering_Hot_Water_Temperature_Sensor ;
+    rdfs:label "Return water temperature"^^xsd:string ;
+    s223:ofMedium s223:Water-HotWater ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "-65.0"^^xsd:float ;
+    visu:positionY "10.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:DEG_C ;
+    rdfs:comment "Return water temperature from the IFC model; not exposed by BOPTEST (no BACnet reference)."^^xsd:string ;
+    brick:hasUnit unit:DEG_C .
+
+<http://example.org/building#2IeOJWx73xcvU$_noyYI$i_to_2YGysx1yAKDAee_sKy7h$a> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#2IeOJWx73xcvU$_noyYI$i>,
+        <http://example.org/building#2YGysx1yAKDAee_sKy7h$a> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource <http://example.org/building#2IeOJWx73xcvU$_noyYI$i> ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eZF"^^xsd:string .
+
+bldg:2NC1M73MFkQ9lCct6J0HQf_to_2cIVqqcmZCDiLkt9ECoz4y a s223:Pipe ;
+    s223:connectsAt bldg:2NC1M73MFkQ9lCct6J0HQf,
+        bldg:2cIVqqcmZCDiLkt9ECoz4y ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:2NC1M73MFkQ9lCct6J0HQf ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2ASIa5HlTAk9fOMyR7uyEy"^^xsd:string .
+
+<http://example.org/building#2NgwSBD$CSBXtKuOq_KeDk> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2NgwSBD$CSBXtKuOq_KeDk_to_2R9t$riQhRbq0hhLq6kP1A> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eZB ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2NgwSBD$CSBXtKuOq_KeDk_to_2R9t$riQhRbq0hhLq6kP1A> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#2NgwSBD$CSBXtKuOq_KeDk>,
+        <http://example.org/building#2R9t$riQhRbq0hhLq6kP1A> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 1325 2150"^^xsd:string ;
+    visu:routeSource <http://example.org/building#2R9t$riQhRbq0hhLq6kP1A> ;
+    rdfs:comment "4 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eZn"^^xsd:string .
+
+bldg:2Nkf4rAmaQraKvvVghMIHJ a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:2Nkf4rAmaQraKvvVghMIHJ_to_18EPT9AMbFXhxSj9yLWGvH ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwZ9 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+bldg:2Nkf4rAmaQraKvvVghMIHJ_to_18EPT9AMbFXhxSj9yLWGvH a s223:Pipe ;
+    s223:connectsAt bldg:18EPT9AMbFXhxSj9yLWGvH,
+        bldg:2Nkf4rAmaQraKvvVghMIHJ ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 675 225"^^xsd:string ;
+    visu:routeSource bldg:18EPT9AMbFXhxSj9yLWGvH ;
+    rdfs:comment "5 IFC segment(s)/fitting(s), first 0MHCqob7bEi9ZGcMSMKQLG"^^xsd:string .
+
+bldg:2SARi53299hgaBWHAMUDt4_air a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2SARi53299hgaBWHAMUDt4_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUDt4 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUDt4_air_to_space a s223:Connection ;
+    s223:connectsAt bldg:2SARi53299hgaBWHAMUAhs_HVAC_air_2SARi53299hgaBWHAMUDt4,
+        bldg:2SARi53299hgaBWHAMUDt4_air ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 675"^^xsd:string ;
+    visu:routeSource bldg:2SARi53299hgaBWHAMUAhs_HVAC_air_2SARi53299hgaBWHAMUDt4 .
+
+<http://example.org/building#2VDcQX3DubYhF$12$lNmAm_to_14nZI7nXnQhsrEpO4aTa$u> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#14nZI7nXnQhsrEpO4aTa$u>,
+        <http://example.org/building#2VDcQX3DubYhF$12$lNmAm> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 1150"^^xsd:string ;
+    visu:routeSource <http://example.org/building#2VDcQX3DubYhF$12$lNmAm> ;
+    rdfs:comment "6 IFC segment(s)/fitting(s), first 2xxiaCiIzB$AzlV8MUXNMQ"^^xsd:string .
+
+<http://example.org/building#2YGysx1yAKDAee_sKy7h$a> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2IeOJWx73xcvU$_noyYI$i_to_2YGysx1yAKDAee_sKy7h$a> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eZ6 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eOw_air a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eOw_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eOw ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eOw_air_to_space a s223:Connection ;
+    s223:connectsAt bldg:2SARi53299hgaBWHAMUAi4_HVAC_air_2Yu6jnxnnCA8JRcY912eOw,
+        bldg:2Yu6jnxnnCA8JRcY912eOw_air ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:2SARi53299hgaBWHAMUAi4_HVAC_air_2Yu6jnxnnCA8JRcY912eOw .
+
+bldg:2Yu6jnxnnCA8JRcY912eQW_air a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eQW_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eQW ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eQW_air_to_space a s223:Connection ;
+    s223:connectsAt bldg:2SARi53299hgaBWHAMUAiD_HVAC_air_2Yu6jnxnnCA8JRcY912eQW,
+        bldg:2Yu6jnxnnCA8JRcY912eQW_air ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:2SARi53299hgaBWHAMUAiD_HVAC_air_2Yu6jnxnnCA8JRcY912eQW .
+
+bldg:2Yu6jnxnnCA8JRcY912eSx_air a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eSx_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eSx ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eSx_air_to_space a s223:Connection ;
+    s223:connectsAt bldg:2SARi53299hgaBWHAMUAi8_HVAC_air_2Yu6jnxnnCA8JRcY912eSx,
+        bldg:2Yu6jnxnnCA8JRcY912eSx_air ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:2SARi53299hgaBWHAMUAi8_HVAC_air_2Yu6jnxnnCA8JRcY912eSx .
+
+bldg:2Yu6jnxnnCA8JRcY912eZ6_air a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eZ6_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eZ6 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eZ6_air_to_space a s223:Connection ;
+    s223:connectsAt bldg:2SARi53299hgaBWHAMUAi2_HVAC_air_2Yu6jnxnnCA8JRcY912eZ6,
+        bldg:2Yu6jnxnnCA8JRcY912eZ6_air ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 1950"^^xsd:string ;
+    visu:routeSource bldg:2SARi53299hgaBWHAMUAi2_HVAC_air_2Yu6jnxnnCA8JRcY912eZ6 .
+
+bldg:2Yu6jnxnnCA8JRcY912eau_air a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eau_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eau ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eau_air_to_space a s223:Connection ;
+    s223:connectsAt bldg:2SARi53299hgaBWHAMUAi7_HVAC_air_2Yu6jnxnnCA8JRcY912eau,
+        bldg:2Yu6jnxnnCA8JRcY912eau_air ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 1375"^^xsd:string ;
+    visu:routeSource bldg:2SARi53299hgaBWHAMUAi7_HVAC_air_2Yu6jnxnnCA8JRcY912eau .
+
+bldg:2ZBXaoV3u0p_r80iSa1Jq8 a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:2ZBXaoV3u0p_r80iSa1Jq8_to_0I8fiX91OsBIHEcWRHypoR ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eQb ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2ZBXaoV3u0p_r80iSa1Jq8_to_0I8fiX91OsBIHEcWRHypoR a s223:Pipe ;
+    s223:connectsAt bldg:0I8fiX91OsBIHEcWRHypoR,
+        bldg:2ZBXaoV3u0p_r80iSa1Jq8 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 167.5 1825"^^xsd:string ;
+    visu:routeSource bldg:0I8fiX91OsBIHEcWRHypoR ;
+    rdfs:comment "4 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eRJ"^^xsd:string .
+
+bldg:2cIVqqcmZCDiLkt9ECoz4y a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:2NC1M73MFkQ9lCct6J0HQf_to_2cIVqqcmZCDiLkt9ECoz4y ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEY ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2cy48M92j2ObaofpvcW$ki_to_0hDbNsV6cX8J17EyjFfbXk> a s223:Pipe ;
+    s223:connectsAt bldg:0hDbNsV6cX8J17EyjFfbXk,
+        <http://example.org/building#2cy48M92j2ObaofpvcW$ki> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 1425"^^xsd:string ;
+    visu:routeSource <http://example.org/building#2cy48M92j2ObaofpvcW$ki> ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 1mAER6Rvv1aQ_nCu68Uwv2"^^xsd:string .
+
+bldg:2geNnwQfFhc7493YoWErTJ a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2geNnwQfFhc7493YoWErTJ_to_0X6j1tFfwWCloz$q$GbN49> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwdM ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2geNnwQfFhc7493YoWErTJ_to_0X6j1tFfwWCloz$q$GbN49> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#0X6j1tFfwWCloz$q$GbN49>,
+        bldg:2geNnwQfFhc7493YoWErTJ ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 450 2275"^^xsd:string ;
+    visu:routeSource <http://example.org/building#0X6j1tFfwWCloz$q$GbN49> ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 1mAER6Rvv1aQ_nCu68Uwch"^^xsd:string .
+
+bldg:2ze_ZDshW42_CCtALTlt6z a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2ze_ZDshW42_CCtALTlt6z_to_3p6YxxtYucCtU$pmpdj23q> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eSu ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2ze_ZDshW42_CCtALTlt6z_to_3p6YxxtYucCtU$pmpdj23q> a s223:Pipe ;
+    s223:connectsAt bldg:2ze_ZDshW42_CCtALTlt6z,
+        <http://example.org/building#3p6YxxtYucCtU$pmpdj23q> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 225"^^xsd:string ;
+    visu:routeSource <http://example.org/building#3p6YxxtYucCtU$pmpdj23q> ;
+    rdfs:comment "4 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eSc"^^xsd:string .
+
+bldg:357_pjI81wyNaFGNgbgnpD_to_00WVRZWdHevjXFBuaVfGVw a s223:Pipe ;
+    s223:connectsAt bldg:00WVRZWdHevjXFBuaVfGVw,
+        bldg:357_pjI81wyNaFGNgbgnpD ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:357_pjI81wyNaFGNgbgnpD ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eSy"^^xsd:string .
+
+<http://example.org/building#3H4MqvP$xBBySjxhosu$Kc> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3H4MqvP$xBBySjxhosu$Kc_to_0ED08dtp183iNUQZYbCfst> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEz ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://example.org/building#3H4MqvP$xBBySjxhosu$Kc_to_0ED08dtp183iNUQZYbCfst> a s223:Pipe ;
+    s223:connectsAt bldg:0ED08dtp183iNUQZYbCfst,
+        <http://example.org/building#3H4MqvP$xBBySjxhosu$Kc> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 1005 125"^^xsd:string ;
+    visu:routeSource bldg:0ED08dtp183iNUQZYbCfst ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2ASIa5HlTAk9fOMyR7uyEX"^^xsd:string .
+
+bldg:3ItawDQXXkG_RgD3luXHtf a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:3ItawDQXXkG_RgD3luXHtf_to_27ReeX7gNIQARj3ptlOVYi ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwXk ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:3ItawDQXXkG_RgD3luXHtf_to_27ReeX7gNIQARj3ptlOVYi a s223:Pipe ;
+    s223:connectsAt bldg:27ReeX7gNIQARj3ptlOVYi,
+        bldg:3ItawDQXXkG_RgD3luXHtf ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 1600"^^xsd:string ;
+    visu:routeSource bldg:27ReeX7gNIQARj3ptlOVYi ;
+    rdfs:comment "5 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eSe"^^xsd:string .
+
+bldg:3N_wiwPaSVfqX6q_pK2tuG a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:3N_wiwPaSVfqX6q_pK2tuG_to_3xXMHv5nXqoybUguXnqxHj ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uw_i ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3N_wiwPaSVfqX6q_pK2tuG_to_3xXMHv5nXqoybUguXnqxHj a s223:Pipe ;
+    s223:connectsAt bldg:3N_wiwPaSVfqX6q_pK2tuG,
+        bldg:3xXMHv5nXqoybUguXnqxHj ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "v 1850"^^xsd:string ;
+    visu:routeSource bldg:3xXMHv5nXqoybUguXnqxHj ;
+    rdfs:comment "5 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eZx"^^xsd:string .
+
+bldg:3TAvyO06uGG1xe_2uAVb6X a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3TAvyO06uGG1xe_2uAVb6X_to_2SSjGw$tbTSgo6vtRx1Laq> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwZ9 ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#3TAvyO06uGG1xe_2uAVb6X_to_2SSjGw$tbTSgo6vtRx1Laq> a s223:Pipe ;
+    s223:connectsAt <http://example.org/building#2SSjGw$tbTSgo6vtRx1Laq>,
+        bldg:3TAvyO06uGG1xe_2uAVb6X ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource <http://example.org/building#2SSjGw$tbTSgo6vtRx1Laq> ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eSi"^^xsd:string .
+
+bldg:3ckivgHQe16lIJ9uAL7VPi a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1jNZM47LOhIhEd1YUAmYY$_to_3ckivgHQe16lIJ9uAL7VPi> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEd ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3edCUIl28jyoDMq_YaXDnU_to_0AtjhU7ykSjUPa9pP5FUHI a s223:Pipe ;
+    s223:connectsAt bldg:0AtjhU7ykSjUPa9pP5FUHI,
+        bldg:3edCUIl28jyoDMq_YaXDnU ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:3edCUIl28jyoDMq_YaXDnU ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eQf"^^xsd:string .
+
+<http://example.org/building#3kHhi3v$Pq0Sn0__zyJC7a> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1df0dJmDg1JIQEAr_2z824_to_3kHhi3v$Pq0Sn0__zyJC7a> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwXd ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#3uE2LXqpDF$XCG0SWn9waA_to_0puksKBwIQPGGnaumZgdBj> a s223:Pipe ;
+    s223:connectsAt bldg:0puksKBwIQPGGnaumZgdBj,
+        <http://example.org/building#3uE2LXqpDF$XCG0SWn9waA> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 75 1562.5"^^xsd:string ;
+    visu:routeSource <http://example.org/building#3uE2LXqpDF$XCG0SWn9waA> ;
+    rdfs:comment "1 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eR1"^^xsd:string .
+
+bldg:3wsUs41AIPJQi3omVXgeu4_to_07f_t1gRVa0KM4HyOx2Rq4 a s223:Pipe ;
+    s223:connectsAt bldg:07f_t1gRVa0KM4HyOx2Rq4,
+        bldg:3wsUs41AIPJQi3omVXgeu4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:3wsUs41AIPJQi3omVXgeu4 ;
+    rdfs:comment "3 IFC segment(s)/fitting(s), first 0MHCqob7bEi9ZGcMSMKQVk"^^xsd:string .
+
+<http://example.org/building#3yLJ08FvTw_bk_$0BJdoLw> a s223:InletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3yLJ08FvTw_bk_$0BJdoLw_to_3irdwNw35d5Z_fEZ5sNO32> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwdM ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://example.org/building#3yLJ08FvTw_bk_$0BJdoLw_to_3irdwNw35d5Z_fEZ5sNO32> a s223:Pipe ;
+    s223:connectsAt bldg:3irdwNw35d5Z_fEZ5sNO32,
+        <http://example.org/building#3yLJ08FvTw_bk_$0BJdoLw> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Return ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeSource bldg:3irdwNw35d5Z_fEZ5sNO32 ;
+    rdfs:comment "5 IFC segment(s)/fitting(s), first 2Yu6jnxnnCA8JRcY912eRL"^^xsd:string .
+
+bldg:3yvjNXa3InMsh6H1w2vvvE a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:3yvjNXa3InMsh6H1w2vvvE_to_1eZqfjwL3knjcHDRI6ixOL ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:0MHCqob7bEi9ZGcMSMKQdB ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3yvjNXa3InMsh6H1w2vvvE_to_1eZqfjwL3knjcHDRI6ixOL a s223:Pipe ;
+    s223:connectsAt bldg:1eZqfjwL3knjcHDRI6ixOL,
+        bldg:3yvjNXa3InMsh6H1w2vvvE ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasRole s223:Role-Supply ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:routeBends "h 175 450"^^xsd:string ;
+    visu:routeSource bldg:1eZqfjwL3knjcHDRI6ixOL ;
+    rdfs:comment "4 IFC segment(s)/fitting(s), first 0MHCqob7bEi9ZGcMSMKQUN"^^xsd:string .
+
+pt:boi_oveBoi_u a s223:QuantifiableActuatableProperty,
+        brick:Boiler_Command ;
+    rdfs:label "Boiler part load ratio"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_boi_oveBoi_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "62.0"^^xsd:float ;
+    visu:positionY "15.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Boiler control signal for part load ratio. Boiler part load ratio 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_boi_oveBoi_u .
+
+pt:boi_reaGasBoi_y a s223:QuantifiableObservableProperty,
+        brick:Power_Sensor ;
+    rdfs:label "Boiler gas power"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_boi_reaGasBoi_y ;
+    visu:identifier "P"^^xsd:string ;
+    visu:positionX "62.0"^^xsd:float ;
+    visu:positionY "40.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Boiler gas power use. Boiler gas power use."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_boi_reaGasBoi_y .
+
+pt:boi_reaPpum_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Pump electrical power"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_boi_reaPpum_y ;
+    visu:identifier "P"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "62.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Boiler pump electrical power use. Boiler (emission circuit) pump electrical power use."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_boi_reaPpum_y .
+
+pt:conCooBth_reaPCoo_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Bth cooling power"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooBth_reaPCoo_y ;
+    visu:identifier "Pc"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Cooling electrical power use in zone Bth. Cooling electrical power use Bth (ideal cooling)."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_conCooBth_reaPCoo_y .
+
+pt:conCooHal_reaPCoo_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Hal cooling power"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooHal_reaPCoo_y ;
+    visu:identifier "Pc"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Cooling electrical power use in zone Hal. Cooling electrical power use Hal (ideal cooling)."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_conCooHal_reaPCoo_y .
+
+pt:conCooLiv_reaPCoo_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Liv cooling power"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooLiv_reaPCoo_y ;
+    visu:identifier "Pc"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Cooling electrical power use in zone Liv. Cooling electrical power use Liv (ideal cooling)."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_conCooLiv_reaPCoo_y .
+
+pt:conCooRo1_reaPCoo_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Ro1 cooling power"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooRo1_reaPCoo_y ;
+    visu:identifier "Pc"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Cooling electrical power use in zone Ro1. Cooling electrical power use Ro1 (ideal cooling)."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_conCooRo1_reaPCoo_y .
+
+pt:conCooRo2_reaPCoo_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Ro2 cooling power"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooRo2_reaPCoo_y ;
+    visu:identifier "Pc"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Cooling electrical power use in zone Ro2. Cooling electrical power use Ro2 (ideal cooling)."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_conCooRo2_reaPCoo_y .
+
+pt:conCooRo3_reaPCoo_y a s223:QuantifiableObservableProperty,
+        brick:Electric_Power_Sensor ;
+    rdfs:label "Ro3 cooling power"^^xsd:string ;
+    s223:hasAspect s223:Role-Cooling ;
+    s223:hasExternalReference _:bacnet_conCooRo3_reaPCoo_y ;
+    visu:identifier "Pc"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "70.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Power ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Cooling electrical power use in zone Ro3. Cooling electrical power use Ro3 (ideal cooling)."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_conCooRo3_reaPCoo_y .
+
+pt:conHeaBth_oveActHea_u a s223:QuantifiableActuatableProperty,
+        brick:Valve_Command ;
+    rdfs:label "Valve position Bth"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaBth_oveActHea_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Actuator signal for heating valve for zone Bth. Radiator valve Bth 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conHeaBth_oveActHea_u .
+
+pt:conHeaBth_oveTSetHea_u a s223:QuantifiableActuatableProperty,
+        brick:Min_Air_Temperature_Setpoint ;
+    rdfs:label "Bth heating setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conHeaBth_oveTSetHea_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sh"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature heating setpoint for zone Bth"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaBth_oveTSetHea_u .
+
+pt:conHeaBth_reaTZon_y a s223:QuantifiableObservableProperty,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Bth air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaBth_reaTZon_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Bth"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaBth_reaTZon_y .
+
+pt:conHeaLiv_oveActHea_u a s223:QuantifiableActuatableProperty,
+        brick:Valve_Command ;
+    rdfs:label "Valve position Liv"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaLiv_oveActHea_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Actuator signal for heating valve for zone Liv. Radiator valve Liv 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conHeaLiv_oveActHea_u .
+
+pt:conHeaLiv_oveTSetHea_u a s223:QuantifiableActuatableProperty,
+        brick:Min_Air_Temperature_Setpoint ;
+    rdfs:label "Liv heating setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conHeaLiv_oveTSetHea_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sh"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature heating setpoint for zone Liv"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaLiv_oveTSetHea_u .
+
+pt:conHeaLiv_reaTZon_y a s223:QuantifiableObservableProperty,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Liv air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaLiv_reaTZon_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Liv"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaLiv_reaTZon_y .
+
+pt:conHeaRo1_oveActHea_u a s223:QuantifiableActuatableProperty,
+        brick:Valve_Command ;
+    rdfs:label "Valve position Ro1"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaRo1_oveActHea_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Actuator signal for heating valve for zone Ro1. Radiator valve Ro1 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conHeaRo1_oveActHea_u .
+
+pt:conHeaRo1_oveTSetHea_u a s223:QuantifiableActuatableProperty,
+        brick:Min_Air_Temperature_Setpoint ;
+    rdfs:label "Ro1 heating setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conHeaRo1_oveTSetHea_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sh"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature heating setpoint for zone Ro1"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaRo1_oveTSetHea_u .
+
+pt:conHeaRo1_reaTZon_y a s223:QuantifiableObservableProperty,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Ro1 air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaRo1_reaTZon_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Ro1"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaRo1_reaTZon_y .
+
+pt:conHeaRo2_oveActHea_u a s223:QuantifiableActuatableProperty,
+        brick:Valve_Command ;
+    rdfs:label "Valve position Ro2"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaRo2_oveActHea_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Actuator signal for heating valve for zone Ro2. Radiator valve Ro2 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conHeaRo2_oveActHea_u .
+
+pt:conHeaRo2_oveTSetHea_u a s223:QuantifiableActuatableProperty,
+        brick:Min_Air_Temperature_Setpoint ;
+    rdfs:label "Ro2 heating setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conHeaRo2_oveTSetHea_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sh"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature heating setpoint for zone Ro2"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaRo2_oveTSetHea_u .
+
+pt:conHeaRo2_reaTZon_y a s223:QuantifiableObservableProperty,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Ro2 air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaRo2_reaTZon_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Ro2"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaRo2_reaTZon_y .
+
+pt:conHeaRo3_oveActHea_u a s223:QuantifiableActuatableProperty,
+        brick:Valve_Command ;
+    rdfs:label "Valve position Ro3"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaRo3_oveActHea_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Actuator signal for heating valve for zone Ro3. Radiator valve Ro3 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_conHeaRo3_oveActHea_u .
+
+pt:conHeaRo3_oveTSetHea_u a s223:QuantifiableActuatableProperty,
+        brick:Min_Air_Temperature_Setpoint ;
+    rdfs:label "Ro3 heating setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_conHeaRo3_oveTSetHea_u ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "Sh"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature heating setpoint for zone Ro3"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaRo3_oveTSetHea_u .
+
+pt:conHeaRo3_reaTZon_y a s223:QuantifiableObservableProperty,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Ro3 air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_conHeaRo3_reaTZon_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Ro3"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_conHeaRo3_reaTZon_y .
+
+pt:extBth_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Bth CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_extBth_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Bth"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_extBth_reaCO2RooAir_y .
+
+pt:extLiv_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Liv CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_extLiv_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Liv"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_extLiv_reaCO2RooAir_y .
+
+pt:infAti_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Ati CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_infAti_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Ati"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_infAti_reaCO2RooAir_y .
+
+pt:infGar_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Gar CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_infGar_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "55.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Gar"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_infGar_reaCO2RooAir_y .
+
+pt:infHal_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Hal CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_infHal_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Hal"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_infHal_reaCO2RooAir_y .
+
+pt:infRo1_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Ro1 CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_infRo1_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Ro1"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_infRo1_reaCO2RooAir_y .
+
+pt:infRo2_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Ro2 CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_infRo2_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Ro2"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_infRo2_reaCO2RooAir_y .
+
+pt:infRo3_reaCO2RooAir_y a s223:QuantifiableObservableProperty,
+        brick:CO2_Sensor ;
+    rdfs:label "Ro3 CO2 concentration"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_infRo3_reaCO2RooAir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    s223:ofSubstance s223:Constituent-CO2 ;
+    visu:identifier "C"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MoleFraction ;
+    qudt:hasUnit unit:PPM ;
+    rdfs:comment "Air CO2 concentration of zone Ro3"^^xsd:string ;
+    brick:hasUnit unit:PPM ;
+    ref:hasExternalReference _:bacnet_infRo3_reaCO2RooAir_y .
+
+pt:oveEmiPum_u a s223:QuantifiableActuatableProperty,
+        brick:Hot_Water_Flow_Setpoint ;
+    rdfs:label "Pump mass flow setpoint"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_oveEmiPum_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:MassFlowRate ;
+    qudt:hasUnit unit:KiloGM-PER-SEC ;
+    rdfs:comment "Control signal to the circulation pump of the emission system. Mass flow setpoint of the emission circuit pump. The model passes kg/s (0 or 0.25), although BOPTEST documents 0..1."^^xsd:string ;
+    brick:hasUnit unit:KiloGM-PER-SEC ;
+    ref:hasExternalReference _:bacnet_oveEmiPum_u .
+
+pt:oveMixValSup_u a s223:QuantifiableActuatableProperty,
+        brick:Valve_Command ;
+    rdfs:label "Mixing valve position"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_oveMixValSup_u ;
+    visu:identifier "U"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "-12.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Actuator signal for three-way mixing valve controlling supply water temperature to radiators. Three-way mixing valve 0..1."^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_oveMixValSup_u .
+
+pt:oveTSetSup_u a s223:QuantifiableActuatableProperty,
+        brick:Leaving_Hot_Water_Temperature_Setpoint ;
+    rdfs:label "Supply water temperature setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_oveTSetSup_u ;
+    s223:ofMedium s223:Water-HotWater ;
+    visu:identifier "S"^^xsd:string ;
+    visu:positionX "-40.0"^^xsd:float ;
+    visu:positionY "35.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Supply water temperature setpoint to radiators"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_oveTSetSup_u .
+
+pt:reaHeaBth_y a s223:QuantifiableObservableProperty,
+        brick:Heating_Thermal_Power_Sensor ;
+    rdfs:label "Heat delivered Bth"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaHeaBth_y ;
+    visu:identifier "Q"^^xsd:string ;
+    visu:positionX "-12.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:HeatFlowRate ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Heating delivered to Bth. Heating delivered to Bth."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_reaHeaBth_y .
+
+pt:reaHeaHal_y a s223:QuantifiableObservableProperty,
+        brick:Heating_Thermal_Power_Sensor ;
+    rdfs:label "Heat delivered Hal"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaHeaHal_y ;
+    visu:identifier "Q"^^xsd:string ;
+    visu:positionX "-12.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:HeatFlowRate ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Heating delivered to Hal. Heating delivered to Hal."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_reaHeaHal_y .
+
+pt:reaHeaLiv_y a s223:QuantifiableObservableProperty,
+        brick:Heating_Thermal_Power_Sensor ;
+    rdfs:label "Heat delivered Liv"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaHeaLiv_y ;
+    visu:identifier "Q"^^xsd:string ;
+    visu:positionX "-12.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:HeatFlowRate ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Heating delivered to Liv. Heating delivered to Liv."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_reaHeaLiv_y .
+
+pt:reaHeaRo1_y a s223:QuantifiableObservableProperty,
+        brick:Heating_Thermal_Power_Sensor ;
+    rdfs:label "Heat delivered Ro1"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaHeaRo1_y ;
+    visu:identifier "Q"^^xsd:string ;
+    visu:positionX "-12.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:HeatFlowRate ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Heating delivered to Ro1. Heating delivered to Ro1."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_reaHeaRo1_y .
+
+pt:reaHeaRo2_y a s223:QuantifiableObservableProperty,
+        brick:Heating_Thermal_Power_Sensor ;
+    rdfs:label "Heat delivered Ro2"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaHeaRo2_y ;
+    visu:identifier "Q"^^xsd:string ;
+    visu:positionX "-12.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:HeatFlowRate ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Heating delivered to Ro2. Heating delivered to Ro2."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_reaHeaRo2_y .
+
+pt:reaHeaRo3_y a s223:QuantifiableObservableProperty,
+        brick:Heating_Thermal_Power_Sensor ;
+    rdfs:label "Heat delivered Ro3"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaHeaRo3_y ;
+    visu:identifier "Q"^^xsd:string ;
+    visu:positionX "-12.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:HeatFlowRate ;
+    qudt:hasUnit unit:W ;
+    rdfs:comment "Heating delivered to Ro3. Heating delivered to Ro3."^^xsd:string ;
+    brick:hasUnit unit:W ;
+    ref:hasExternalReference _:bacnet_reaHeaRo3_y .
+
+pt:reaTAti_y a s223:QuantifiableObservableProperty,
+        brick:Air_Temperature_Sensor ;
+    rdfs:label "Ati air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaTAti_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Ati. Unconditioned attic."^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_reaTAti_y .
+
+pt:reaTGar_y a s223:QuantifiableObservableProperty,
+        brick:Air_Temperature_Sensor ;
+    rdfs:label "Gar air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaTGar_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Gar. Unconditioned garage."^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_reaTGar_y .
+
+pt:reaTHal_y a s223:QuantifiableObservableProperty,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Hal air temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaTHal_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "25.0"^^xsd:float ;
+    visu:positionY "25.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Air temperature of zone Hal"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_reaTHal_y .
+
+pt:reaTSup_y a s223:QuantifiableObservableProperty,
+        brick:Leaving_Hot_Water_Temperature_Sensor ;
+    rdfs:label "Supply water temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_reaTSup_y ;
+    s223:ofMedium s223:Water-HotWater ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "-40.0"^^xsd:float ;
+    visu:positionY "10.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Supply water temperature measurement to radiators"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_reaTSup_y .
+
+pt:weatherStation_reaWeaCeiHei_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Cloud ceiling height"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaCeiHei_y ;
+    visu:identifier "L"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "397.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Length ;
+    qudt:hasUnit unit:M ;
+    rdfs:comment "Cloud cover ceiling height measurement"^^xsd:string ;
+    brick:hasUnit unit:M ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaCeiHei_y .
+
+pt:weatherStation_reaWeaCloTim_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Clock time"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaCloTim_y ;
+    visu:identifier "Z"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "667.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Time ;
+    qudt:hasUnit unit:SEC ;
+    rdfs:comment "Day number with units of seconds"^^xsd:string ;
+    brick:hasUnit unit:SEC ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaCloTim_y .
+
+pt:weatherStation_reaWeaHDifHor_y a s223:QuantifiableObservableProperty,
+        brick:Solar_Irradiance_Sensor ;
+    rdfs:label "Diffuse horizontal irradiation"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaHDifHor_y ;
+    visu:identifier "R"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "217.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Irradiance ;
+    qudt:hasUnit unit:W-PER-M2 ;
+    rdfs:comment "Horizontal diffuse solar radiation measurement"^^xsd:string ;
+    brick:hasUnit unit:W-PER-M2 ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaHDifHor_y .
+
+pt:weatherStation_reaWeaHDirNor_y a s223:QuantifiableObservableProperty,
+        brick:Solar_Irradiance_Sensor ;
+    rdfs:label "Direct normal irradiation"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaHDirNor_y ;
+    visu:identifier "R"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "307.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Irradiance ;
+    qudt:hasUnit unit:W-PER-M2 ;
+    rdfs:comment "Direct normal radiation measurement"^^xsd:string ;
+    brick:hasUnit unit:W-PER-M2 ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaHDirNor_y .
+
+pt:weatherStation_reaWeaHGloHor_y a s223:QuantifiableObservableProperty,
+        brick:Solar_Irradiance_Sensor ;
+    rdfs:label "Global horizontal irradiation"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaHGloHor_y ;
+    visu:identifier "R"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "217.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Irradiance ;
+    qudt:hasUnit unit:W-PER-M2 ;
+    rdfs:comment "Global horizontal solar irradiation measurement"^^xsd:string ;
+    brick:hasUnit unit:W-PER-M2 ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaHGloHor_y .
+
+pt:weatherStation_reaWeaHHorIR_y a s223:QuantifiableObservableProperty,
+        brick:Solar_Irradiance_Sensor ;
+    rdfs:label "Horizontal infrared irradiation"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaHHorIR_y ;
+    visu:identifier "R"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "307.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Irradiance ;
+    qudt:hasUnit unit:W-PER-M2 ;
+    rdfs:comment "Horizontal infrared irradiation measurement"^^xsd:string ;
+    brick:hasUnit unit:W-PER-M2 ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaHHorIR_y .
+
+pt:weatherStation_reaWeaLat_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Latitude"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaLat_y ;
+    visu:identifier "A"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "577.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Latitude of the location"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaLat_y .
+
+pt:weatherStation_reaWeaLon_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Longitude"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaLon_y ;
+    visu:identifier "A"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "577.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Longitude of the location"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaLon_y .
+
+pt:weatherStation_reaWeaNOpa_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Opaque sky cover"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaNOpa_y ;
+    visu:identifier "N"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "397.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Opaque sky cover measurement"^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaNOpa_y .
+
+pt:weatherStation_reaWeaNTot_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Total sky cover"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaNTot_y ;
+    visu:identifier "N"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "397.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:DimensionlessRatio ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Sky cover measurement"^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaNTot_y .
+
+pt:weatherStation_reaWeaPAtm_y a s223:QuantifiableObservableProperty,
+        brick:Pressure_Sensor ;
+    rdfs:label "Atmospheric pressure"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaPAtm_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "P"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "127.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Pressure ;
+    qudt:hasUnit unit:PA ;
+    rdfs:comment "Atmospheric pressure measurement"^^xsd:string ;
+    brick:hasUnit unit:PA ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaPAtm_y .
+
+pt:weatherStation_reaWeaRelHum_y a s223:QuantifiableObservableProperty,
+        brick:Outside_Air_Humidity_Sensor ;
+    rdfs:label "Outdoor relative humidity"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaRelHum_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "H"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "127.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:RelativeHumidity ;
+    qudt:hasUnit unit:UNITLESS ;
+    rdfs:comment "Outside relative humidity measurement"^^xsd:string ;
+    brick:hasUnit unit:UNITLESS ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaRelHum_y .
+
+pt:weatherStation_reaWeaSolAlt_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Solar altitude angle"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaSolAlt_y ;
+    visu:identifier "A"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Solar altitude angle measurement"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaSolAlt_y .
+
+pt:weatherStation_reaWeaSolDec_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Solar declination angle"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaSolDec_y ;
+    visu:identifier "A"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "577.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Solar declination angle measurement"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaSolDec_y .
+
+pt:weatherStation_reaWeaSolHouAng_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Solar hour angle"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaSolHouAng_y ;
+    visu:identifier "A"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Solar hour angle measurement"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaSolHouAng_y .
+
+pt:weatherStation_reaWeaSolTim_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Solar time"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaSolTim_y ;
+    visu:identifier "Z"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "667.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Time ;
+    qudt:hasUnit unit:SEC ;
+    rdfs:comment "Solar time"^^xsd:string ;
+    brick:hasUnit unit:SEC ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaSolTim_y .
+
+pt:weatherStation_reaWeaSolZen_y a s223:QuantifiableObservableProperty,
+        brick:Sensor ;
+    rdfs:label "Solar zenith angle"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaSolZen_y ;
+    visu:identifier "A"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "487.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Solar zenith angle measurement"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaSolZen_y .
+
+pt:weatherStation_reaWeaTBlaSky_y a s223:QuantifiableObservableProperty,
+        brick:Temperature_Sensor ;
+    rdfs:label "Black-body sky temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaTBlaSky_y ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "307.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Black-body sky temperature measurement"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaTBlaSky_y .
+
+pt:weatherStation_reaWeaTDewPoi_y a s223:QuantifiableObservableProperty,
+        brick:Outside_Air_Dewpoint_Sensor ;
+    rdfs:label "Outdoor dew point temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaTDewPoi_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "300.0"^^xsd:float ;
+    visu:positionY "37.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Dew point temperature measurement"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaTDewPoi_y .
+
+pt:weatherStation_reaWeaTDryBul_y a s223:QuantifiableObservableProperty,
+        brick:Outside_Air_Temperature_Sensor ;
+    rdfs:label "Outdoor dry-bulb temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaTDryBul_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "37.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Outside drybulb temperature measurement"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaTDryBul_y .
+
+pt:weatherStation_reaWeaTWetBul_y a s223:QuantifiableObservableProperty,
+        brick:Outside_Air_Wet_Bulb_Temperature_Sensor ;
+    rdfs:label "Outdoor wet-bulb temperature"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaTWetBul_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "T"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "37.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Wet bulb temperature measurement"^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaTWetBul_y .
+
+pt:weatherStation_reaWeaWinDir_y a s223:QuantifiableObservableProperty,
+        brick:Wind_Direction_Sensor ;
+    rdfs:label "Wind direction"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaWinDir_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "W"^^xsd:string ;
+    visu:positionX "85.0"^^xsd:float ;
+    visu:positionY "217.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:PlaneAngle ;
+    qudt:hasUnit unit:RAD ;
+    rdfs:comment "Wind direction measurement"^^xsd:string ;
+    brick:hasUnit unit:RAD ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaWinDir_y .
+
+pt:weatherStation_reaWeaWinSpe_y a s223:QuantifiableObservableProperty,
+        brick:Wind_Speed_Sensor ;
+    rdfs:label "Wind speed"^^xsd:string ;
+    s223:hasExternalReference _:bacnet_weatherStation_reaWeaWinSpe_y ;
+    s223:ofMedium s223:Fluid-Air ;
+    visu:identifier "W"^^xsd:string ;
+    visu:positionX "515.0"^^xsd:float ;
+    visu:positionY "127.5"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Speed ;
+    qudt:hasUnit unit:M-PER-SEC ;
+    rdfs:comment "Wind speed measurement"^^xsd:string ;
+    brick:hasUnit unit:M-PER-SEC ;
+    ref:hasExternalReference _:bacnet_weatherStation_reaWeaWinSpe_y .
+
+<http://example.org/building#0$uNPWN3Jd9oJb2o3JIc4D> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1NQN1CPg4$SVxP6kiVEef6_to_0$uNPWN3Jd9oJb2o3JIc4D> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEY ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0ED08dtp183iNUQZYbCfst a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3H4MqvP$xBBySjxhosu$Kc_to_0ED08dtp183iNUQZYbCfst> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEd ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+bldg:0I8fiX91OsBIHEcWRHypoR a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:2ZBXaoV3u0p_r80iSa1Jq8_to_0I8fiX91OsBIHEcWRHypoR ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwdP ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:0MHCqob7bEi9ZGcMSMKQdB a s223:TwoWayValve ;
+    rdfs:label "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7436192"^^xsd:string ;
+    s223:actuatedByProperty pt:conHeaLiv_oveActHea_u,
+        pt:conHeaLiv_oveTSetHea_u ;
+    s223:hasConnectionPoint bldg:3wsUs41AIPJQi3omVXgeu4,
+        bldg:3yvjNXa3InMsh6H1w2vvvE ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAhs ;
+    s223:hasProperty pt:conHeaLiv_oveActHea_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "525.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "0MHCqob7bEi9ZGcMSMKQdB"^^xsd:string ;
+            ref:ifcName "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7436192"^^xsd:string ] .
+
+bldg:0S6eTbR6MomtCLmsKbbCsH a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#0S6eTbR6MomtCLmsKbbCsH_to_0SQc$sVRCzzDKRZvMoykA5> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEq_junction ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0UqT0ASLXTfnxQX2ZsLn54 a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:0ExH95RH7C5S2qR8tYLkgE_to_0UqT0ASLXTfnxQX2ZsLn54 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uwz9 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:0W1LNZpN_2HVTCbBBDKCi7 a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:0W1LNZpN_2HVTCbBBDKCi7_to_14KBWj0jZ77eHOHdTKewMX ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eaz ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#0X6j1tFfwWCloz$q$GbN49> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2geNnwQfFhc7493YoWErTJ_to_0X6j1tFfwWCloz$q$GbN49> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uwwg ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#0d4wR5HC$SYA8_k6q1oTSi> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#0hGeb1Tzv1lCCzK93Bmx$7_to_0d4wR5HC$SYA8_k6q1oTSi> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eau ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:18EPT9AMbFXhxSj9yLWGvH a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:2Nkf4rAmaQraKvvVghMIHJ_to_18EPT9AMbFXhxSj9yLWGvH ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUDt4 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1HLR739WBu4OT1TnH0ysk8 a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:1HLR739WBu4OT1TnH0ysk8_to_1XtbjvzRjhVOIe5bXxlmFo ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwdP ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1KpPS_awcWOAdSU5RIkCU1 a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:1ZYMhp9BCJbA317WgBXl7R_to_1KpPS_awcWOAdSU5RIkCU1 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEd ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#1bIeBXXsCoTFX0PTjyJC$p> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#170lhkTkZeVdty6Ni1bXL5_to_1bIeBXXsCoTFX0PTjyJC$p> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eOw ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1df0dJmDg1JIQEAr_2z824 a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1df0dJmDg1JIQEAr_2z824_to_3kHhi3v$Pq0Sn0__zyJC7a> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwZ6 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:1dlcPycggwuuYJeVG2c3sp a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:1vZbSUOO4IQcjFSI3fgyBO_to_1dlcPycggwuuYJeVG2c3sp ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uw_i ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:1eZqfjwL3knjcHDRI6ixOL a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:3yvjNXa3InMsh6H1w2vvvE_to_1eZqfjwL3knjcHDRI6ixOL ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwZ6 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://example.org/building#1jNZM47LOhIhEd1YUAmYY$> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1jNZM47LOhIhEd1YUAmYY$_to_3ckivgHQe16lIJ9uAL7VPi> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEh_junction ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:1mAER6Rvv1aQ_nCu68UwXd a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441069"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#3kHhi3v$Pq0Sn0__zyJC7a>,
+        <http://example.org/building#3p6YxxtYucCtU$pmpdj23q>,
+        <http://example.org/building#3uE2LXqpDF$XCG0SWn9waA> ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1340.0"^^xsd:float ;
+    visu:positionY "65.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwXd"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441069"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68UwXk a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441060"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#1FbeC$HcnYBfuglZuBOwmb>,
+        <http://example.org/building#2SSjGw$tbTSgo6vtRx1Laq>,
+        bldg:3ItawDQXXkG_RgD3luXHtf ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1590.0"^^xsd:float ;
+    visu:positionY "90.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwXk"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441060"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68UwZ6 a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7440908"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#0SQc$sVRCzzDKRZvMoykA5>,
+        bldg:1df0dJmDg1JIQEAr_2z824,
+        bldg:1eZqfjwL3knjcHDRI6ixOL ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "440.0"^^xsd:float ;
+    visu:positionY "65.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwZ6"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7440908"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68UwZ9 a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7440899"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2Nkf4rAmaQraKvvVghMIHJ,
+        bldg:3TAvyO06uGG1xe_2uAVb6X,
+        bldg:3nm5s86hcJgcdHPui1xzno ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "790.0"^^xsd:float ;
+    visu:positionY "90.0"^^xsd:float ;
+    visu:rotation 180.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwZ9"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7440899"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68Uw_i a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441766"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#0hGeb1Tzv1lCCzK93Bmx$7>,
+        bldg:1dlcPycggwuuYJeVG2c3sp,
+        bldg:3N_wiwPaSVfqX6q_pK2tuG ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1840.0"^^xsd:float ;
+    visu:positionY "1390.0"^^xsd:float ;
+    visu:rotation 270.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68Uw_i"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441766"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68UwdM a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441180"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2geNnwQfFhc7493YoWErTJ,
+        bldg:3hJ_vr_zNFK0XHxQrtGS3t,
+        <http://example.org/building#3yLJ08FvTw_bk_$0BJdoLw> ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2140.0"^^xsd:float ;
+    visu:positionY "90.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwdM"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441180"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68UwdP a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441171"^^xsd:string ;
+    s223:hasConnectionPoint bldg:0I8fiX91OsBIHEcWRHypoR,
+        bldg:0puksKBwIQPGGnaumZgdBj,
+        bldg:1HLR739WBu4OT1TnH0ysk8 ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1815.0"^^xsd:float ;
+    visu:positionY "65.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwdP"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441171"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68UwwZ a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441513"^^xsd:string ;
+    s223:hasConnectionPoint bldg:1XtbjvzRjhVOIe5bXxlmFo,
+        bldg:1rq9NJ2K0cttsvq0_zC3Bo,
+        <http://example.org/building#2cy48M92j2ObaofpvcW$ki> ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2290.0"^^xsd:float ;
+    visu:positionY "665.0"^^xsd:float ;
+    visu:rotation 90.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68UwwZ"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441513"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68Uwwg a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441504"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#0X6j1tFfwWCloz$q$GbN49>,
+        bldg:170lhkTkZeVdty6Ni1bXL5,
+        bldg:1vZbSUOO4IQcjFSI3fgyBO ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2265.0"^^xsd:float ;
+    visu:positionY "815.0"^^xsd:float ;
+    visu:rotation 90.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68Uwwg"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441504"^^xsd:string ] .
+
+bldg:1mAER6Rvv1aQ_nCu68Uwz9 a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7441795"^^xsd:string ;
+    s223:hasConnectionPoint bldg:0UqT0ASLXTfnxQX2ZsLn54,
+        bldg:0hDbNsV6cX8J17EyjFfbXk,
+        <http://example.org/building#2R9t$riQhRbq0hhLq6kP1A> ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2140.0"^^xsd:float ;
+    visu:positionY "1415.0"^^xsd:float ;
+    visu:rotation 180.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "1mAER6Rvv1aQ_nCu68Uwz9"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7441795"^^xsd:string ] .
+
+bldg:1rq9NJ2K0cttsvq0_zC3Bo a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:1rq9NJ2K0cttsvq0_zC3Bo_to_0Fe5xjVGaHpNXjZrx0n6EC ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwwZ ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:27ReeX7gNIQARj3ptlOVYi a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:3ItawDQXXkG_RgD3luXHtf_to_27ReeX7gNIQARj3ptlOVYi ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eSx ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEd a s223:Junction ;
+    rdfs:label "T-Stück Kupfer:Standard:7460692"^^xsd:string ;
+    s223:hasConnectionPoint bldg:0ED08dtp183iNUQZYbCfst,
+        bldg:1KpPS_awcWOAdSU5RIkCU1,
+        bldg:3ckivgHQe16lIJ9uAL7VPi ;
+    s223:hasMedium s223:Water-HotWater ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "190.0"^^xsd:float ;
+    visu:positionY "965.0"^^xsd:float ;
+    visu:rotation 270.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2ASIa5HlTAk9fOMyR7uyEd"^^xsd:string ;
+            ref:ifcName "T-Stück Kupfer:Standard:7460692"^^xsd:string ] .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEh_junction a s223:Junction ;
+    rdfs:label "TemperatureSensorPipe:2138 - DN32 - G1\"1/4 - MF (213 0019):7460696 (junction)"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#1jNZM47LOhIhEd1YUAmYY$>,
+        bldg:1lmdjRrMELREZiMmQLO0R_ ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasProperty bldg:2ASIa5HlTAk9fOMyR7uyEh_value ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "190.0"^^xsd:float ;
+    visu:positionY "90.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEq_junction a s223:Junction ;
+    rdfs:label "TemperatureSensorPipe:2138 - DN32 - G1\"1/4 - MF (213 0019):7460679 (junction)"^^xsd:string ;
+    s223:hasConnectionPoint bldg:0S6eTbR6MomtCLmsKbbCsH,
+        <http://example.org/building#1NQN1CPg4$SVxP6kiVEef6> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:hasProperty pt:oveTSetSup_u,
+        pt:reaTSup_y ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "90.0"^^xsd:float ;
+    visu:positionY "65.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+<http://example.org/building#2IeOJWx73xcvU$_noyYI$i> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2IeOJWx73xcvU$_noyYI$i_to_2YGysx1yAKDAee_sKy7h$a> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eZB ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2NC1M73MFkQ9lCct6J0HQf a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:2NC1M73MFkQ9lCct6J0HQf_to_2cIVqqcmZCDiLkt9ECoz4y ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2ASIa5HlTAk9fOMyR7uyEz ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2R9t$riQhRbq0hhLq6kP1A> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2NgwSBD$CSBXtKuOq_KeDk_to_2R9t$riQhRbq0hhLq6kP1A> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68Uwz9 ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAhs_HVAC_air_2SARi53299hgaBWHAMUDt4 a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2SARi53299hgaBWHAMUDt4_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUAhs_HVAC ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi2_HVAC_air_2Yu6jnxnnCA8JRcY912eZ6 a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eZ6_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUAi2_HVAC ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi4_HVAC_air_2Yu6jnxnnCA8JRcY912eOw a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eOw_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUAi4_HVAC ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi7_HVAC_air_2Yu6jnxnnCA8JRcY912eau a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eau_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUAi7_HVAC ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi8_HVAC_air_2Yu6jnxnnCA8JRcY912eSx a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eSx_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUAi8_HVAC ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "0.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAiB_HVAC a s223:DomainSpace ;
+    rdfs:label "2 Gar HVAC"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:infGar_reaCO2RooAir_y,
+        pt:reaTGar_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "375.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAiD_HVAC_air_2Yu6jnxnnCA8JRcY912eQW a s223:BidirectionalConnectionPoint ;
+    s223:connectsThrough bldg:2Yu6jnxnnCA8JRcY912eQW_air_to_space ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUAiD_HVAC ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2SSjGw$tbTSgo6vtRx1Laq> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3TAvyO06uGG1xe_2uAVb6X_to_2SSjGw$tbTSgo6vtRx1Laq> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwXk ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#2VDcQX3DubYhF$12$lNmAm> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2VDcQX3DubYhF$12$lNmAm_to_14nZI7nXnQhsrEpO4aTa$u> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2SARi53299hgaBWHAMUMGE ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:2Yu6jnxnnCA8JRcY912eQb a s223:TwoWayValve ;
+    rdfs:label "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440182"^^xsd:string ;
+    s223:actuatedByProperty pt:conHeaRo2_oveActHea_u,
+        pt:conHeaRo2_oveTSetHea_u ;
+    s223:hasConnectionPoint bldg:2ZBXaoV3u0p_r80iSa1Jq8,
+        bldg:3edCUIl28jyoDMq_YaXDnU ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiD ;
+    s223:hasProperty pt:conHeaRo2_oveActHea_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1875.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eQb"^^xsd:string ;
+            ref:ifcName "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440182"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eSu a s223:TwoWayValve ;
+    rdfs:label "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440043"^^xsd:string ;
+    s223:actuatedByProperty pt:conHeaRo1_oveActHea_u,
+        pt:conHeaRo1_oveTSetHea_u ;
+    s223:hasConnectionPoint bldg:2ze_ZDshW42_CCtALTlt6z,
+        bldg:357_pjI81wyNaFGNgbgnpD ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi8 ;
+    s223:hasProperty pt:conHeaRo1_oveActHea_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1400.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eSu"^^xsd:string ;
+            ref:ifcName "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440043"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eZB a s223:TwoWayValve ;
+    rdfs:label "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440728"^^xsd:string ;
+    s223:actuatedByProperty pt:conHeaRo3_oveActHea_u,
+        pt:conHeaRo3_oveTSetHea_u ;
+    s223:hasConnectionPoint <http://example.org/building#2IeOJWx73xcvU$_noyYI$i>,
+        <http://example.org/building#2NgwSBD$CSBXtKuOq_KeDk> ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi2 ;
+    s223:hasProperty pt:conHeaRo3_oveActHea_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2050.0"^^xsd:float ;
+    visu:positionY "1225.0"^^xsd:float ;
+    visu:rotation 180.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eZB"^^xsd:string ;
+            ref:ifcName "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440728"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eaz a s223:TwoWayValve ;
+    rdfs:label "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440558"^^xsd:string ;
+    s223:actuatedByProperty pt:conHeaBth_oveActHea_u,
+        pt:conHeaBth_oveTSetHea_u ;
+    s223:hasConnectionPoint bldg:0ExH95RH7C5S2qR8tYLkgE,
+        bldg:0W1LNZpN_2HVTCbBBDKCi7 ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi7 ;
+    s223:hasProperty pt:conHeaBth_oveActHea_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1500.0"^^xsd:float ;
+    visu:positionY "1225.0"^^xsd:float ;
+    visu:rotation 180.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eaz"^^xsd:string ;
+            ref:ifcName "HC_Valve_Radiator_MEPcontent_Oventrop_AV 9_Straight Pattern:DN 10:7440558"^^xsd:string ] .
+
+<http://example.org/building#2cy48M92j2ObaofpvcW$ki> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2cy48M92j2ObaofpvcW$ki_to_0hDbNsV6cX8J17EyjFfbXk> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwwZ ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:357_pjI81wyNaFGNgbgnpD a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:357_pjI81wyNaFGNgbgnpD_to_00WVRZWdHevjXFBuaVfGVw ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eSu ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3edCUIl28jyoDMq_YaXDnU a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:3edCUIl28jyoDMq_YaXDnU_to_0AtjhU7ykSjUPa9pP5FUHI ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eQb ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3hJ_vr_zNFK0XHxQrtGS3t a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#1FbeC$HcnYBfuglZuBOwmb_to_3hJ_vr_zNFK0XHxQrtGS3t> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwdM ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3irdwNw35d5Z_fEZ5sNO32 a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3yLJ08FvTw_bk_$0BJdoLw_to_3irdwNw35d5Z_fEZ5sNO32> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eQW ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3nm5s86hcJgcdHPui1xzno a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:1lmdjRrMELREZiMmQLO0R__to_3nm5s86hcJgcdHPui1xzno ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwZ9 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+<http://example.org/building#3p6YxxtYucCtU$pmpdj23q> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#2ze_ZDshW42_CCtALTlt6z_to_3p6YxxtYucCtU$pmpdj23q> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwXd ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+<http://example.org/building#3uE2LXqpDF$XCG0SWn9waA> a s223:OutletConnectionPoint ;
+    s223:connectsThrough <http://example.org/building#3uE2LXqpDF$XCG0SWn9waA_to_0puksKBwIQPGGnaumZgdBj> ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:1mAER6Rvv1aQ_nCu68UwXd ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:3wsUs41AIPJQi3omVXgeu4 a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:3wsUs41AIPJQi3omVXgeu4_to_07f_t1gRVa0KM4HyOx2Rq4 ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:0MHCqob7bEi9ZGcMSMKQdB ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:3xXMHv5nXqoybUguXnqxHj a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:3N_wiwPaSVfqX6q_pK2tuG_to_3xXMHv5nXqoybUguXnqxHj ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:2Yu6jnxnnCA8JRcY912eZ6 ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:domain_Ati a s223:DomainSpace ;
+    rdfs:label "Attic HVAC"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:infAti_reaCO2RooAir_y,
+        pt:reaTAti_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2375.0"^^xsd:float ;
+    visu:positionY "1100.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:space_Ati a s223:PhysicalSpace ;
+    rdfs:label "Attic"^^xsd:string ;
+    s223:encloses bldg:domain_Ati ;
+    visu:height "400.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2300.0"^^xsd:float ;
+    visu:positionY "975.0"^^xsd:float ;
+    visu:width "450.0"^^xsd:float ;
+    rdfs:comment "Unconditioned attic; not in the IFC model (added from BOPTEST)."^^xsd:string .
+
+pt:oveTSetPumBoi_u a s223:QuantifiableActuatableProperty,
+        brick:Min_Air_Temperature_Setpoint ;
+    rdfs:label "Boiler/pump zone air setpoint"^^xsd:string ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    s223:hasExternalReference _:bacnet_oveTSetPumBoi_u ;
+    visu:identifier "S"^^xsd:string ;
+    visu:positionX "62.0"^^xsd:float ;
+    visu:positionY "65.0"^^xsd:float ;
+    qudt:hasQuantityKind qudtqk:Temperature ;
+    qudt:hasUnit unit:K ;
+    rdfs:comment "Heating zone. Heating setpoint of the reference room (living room) for boiler and pump control."^^xsd:string ;
+    brick:hasUnit unit:K ;
+    ref:hasExternalReference _:bacnet_oveTSetPumBoi_u .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEY a s223:Pump ;
+    rdfs:label "Pumpe allgemein - Gewinde:DN25:7460689"^^xsd:string ;
+    s223:actuatedByProperty pt:oveEmiPum_u,
+        pt:oveTSetPumBoi_u ;
+    s223:hasConnectionPoint <http://example.org/building#0$uNPWN3Jd9oJb2o3JIc4D>,
+        bldg:2cIVqqcmZCDiLkt9ECoz4y ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:hasProperty pt:boi_reaPpum_y,
+        pt:oveEmiPum_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "750.0"^^xsd:float ;
+    visu:rotation 270.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2ASIa5HlTAk9fOMyR7uyEY"^^xsd:string ;
+            ref:ifcName "Pumpe allgemein - Gewinde:DN25:7460689"^^xsd:string ] .
+
+bldg:2ASIa5HlTAk9fOMyR7uyEz a s223:ThreeWayValve ;
+    rdfs:label "Three Way Valve Generic:3/4\" Motorised three-way ball valve 230V “L” drilling:7460686"^^xsd:string ;
+    s223:actuatedByProperty pt:oveMixValSup_u,
+        pt:oveTSetSup_u ;
+    s223:hasConnectionPoint <http://example.org/building#14nZI7nXnQhsrEpO4aTa$u>,
+        bldg:2NC1M73MFkQ9lCct6J0HQf,
+        <http://example.org/building#3H4MqvP$xBBySjxhosu$Kc> ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:hasProperty pt:oveMixValSup_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "75.0"^^xsd:float ;
+    visu:positionY "950.0"^^xsd:float ;
+    visu:rotation 270.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2ASIa5HlTAk9fOMyR7uyEz"^^xsd:string ;
+            ref:ifcName "Three Way Valve Generic:3/4\" Motorised three-way ball valve 230V “L” drilling:7460686"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAhs_HVAC a s223:DomainSpace ;
+    rdfs:label "1 Liv HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2SARi53299hgaBWHAMUAhs_HVAC_air_2SARi53299hgaBWHAMUDt4 ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:conCooLiv_oveCoo_u,
+        pt:conCooLiv_oveTSetCoo_u,
+        pt:conCooLiv_reaPCoo_y,
+        pt:conHeaLiv_oveTSetHea_u,
+        pt:conHeaLiv_reaTZon_y,
+        pt:extLiv_reaCO2RooAir_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "600.0"^^xsd:float ;
+    visu:positionY "350.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi2_HVAC a s223:DomainSpace ;
+    rdfs:label "5 Ro3 HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2SARi53299hgaBWHAMUAi2_HVAC_air_2Yu6jnxnnCA8JRcY912eZ6 ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:conCooRo3_oveCoo_u,
+        pt:conCooRo3_oveTSetCoo_u,
+        pt:conCooRo3_reaPCoo_y,
+        pt:conHeaRo3_oveTSetHea_u,
+        pt:conHeaRo3_reaTZon_y,
+        pt:infRo3_reaCO2RooAir_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1875.0"^^xsd:float ;
+    visu:positionY "1025.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi4_HVAC a s223:DomainSpace ;
+    rdfs:label "7 Hall HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2SARi53299hgaBWHAMUAi4_HVAC_air_2Yu6jnxnnCA8JRcY912eOw ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:conCooHal_oveCoo_u,
+        pt:conCooHal_oveTSetCoo_u,
+        pt:conCooHal_reaPCoo_y,
+        pt:infHal_reaCO2RooAir_y,
+        pt:reaTHal_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1725.0"^^xsd:float ;
+    visu:positionY "700.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi7_HVAC a s223:DomainSpace ;
+    rdfs:label "6 Bth HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2SARi53299hgaBWHAMUAi7_HVAC_air_2Yu6jnxnnCA8JRcY912eau ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:conCooBth_oveCoo_u,
+        pt:conCooBth_oveTSetCoo_u,
+        pt:conCooBth_reaPCoo_y,
+        pt:conHeaBth_oveTSetHea_u,
+        pt:conHeaBth_reaTZon_y,
+        pt:extBth_reaCO2RooAir_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1450.0"^^xsd:float ;
+    visu:positionY "1025.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi8_HVAC a s223:DomainSpace ;
+    rdfs:label "3 Ro1 HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2SARi53299hgaBWHAMUAi8_HVAC_air_2Yu6jnxnnCA8JRcY912eSx ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:conCooRo1_oveCoo_u,
+        pt:conCooRo1_oveTSetCoo_u,
+        pt:conCooRo1_reaPCoo_y,
+        pt:conHeaRo1_oveTSetHea_u,
+        pt:conHeaRo1_reaTZon_y,
+        pt:infRo1_reaCO2RooAir_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1450.0"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAiD_HVAC a s223:DomainSpace ;
+    rdfs:label "4 Ro2 HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:2SARi53299hgaBWHAMUAiD_HVAC_air_2Yu6jnxnnCA8JRcY912eQW ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:conCooRo2_oveCoo_u,
+        pt:conCooRo2_oveTSetCoo_u,
+        pt:conCooRo2_reaPCoo_y,
+        pt:conHeaRo2_oveTSetHea_u,
+        pt:conHeaRo2_reaTZon_y,
+        pt:infRo2_reaCO2RooAir_y ;
+    visu:height "100.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1925.0"^^xsd:float ;
+    visu:positionY "375.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "150.0"^^xsd:float .
+
+bldg:2SARi53299hgaBWHAMUAi4 a s223:PhysicalSpace ;
+    rdfs:label "7 Hall"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAi4_HVAC ;
+    visu:height "300.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1250.0"^^xsd:float ;
+    visu:positionY "600.0"^^xsd:float ;
+    visu:width "975.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAi4"^^xsd:string ;
+            ref:ifcName "7"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUDt4 a s223:Radiator ;
+    rdfs:label "Radiator Generic:Radiator Generic:7423951"^^xsd:string ;
+    s223:hasConnectionPoint bldg:07f_t1gRVa0KM4HyOx2Rq4,
+        bldg:18EPT9AMbFXhxSj9yLWGvH,
+        bldg:2SARi53299hgaBWHAMUDt4_air ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAhs ;
+    s223:hasProperty pt:reaHeaLiv_y ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "650.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUDt4"^^xsd:string ;
+            ref:ifcName "Radiator Generic:Radiator Generic:7423951"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eOw a s223:Radiator ;
+    rdfs:label "Radiator Generic:Radiator Generic:7440297"^^xsd:string ;
+    s223:hasConnectionPoint bldg:0Fe5xjVGaHpNXjZrx0n6EC,
+        <http://example.org/building#1bIeBXXsCoTFX0PTjyJC$p>,
+        bldg:2Yu6jnxnnCA8JRcY912eOw_air ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi4 ;
+    s223:hasProperty pt:reaHeaHal_y ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2075.0"^^xsd:float ;
+    visu:positionY "725.0"^^xsd:float ;
+    visu:rotation 90.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eOw"^^xsd:string ;
+            ref:ifcName "Radiator Generic:Radiator Generic:7440297"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eQW a s223:Radiator ;
+    rdfs:label "Radiator Generic:Radiator Generic:7440179"^^xsd:string ;
+    s223:hasConnectionPoint bldg:0AtjhU7ykSjUPa9pP5FUHI,
+        bldg:2Yu6jnxnnCA8JRcY912eQW_air,
+        bldg:3irdwNw35d5Z_fEZ5sNO32 ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiD ;
+    s223:hasProperty pt:reaHeaRo2_y ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2025.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eQW"^^xsd:string ;
+            ref:ifcName "Radiator Generic:Radiator Generic:7440179"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eSx a s223:Radiator ;
+    rdfs:label "Radiator Generic:Radiator Generic:7440040"^^xsd:string ;
+    s223:hasConnectionPoint bldg:00WVRZWdHevjXFBuaVfGVw,
+        bldg:27ReeX7gNIQARj3ptlOVYi,
+        bldg:2Yu6jnxnnCA8JRcY912eSx_air ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi8 ;
+    s223:hasProperty pt:reaHeaRo1_y ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1500.0"^^xsd:float ;
+    visu:positionY "200.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eSx"^^xsd:string ;
+            ref:ifcName "Radiator Generic:Radiator Generic:7440040"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eZ6 a s223:Radiator ;
+    rdfs:label "Radiator Generic:Radiator Generic:7440725"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#2YGysx1yAKDAee_sKy7h$a>,
+        bldg:2Yu6jnxnnCA8JRcY912eZ6_air,
+        bldg:3xXMHv5nXqoybUguXnqxHj ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi2 ;
+    s223:hasProperty pt:reaHeaRo3_y ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1925.0"^^xsd:float ;
+    visu:positionY "1225.0"^^xsd:float ;
+    visu:rotation 180.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eZ6"^^xsd:string ;
+            ref:ifcName "Radiator Generic:Radiator Generic:7440725"^^xsd:string ] .
+
+bldg:2Yu6jnxnnCA8JRcY912eau a s223:Radiator ;
+    rdfs:label "Radiator Generic:Radiator Generic:7440555"^^xsd:string ;
+    s223:hasConnectionPoint <http://example.org/building#0d4wR5HC$SYA8_k6q1oTSi>,
+        bldg:14KBWj0jZ77eHOHdTKewMX,
+        bldg:2Yu6jnxnnCA8JRcY912eau_air ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAi7 ;
+    s223:hasProperty pt:reaHeaBth_y ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1350.0"^^xsd:float ;
+    visu:positionY "1225.0"^^xsd:float ;
+    visu:rotation 180.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2Yu6jnxnnCA8JRcY912eau"^^xsd:string ;
+            ref:ifcName "Radiator Generic:Radiator Generic:7440555"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAhs a s223:PhysicalSpace ;
+    rdfs:label "1 Liv"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAhs_HVAC ;
+    visu:height "1250.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:outline "0.487179 1 1 1 1 0 0 0 0 0.36 0.487179 0.36" ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "975.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAhs"^^xsd:string ;
+            ref:ifcName "1"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAi2 a s223:PhysicalSpace ;
+    rdfs:label "5 Ro3"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAi2_HVAC ;
+    visu:height "425.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1750.0"^^xsd:float ;
+    visu:positionY "950.0"^^xsd:float ;
+    visu:width "475.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAi2"^^xsd:string ;
+            ref:ifcName "5"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAi7 a s223:PhysicalSpace ;
+    rdfs:label "6 Bth"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAi7_HVAC ;
+    visu:height "425.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1250.0"^^xsd:float ;
+    visu:positionY "950.0"^^xsd:float ;
+    visu:width "475.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAi7"^^xsd:string ;
+            ref:ifcName "6"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAi8 a s223:PhysicalSpace ;
+    rdfs:label "3 Ro1"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAi8_HVAC ;
+    visu:height "425.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1250.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "475.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAi8"^^xsd:string ;
+            ref:ifcName "3"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAiD a s223:PhysicalSpace ;
+    rdfs:label "4 Ro2"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAiD_HVAC ;
+    visu:height "425.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "1750.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "475.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAiD"^^xsd:string ;
+            ref:ifcName "4"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUMGE a s223:Boiler ;
+    rdfs:label "Boiler Generic:12 kW - Natural Gas:7405061"^^xsd:string ;
+    s223:actuatedByProperty pt:boi_oveBoi_u,
+        pt:oveTSetPumBoi_u ;
+    s223:hasConnectionPoint bldg:1ZYMhp9BCJbA317WgBXl7R,
+        bldg:1eLDHVYX2AjNs8kndzwbbs,
+        <http://example.org/building#2VDcQX3DubYhF$12$lNmAm>,
+        <http://example.org/building#2xjEO$8Hrmblwf2FylV6yC> ;
+    s223:hasPhysicalLocation bldg:2SARi53299hgaBWHAMUAiB ;
+    s223:hasProperty pt:boi_oveBoi_u,
+        pt:boi_reaGasBoi_y,
+        pt:oveTSetPumBoi_u ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "275.0"^^xsd:float ;
+    visu:positionY "910.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUMGE"^^xsd:string ;
+            ref:ifcName "Boiler Generic:12 kW - Natural Gas:7405061"^^xsd:string ] .
+
+bldg:2SARi53299hgaBWHAMUAiB a s223:PhysicalSpace ;
+    rdfs:label "2 Gar"^^xsd:string ;
+    s223:encloses bldg:2SARi53299hgaBWHAMUAiB_HVAC ;
+    visu:height "775.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "225.0"^^xsd:float ;
+    visu:positionY "600.0"^^xsd:float ;
+    visu:width "450.0"^^xsd:float ;
+    ref:hasExternalReference [ a ref:IFCReference ;
+            ref:hasIfcProjectReference <urn:ifc:project:0nMx3clirD086SHO4z_v3M> ;
+            ref:ifcGlobalID "2SARi53299hgaBWHAMUAiB"^^xsd:string ;
+            ref:ifcName "2"^^xsd:string ] .
+
+bldg:space_Out a s223:OutdoorPhysicalSpace ;
+    rdfs:label "Outdoor"^^xsd:string ;
+    s223:encloses bldg:domain_Out ;
+    visu:height "825.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2300.0"^^xsd:float ;
+    visu:positionY "125.0"^^xsd:float ;
+    visu:width "700.0"^^xsd:float ;
+    rdfs:comment "Outdoor environment; not in the IFC model (added from BOPTEST)."^^xsd:string .
+
+bldg:domain_Out a s223:DomainSpace ;
+    rdfs:label "Outdoor air"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasProperty pt:weatherStation_reaWeaCeiHei_y,
+        pt:weatherStation_reaWeaCloTim_y,
+        pt:weatherStation_reaWeaHDifHor_y,
+        pt:weatherStation_reaWeaHDirNor_y,
+        pt:weatherStation_reaWeaHGloHor_y,
+        pt:weatherStation_reaWeaHHorIR_y,
+        pt:weatherStation_reaWeaLat_y,
+        pt:weatherStation_reaWeaLon_y,
+        pt:weatherStation_reaWeaNOpa_y,
+        pt:weatherStation_reaWeaNTot_y,
+        pt:weatherStation_reaWeaPAtm_y,
+        pt:weatherStation_reaWeaRelHum_y,
+        pt:weatherStation_reaWeaSolAlt_y,
+        pt:weatherStation_reaWeaSolDec_y,
+        pt:weatherStation_reaWeaSolHouAng_y,
+        pt:weatherStation_reaWeaSolTim_y,
+        pt:weatherStation_reaWeaSolZen_y,
+        pt:weatherStation_reaWeaTBlaSky_y,
+        pt:weatherStation_reaWeaTDewPoi_y,
+        pt:weatherStation_reaWeaTDryBul_y,
+        pt:weatherStation_reaWeaTWetBul_y,
+        pt:weatherStation_reaWeaWinDir_y,
+        pt:weatherStation_reaWeaWinSpe_y ;
+    visu:height "750.0"^^xsd:float ;
+    visu:onPage visu:page_ExhjRQWK ;
+    visu:positionX "2325.0"^^xsd:float ;
+    visu:positionY "175.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "650.0"^^xsd:float ;
+    rdfs:comment "Outdoor air; carries the BOPTEST weather station data (weatherStation_*)."^^xsd:string .
+
+<urn:ifc:project:0nMx3clirD086SHO4z_v3M> a ref:ifcProject ;
+    ref:ifcFileLocation "boptest_multizone.ifc"^^xsd:string ;
+    ref:ifcProjectID "0nMx3clirD086SHO4z_v3M"^^xsd:string .
+
+visu:page_ExhjRQWK visu:mainPage true ;
+    visu:order 0 ;
+    visu:pageLabel "Ground Floor" .
+
+_:bacnet_boi_oveBoi_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,59"^^xsd:string ;
+    bacnet:object-name "boi_oveBoi_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_boi_reaGasBoi_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,3"^^xsd:string ;
+    bacnet:object-name "boi_reaGasBoi_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_boi_reaPpum_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,4"^^xsd:string ;
+    bacnet:object-name "boi_reaPpum_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooBth_oveCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,60"^^xsd:string ;
+    bacnet:object-name "conCooBth_oveCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooBth_oveTSetCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,61"^^xsd:string ;
+    bacnet:object-name "conCooBth_oveTSetCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooBth_reaPCoo_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,5"^^xsd:string ;
+    bacnet:object-name "conCooBth_reaPCoo_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooHal_oveCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,62"^^xsd:string ;
+    bacnet:object-name "conCooHal_oveCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooHal_oveTSetCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,63"^^xsd:string ;
+    bacnet:object-name "conCooHal_oveTSetCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooHal_reaPCoo_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,6"^^xsd:string ;
+    bacnet:object-name "conCooHal_reaPCoo_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooLiv_oveCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,64"^^xsd:string ;
+    bacnet:object-name "conCooLiv_oveCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooLiv_oveTSetCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,65"^^xsd:string ;
+    bacnet:object-name "conCooLiv_oveTSetCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooLiv_reaPCoo_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,7"^^xsd:string ;
+    bacnet:object-name "conCooLiv_reaPCoo_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo1_oveCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,66"^^xsd:string ;
+    bacnet:object-name "conCooRo1_oveCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo1_oveTSetCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,67"^^xsd:string ;
+    bacnet:object-name "conCooRo1_oveTSetCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo1_reaPCoo_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,8"^^xsd:string ;
+    bacnet:object-name "conCooRo1_reaPCoo_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo2_oveCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,68"^^xsd:string ;
+    bacnet:object-name "conCooRo2_oveCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo2_oveTSetCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,69"^^xsd:string ;
+    bacnet:object-name "conCooRo2_oveTSetCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo2_reaPCoo_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,9"^^xsd:string ;
+    bacnet:object-name "conCooRo2_reaPCoo_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo3_oveCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,70"^^xsd:string ;
+    bacnet:object-name "conCooRo3_oveCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo3_oveTSetCoo_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,71"^^xsd:string ;
+    bacnet:object-name "conCooRo3_oveTSetCoo_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conCooRo3_reaPCoo_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,10"^^xsd:string ;
+    bacnet:object-name "conCooRo3_reaPCoo_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaBth_oveActHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,72"^^xsd:string ;
+    bacnet:object-name "conHeaBth_oveActHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaBth_oveTSetHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,73"^^xsd:string ;
+    bacnet:object-name "conHeaBth_oveTSetHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaBth_reaTZon_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,11"^^xsd:string ;
+    bacnet:object-name "conHeaBth_reaTZon_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaLiv_oveActHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,74"^^xsd:string ;
+    bacnet:object-name "conHeaLiv_oveActHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaLiv_oveTSetHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,75"^^xsd:string ;
+    bacnet:object-name "conHeaLiv_oveTSetHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaLiv_reaTZon_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,12"^^xsd:string ;
+    bacnet:object-name "conHeaLiv_reaTZon_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo1_oveActHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,76"^^xsd:string ;
+    bacnet:object-name "conHeaRo1_oveActHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo1_oveTSetHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,77"^^xsd:string ;
+    bacnet:object-name "conHeaRo1_oveTSetHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo1_reaTZon_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,13"^^xsd:string ;
+    bacnet:object-name "conHeaRo1_reaTZon_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo2_oveActHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,78"^^xsd:string ;
+    bacnet:object-name "conHeaRo2_oveActHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo2_oveTSetHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,79"^^xsd:string ;
+    bacnet:object-name "conHeaRo2_oveTSetHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo2_reaTZon_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,14"^^xsd:string ;
+    bacnet:object-name "conHeaRo2_reaTZon_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo3_oveActHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,80"^^xsd:string ;
+    bacnet:object-name "conHeaRo3_oveActHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo3_oveTSetHea_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,81"^^xsd:string ;
+    bacnet:object-name "conHeaRo3_oveTSetHea_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_conHeaRo3_reaTZon_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,15"^^xsd:string ;
+    bacnet:object-name "conHeaRo3_reaTZon_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_extBth_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,16"^^xsd:string ;
+    bacnet:object-name "extBth_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_extLiv_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,17"^^xsd:string ;
+    bacnet:object-name "extLiv_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_infAti_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,18"^^xsd:string ;
+    bacnet:object-name "infAti_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_infGar_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,19"^^xsd:string ;
+    bacnet:object-name "infGar_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_infHal_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,20"^^xsd:string ;
+    bacnet:object-name "infHal_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_infRo1_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,21"^^xsd:string ;
+    bacnet:object-name "infRo1_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_infRo2_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,22"^^xsd:string ;
+    bacnet:object-name "infRo2_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_infRo3_reaCO2RooAir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,23"^^xsd:string ;
+    bacnet:object-name "infRo3_reaCO2RooAir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_oveEmiPum_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,82"^^xsd:string ;
+    bacnet:object-name "oveEmiPum_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_oveMixValSup_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,83"^^xsd:string ;
+    bacnet:object-name "oveMixValSup_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_oveTSetPumBoi_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,84"^^xsd:string ;
+    bacnet:object-name "oveTSetPumBoi_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_oveTSetSup_u a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-output,85"^^xsd:string ;
+    bacnet:object-name "oveTSetSup_u"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaHeaBth_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,24"^^xsd:string ;
+    bacnet:object-name "reaHeaBth_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaHeaHal_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,25"^^xsd:string ;
+    bacnet:object-name "reaHeaHal_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaHeaLiv_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,26"^^xsd:string ;
+    bacnet:object-name "reaHeaLiv_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaHeaRo1_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,27"^^xsd:string ;
+    bacnet:object-name "reaHeaRo1_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaHeaRo2_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,28"^^xsd:string ;
+    bacnet:object-name "reaHeaRo2_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaHeaRo3_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,29"^^xsd:string ;
+    bacnet:object-name "reaHeaRo3_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaTAti_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,30"^^xsd:string ;
+    bacnet:object-name "reaTAti_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaTGar_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,31"^^xsd:string ;
+    bacnet:object-name "reaTGar_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaTHal_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,32"^^xsd:string ;
+    bacnet:object-name "reaTHal_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_reaTSup_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,35"^^xsd:string ;
+    bacnet:object-name "reaTSup_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaCeiHei_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,36"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaCeiHei_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaCloTim_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,37"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaCloTim_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaHDifHor_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,38"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaHDifHor_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaHDirNor_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,39"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaHDirNor_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaHGloHor_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,40"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaHGloHor_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaHHorIR_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,41"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaHHorIR_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaLat_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,42"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaLat_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaLon_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,43"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaLon_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaNOpa_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,44"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaNOpa_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaNTot_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,45"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaNTot_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaPAtm_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,46"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaPAtm_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaRelHum_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,47"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaRelHum_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaSolAlt_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,48"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaSolAlt_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaSolDec_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,49"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaSolDec_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaSolHouAng_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,50"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaSolHouAng_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaSolTim_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,51"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaSolTim_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaSolZen_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,52"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaSolZen_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaTBlaSky_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,53"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaTBlaSky_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaTDewPoi_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,54"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaTDewPoi_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaTDryBul_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,55"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaTDryBul_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaTWetBul_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,56"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaTWetBul_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaWinDir_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,57"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaWinDir_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+
+_:bacnet_weatherStation_reaWeaWinSpe_y a s223:BACnetExternalReference,
+        ref:BACnetReference ;
+    bacnet:device-identifier "device,599"^^xsd:string ;
+    bacnet:object-identifier "analog-input,58"^^xsd:string ;
+    bacnet:object-name "weatherStation_reaWeaWinSpe_y"^^xsd:string ;
+    bacnet:objectOf pt:boptest-proxy-device .
+

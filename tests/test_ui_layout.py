@@ -1,5 +1,5 @@
 """
-Main window organisation (documentation/UI_LAYOUT_PROPOSAL.md, phase 1): menu order, context menu
+Main window organisation: menu order, context menu
 sections, smart Group (Ctrl+G), shortcuts, status bar and panel layout reset.
 
 Run from the project root:  python -m unittest tests.test_ui_layout -v

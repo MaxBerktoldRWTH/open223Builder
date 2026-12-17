@@ -21,6 +21,8 @@ from PySide6.QtCore import Qt, QPointF, QRectF
 from PySide6.QtGui import QColor, QPen, QBrush, QFont, QPainter, QPainterPath, QPainterPathStroker
 from PySide6.QtWidgets import QGraphicsPathItem, QGraphicsItem, QStyle
 
+from open223Builder.app.scene.items.routing import RouteEditMixin
+
 SHEET_WIDTH = 1400
 SHEET_HEIGHT = 900
 SHEET_BASE_Y = 100000  # far below the main diagram; multiple of the grid size
@@ -234,8 +236,8 @@ def paint_sheet(painter: QPainter, sheets: SheetManager, owner, exposed: QRectF,
     painter.setPen(QColor(120, 120, 120))
     painter.drawText(QRectF(frame.left(), frame.bottom() + 40, frame.width(), 40), Qt.AlignLeft | Qt.TextWordWrap,
                      "Equipment placed here is contained (s223:contains). Drag from an inner connection point "
-                     "to a port on the frame (or back) to map it (s223:mapsTo). Shift+drag a port or "
-                     "connection point to move it.")
+                     "to a port on the frame (or back) to map it (s223:mapsTo); select a mapsTo line and drag "
+                     "a segment handle to re-route it. Shift+drag a port or connection point to move it.")
 
     # ports of the container on the frame
     label_font = QFont()
@@ -274,9 +276,12 @@ def _inward_direction(cp) -> QPointF:
     return QPointF(dx, dy)
 
 
-def maps_to_route(sheets: SheetManager, cp):
-    """(points, flow direction) of the mapsTo line inner cp -> port of its container, or None."""
-    from open223Builder.app.scene.items import _port_direction, orthogonal_route
+def maps_to_geometry(sheets: SheetManager, cp, bends=None):
+    """(Route, flow direction) of the mapsTo line inner cp -> port of its container, or None.
+    Same routing as a connection (routing.compute_route): stubs, then the inner segments of
+    `bends` (route_bends format, scene coordinates; None = automatic)."""
+    from open223Builder.app.scene.items.routing import (
+        Route, _auto_mid, _port_direction, _simplify_polyline, _stub_length, bends_corners)
     from open223Builder.core.namespaces import S223
     target = getattr(cp, 'maps_to', None)
     if target is None or target.scene() is None or cp.scene() is None or not cp.isVisible():
@@ -286,42 +291,89 @@ def maps_to_route(sheets: SheetManager, cp):
     if port is None or sheets.owner_at(start) is not target.connectable:
         return None
     r = PORT_RADIUS
-    points, _, _ = orthogonal_route(start, _port_direction(cp), port, _inward_direction(target),
-                                    cp.connectable.sceneBoundingRect(), QRectF(port.x() - r, port.y() - r, 2 * r, 2 * r))
+    sd, td = _port_direction(cp), _inward_direction(target)
+    stub = _stub_length(start, sd, port, td)
+    a, b = start + sd * stub, port + td * stub
+    if bends is None or not bends[1]:
+        vertical, mid = _auto_mid(a, sd, b, td, cp.connectable.sceneBoundingRect(),
+                                  QRectF(port.x() - r, port.y() - r, 2 * r, 2 * r))
+        bends = (vertical, (mid,))
+    corners = bends_corners(a, b, *bends)
+    route = Route(_simplify_polyline([start] + corners + [port]), corners, bends, (start, a, b, port))
     # inlets: the medium enters through the port and flows to the inner inlet (against the polyline)
     direction = {S223.InletConnectionPoint: -1, S223.OutletConnectionPoint: 1}.get(cp.type_uri, 0)
-    return points, direction
+    return route, direction
 
 
-class MapsToLink(QGraphicsPathItem):
+def maps_to_route(sheets: SheetManager, cp):
+    """(points, flow direction) of the mapsTo line inner cp -> port of its container, or None."""
+    geometry = maps_to_geometry(sheets, cp, getattr(cp, 'maps_to_bends', None))
+    if geometry is None:
+        return None
+    route, direction = geometry
+    return route.points, direction
+
+
+class MapsToLink(RouteEditMixin, QGraphicsPathItem):
     """
     Selectable line for one s223:mapsTo (inner connection point -> port on the container's sheet frame).
 
-    Only a view of `cp.maps_to`: not saved, created and removed by DiagramScene.sync_maps_to_links().
+    Only a view of `cp.maps_to`: created and removed by DiagramScene.sync_maps_to_links().
     Deleting it (Delete key, context menu) clears cp.maps_to with an undoable command.
+    Its route is edited like a pipe/duct (RouteEditMixin: drag a segment handle of the selected
+    line, double click = automatic route); the bends live on the inner point (`cp.maps_to_bends`,
+    saved as visu:mapsToRouteBends), so they survive re-creation of this view item.
     """
+    HANDLE_SIZE = 8
 
     def __init__(self, cp):
         super().__init__()
         self.cp = cp
+        self.routing = "orthogonal"
+        self._route = None
+        self._drag_index = None
+        self._mid_vertical = True
+        self._handle_pos = None
         self.setFlag(QGraphicsItem.ItemIsSelectable)
         self.setZValue(0.5)            # above sheets/background, below connections (1) and symbols
         self.setAcceptHoverEvents(True)
-        self.setToolTip("s223:mapsTo – select and press Delete to remove the mapping")
+        self.setToolTip("s223:mapsTo – drag a segment handle to re-route, double click resets the route, "
+                        "Delete removes the mapping")
 
-    def update_path(self, sheets: 'SheetManager'):
+    @property
+    def route_bends(self):
+        return getattr(self.cp, 'maps_to_bends', None)
+
+    @route_bends.setter
+    def route_bends(self, value):
+        self.cp.maps_to_bends = value
+
+    def _sheets(self, sheets=None):
+        if sheets is not None:
+            return sheets
+        scene = self.scene() or self.cp.scene()
+        return getattr(scene, 'sheets', None)
+
+    def update_path(self, sheets: 'SheetManager' = None, width: float = None):
         from open223Builder.app.scene.items import add_flow_arrow, connection_pen
-        route = maps_to_route(sheets, self.cp)
+        sheets = self._sheets(sheets)
+        geometry = maps_to_geometry(sheets, self.cp, self.route_bends) if sheets is not None else None
         self.prepareGeometryChange()
-        if route is None:
+        if geometry is None:
+            self._route = None
             self.setPath(QPainterPath())
             return False
-        points, direction = route
+        route, direction = geometry
+        self._apply_route(route)
+        points = route.points
         path = QPainterPath(points[0])
         for p in points[1:]:
             path.lineTo(p)
         add_flow_arrow(path, points, direction)
-        self.setPen(connection_pen(self.cp.medium, self.cp._default_connection_type(), self.cp.port_color()))
+        pen = connection_pen(self.cp.medium, self.cp._default_connection_type(), self.cp.port_color())
+        if width is not None:
+            pen.setWidthF(width)
+        self.setPen(pen)
         self.setPath(path)
         return True
 
@@ -331,7 +383,7 @@ class MapsToLink(QGraphicsPathItem):
         return stroker.createStroke(self.path())
 
     def boundingRect(self) -> QRectF:
-        margin = self.pen().widthF() + 6
+        margin = self.pen().widthF() + self.HANDLE_SIZE + 6
         return super().boundingRect().adjusted(-margin, -margin, margin, margin)
 
     def paint(self, painter, option, widget=None):
@@ -341,6 +393,41 @@ class MapsToLink(QGraphicsPathItem):
                                 Qt.RoundCap, Qt.RoundJoin))
             painter.drawPath(self.path())
         super().paint(painter, option, widget)
+        self._paint_handles(painter)
+
+    # --- route editing (same interaction as Connection) ---------------------------------------
+
+    def mousePressEvent(self, event):
+        if self._route_press(event):
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self._route_move(event):
+            event.accept()
+            return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if self._route_release(event):
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        self._route_reset()     # double click resets the route to automatic
+        event.accept()
+
+    def hoverEnterEvent(self, event):
+        self.update_path(width=self.pen().widthF() + 2)
+
+    def hoverMoveEvent(self, event):
+        self._route_cursor(event.scenePos())
+
+    def hoverLeaveEvent(self, event):
+        self.unsetCursor()
+        self.update_path()
 
 
 def paint_maps_to(painter: QPainter, sheets: SheetManager, connection_points):

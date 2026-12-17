@@ -1,5 +1,5 @@
 """
-Diagram pages with proxies (app/scene/pages.py, app/scene/proxies.py, documentation/PAGES_SPEC.md).
+Diagram pages with proxies (app/scene/pages.py, app/scene/proxies.py).
 
 Run from the project root:  python -m unittest discover -s tests -v
 """

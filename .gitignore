@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.whl
+*.egg-info/
+.venv/
+venv/
+.sandbox/
+
+# IDE
+.idea/
+.vscode/
+
+# local backups
+_backup/
+
+# not published: E.ON ERC main building model (IFC tests skip without it)
+tests/data/HG.ifc

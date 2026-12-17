@@ -19,6 +19,9 @@ from functools import lru_cache
 from typing import Dict, List, Optional
 
 from open223Builder.core.namespaces import S223
+import logging
+
+log = logging.getLogger(__name__)
 
 DEFAULT_ONTOLOGY_PATH = data_path("223p.ttl")
 CACHE_DIR = os.path.join(os.path.expanduser("~"), ".open223builder", "cache")
@@ -188,7 +191,7 @@ def load_catalog(ttl_path: str = DEFAULT_ONTOLOGY_PATH) -> ClassCatalog:
         with open(cache, "w", encoding="utf-8") as f:
             json.dump(data, f)
     except OSError as e:
-        print(f"Could not write catalog cache: {e}")
+        log.error(f"Could not write catalog cache: {e}")
     return ClassCatalog(data)
 
 

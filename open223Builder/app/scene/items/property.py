@@ -14,6 +14,9 @@ from PySide6.QtWidgets import QGraphicsItem, QStyle
 from open223Builder.app.scene.commands import MovePropertyAnchorCommand, MovePropertyCommand, S223
 from open223Builder.core.brick import ExternalReference
 from open223Builder.core.namespaces import BLDG, short_uuid
+import logging
+
+log = logging.getLogger(__name__)
 
 
 def leader_pen() -> QPen:
@@ -102,7 +105,12 @@ class Property(QGraphicsItem):
         property.label = prop_data.get('label') or ""
         property.comment = prop_data.get('comment') or ""
         property.aspect = prop_data.get('aspect')
+        property.extra_aspects = list(prop_data.get('extra_aspects') or [])
         property.enumeration_kind = prop_data.get('enumeration_kind')
+        # s223:hasRole is not defined for properties in 223P; roles read from a file are only carried along
+        if prop_data.get('role') or prop_data.get('extra_roles'):
+            property.role = prop_data.get('role')
+            property.extra_roles = list(prop_data.get('extra_roles') or [])
         ref = prop_data.get('external_reference')
         if isinstance(ref, ExternalReference):
             ref = ref.copy()
@@ -134,7 +142,7 @@ class Property(QGraphicsItem):
         super().__init__(parent=parent_item)
 
         if property_type and property_type not in self.allowed_types:
-            print(f"Warning: Property type {property_type} not in allowed list. Defaulting to s223:Property.")
+            log.warning(f"Warning: Property type {property_type} not in allowed list. Defaulting to s223:Property.")
             property_type = S223.Property
 
         self.parent_item = parent_item
@@ -144,7 +152,8 @@ class Property(QGraphicsItem):
         self._comment: str = str()
 
         self._aspect = None
-        # s223:hasEnumerationKind (EnumerableProperty, e.g. s223:Binary-OnOff); load/save only, no widget yet
+        self.extra_aspects: list = []      # further s223:hasAspect values read from a file (kept, not edited)
+        # s223:hasEnumerationKind (EnumerableProperty, e.g. s223:Binary-OnOff); Inspector row 'Enumeration kind'
         self.enumeration_kind: Optional[rdflib.URIRef] = None
         self._external_reference: Optional[ExternalReference] = None
         self._brick_class: Optional[rdflib.URIRef] = None
@@ -189,7 +198,7 @@ class Property(QGraphicsItem):
         if value in self.allowed_types:
             self._property_type = value
         else:
-            print(f"Warning: Invalid property type {value}. Keeping {self._property_type}.")
+            log.warning(f"Warning: Invalid property type {value}. Keeping {self._property_type}.")
 
     @property
     def label(self):
@@ -225,8 +234,8 @@ class Property(QGraphicsItem):
         # plain strings (older files, old dialogs) become a BACnet reference with that object name
         if isinstance(value, str):
             value = ExternalReference(protocol="bacnet", object_name=value) if value.strip() else None
-        if value is not None and value.is_empty():
-            value = None
+        if value is not None and value.is_empty() and not value.node:
+            value = None        # an empty reference node from a file is kept (the link to it would be lost)
         self._external_reference = value
 
     @property
@@ -245,8 +254,7 @@ class Property(QGraphicsItem):
 
     @internal_reference.setter
     def internal_reference(self, value):
-        # only IRIs are valid (223P: sh:class s223:Property); free text from older files is
-        # migrated by load_from_turtle before it gets here
+        # only IRIs are valid (223P: sh:class s223:Property); literals are dropped
         if isinstance(value, rdflib.Literal):
             value = None
         self._internal_reference = rdflib.URIRef(value) if value else None
@@ -285,7 +293,7 @@ class Property(QGraphicsItem):
         if value is None or isinstance(value, rdflib.URIRef):
             self._unit = value
         else:
-            print(f"Warning: Invalid type for unit: {type(value)}. Expected URIRef or None.")
+            log.warning(f"Warning: Invalid type for unit: {type(value)}. Expected URIRef or None.")
 
     @property
     def quantity_kind(self) -> Optional[rdflib.URIRef]:
@@ -296,7 +304,7 @@ class Property(QGraphicsItem):
         if value is None or isinstance(value, rdflib.URIRef):
             self._quantity_kind = value
         else:
-            print(f"Warning: Invalid type for quantity_kind: {type(value)}. Expected URIRef or None.")
+            log.warning(f"Warning: Invalid type for quantity_kind: {type(value)}. Expected URIRef or None.")
 
     def boundingRect(self):
         adjust = (self.hover_size - self.default_size) / 2

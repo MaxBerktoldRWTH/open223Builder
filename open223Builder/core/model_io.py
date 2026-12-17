@@ -53,8 +53,13 @@ def is_extension_class(cls) -> bool:
     if not isinstance(cls, URIRef) or is_ifc_owl(cls):
         return False
     if str(cls).startswith(str(S223)):  # s223 class missing from the bundled 223p.ttl (e.g. s223:DifferentialSensor)
+        # all 223P terms, not only the palette catalog (Equipment/Junction/spaces): types of ports, connections,
+        # properties, systems and zones are written by the builder and must not be passed through
         from open223Builder.core.catalog import load_catalog
-        return str(cls)[len(str(S223)):] not in load_catalog().classes
+        if str(cls)[len(str(S223)):] in load_catalog().classes:
+            return False
+        from open223Builder.core.motif_templates import load_ontology   # parsed once per process (lru_cache)
+        return cls not in load_ontology()
     return not str(cls).startswith((str(S223), str(BRICK), str(REF), str(QUDT), str(RDFS), str(RDF),
                                     "http://www.w3.org/2002/07/owl#"))
 

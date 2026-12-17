@@ -56,6 +56,7 @@ class SystemItem(QGraphicsItem):
         self.comment: str = str()
         self.members: set[ConnectableItem] = set()
         self.role: rdflib.URIRef | None = None
+        self.extra_roles: list[rdflib.URIRef] = []  # further s223:hasRole values; `role` stays the primary
 
         self._bounding_rect = QRectF()
         self._setup()
@@ -221,6 +222,7 @@ class ZoneItem(SystemItem):
         self.comment: str = str()
         self.members: set = set()
         self.role = None
+        self.extra_roles = []       # zones have no s223:hasRole in 223P; kept for code shared with systems
         self.domain = domain
         self._bounding_rect = QRectF()
         self._setup()

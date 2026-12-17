@@ -1,5 +1,5 @@
 """
-F2 of documentation/IFC_HVAC_IMPORT_SPEC.md: automatic first layout (app/layout/auto_layout.py).
+IFC import spec F2: automatic first layout (app/layout/auto_layout.py).
 
 * algorithm (no Qt): BFS layers with loops, grid multiples, no overlaps;
 * scene: sample from the ifcPlus mapping – rooms, equipment in its room, sheets, one undo step.

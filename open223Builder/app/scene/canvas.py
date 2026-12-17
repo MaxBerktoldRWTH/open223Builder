@@ -3,6 +3,7 @@
 
 Mouse/keyboard interaction, drag & drop, copy/paste, context menus.
 """
+import dataclasses
 import math
 
 import rdflib
@@ -33,6 +34,9 @@ from open223Builder.app.util import find_status_bar, popup, push_command_to_scen
 from open223Builder.core.catalog import load_catalog
 from open223Builder.core.library import NO_DOMAIN_STYLE, domain_default_media, domain_styles
 from open223Builder.core.namespaces import S223, to_label
+import logging
+
+log = logging.getLogger(__name__)
 
 
 class Canvas(QGraphicsView):
@@ -54,7 +58,7 @@ class Canvas(QGraphicsView):
     def populate_context_menu(self, menu: QMenu, click: QPointF):
         """Canvas context menu, always in the same section order (empty sections disappear):
         quick fixes · element · model · pages · clipboard · delete · template
-        (documentation/UI_LAYOUT_PROPOSAL.md, section 7)."""
+        """
         selected = Selection(self.scene.selectedItems())
         window = self.window()
         equipment = Selection([item for item in selected.getConnectable
@@ -160,7 +164,12 @@ class Canvas(QGraphicsView):
         self._create_system_from_selection()
 
     def reset_routes(self, connections=None):
-        connections = list(connections if connections is not None else Selection(self.scene.selectedItems()).getConnection)
+        """Automatic route for the given (default: selected) connections and mapsTo lines."""
+        if connections is None:
+            selected = self.scene.selectedItems()
+            connections = list(Selection(selected).getConnection) + \
+                [i for i in selected if isinstance(i, MapsToLink)]
+        connections = [c for c in connections if c.route_bends is not None]
         if connections:
             push_command_to_scene(self.scene, ChangeAttributeCommand(
                 connections, 'route_bends', None, update_func=lambda c: c.update_path()))
@@ -325,6 +334,7 @@ class Canvas(QGraphicsView):
         links = [i for i in self.scene.selectedItems() if isinstance(i, MapsToLink)]
         if links:
             menu.addSeparator()
+            menu.addAction("Reset Route").triggered.connect(lambda: self.reset_routes(links))
             menu.addAction("Remove mapsTo").triggered.connect(self._delete_selected_items)
 
         points = selected.getConnectionPoint
@@ -615,7 +625,7 @@ class Canvas(QGraphicsView):
         elif event.key() == Qt.Key_Delete:
             self._delete_selected_items()
         elif event.key() == Qt.Key_P and event.modifiers() == Qt.ControlModifier:
-            print([item for item in self.scene.items() if
+            log.debug("%s", [item for item in self.scene.items() if
                    isinstance(item, (ConnectableItem, Connection, ConnectionPoint))])
         else:
             super().keyPressEvent(event)
@@ -1122,6 +1132,19 @@ class Canvas(QGraphicsView):
         # proxies stand for their elements (paste creates new elements; Ctrl+Shift+V shows the same ones)
         selected_items = list(dict.fromkeys(model_item(i) if isinstance(i, ProxyItem) else i
                                             for i in self.scene.selectedItems()))
+        # interiors come along: equipment drawn on the sheet of copied equipment, and their connections
+        sheets = self.scene.sheets
+        interior = []
+        for item in list(selected_items):
+            if relations.is_equipment(item):
+                interior += [d for d in relations.descendants(item, self.scene)
+                             if relations.is_equipment(d) and d not in selected_items
+                             and sheets.sheet_of(d) is relations.container_of(d, self.scene)]
+        interior = list(dict.fromkeys(interior))
+        if interior:
+            inside, _ = relations._connections_of(interior)
+            selected_items += interior + [c for c in inside if c not in selected_items]
+        copied = set(selected_items)
         self.clipboard = {'items': [], 'connections': []}
 
         original_item_to_clipboard_index = {}
@@ -1144,6 +1167,7 @@ class Canvas(QGraphicsView):
                     'type': 'ConnectableItem', 'type_uri': item.type_uri,
                     'pos_x': item.x(), 'pos_y': item.y(), 'rotation': item.rotation(),
                     'label': item.label, 'comment': item.comment, 'role': item.role,
+                    'extra_roles': list(getattr(item, 'extra_roles', [])),
                     'connection_points': [], 'properties': [],
                     'original': item
                 }
@@ -1156,6 +1180,7 @@ class Canvas(QGraphicsView):
                         'medium': cp.medium, 'type_uri': cp.type_uri,
                         'relative_x': cp.relative_x, 'relative_y': cp.relative_y,
                         'label': cp.label, 'comment': cp.comment, 'role': cp.role, 'original': cp,
+                        'extra_roles': list(cp.extra_roles),
                         'properties': []
                     }
 
@@ -1199,6 +1224,12 @@ class Canvas(QGraphicsView):
                 is_copyable_item = True
 
             if is_copyable_item and item_data:
+                # composition / location (restored among the pasted items, see _paste_relations)
+                item_data['containers'] = relations.containers_of(item, self.scene)
+                item_data['location'] = getattr(item, 'physical_location_uri', None)
+                container = relations.container_of(item, self.scene)
+                item_data['sheet_of'] = container if container in copied and sheets.sheet_of(item) is container \
+                    else None
                 original_item_to_clipboard_index[item] = clipboard_item_index
                 self.clipboard['items'].append(item_data)
                 clipboard_item_index += 1
@@ -1216,6 +1247,7 @@ class Canvas(QGraphicsView):
                         'target_index': original_cp_to_clipboard_index[target_cp],
                         'type_uri': item.type_uri,
                         'label': item.label, 'comment': item.comment, 'role': item.role,
+                        'extra_roles': list(item.extra_roles),
                         'routing': item.routing, 'route_bends': item.route_bends,
                         'properties': [self._copy_property_data(p) for p in item.properties],
                         'original': item,
@@ -1243,8 +1275,13 @@ class Canvas(QGraphicsView):
             'position_y': pos.y(),
             'anchor_t': prop.anchor_t,
             'label': prop.label, 'comment': prop.comment, 'aspect': prop.aspect,
+            'extra_aspects': list(getattr(prop, 'extra_aspects', None) or []),
             'enumeration_kind': getattr(prop, 'enumeration_kind', None),
-            'external_reference': prop.external_reference,
+            'role': getattr(prop, 'role', None),        # only set on properties read from a file
+            'extra_roles': list(getattr(prop, 'extra_roles', None) or []),
+            # own reference node for the copy (a shared node would merge two datapoints' references)
+            'external_reference': dataclasses.replace(prop.external_reference, node=None)
+            if prop.external_reference is not None else None,
             'brick_class': prop.brick_class,
             'internal_reference': prop.internal_reference, 'delta_quantity': prop.delta_quantity,
             'value': prop.value,
@@ -1263,19 +1300,22 @@ class Canvas(QGraphicsView):
         self.scene.clearSelection()
         paste_offset = CanvasProperties.grid_size
         # Items copied on another sheet (e.g. inside equipment) are pasted into the visible one
-        positions = [QPointF(d['pos_x'], d['pos_y']) for d in self.clipboard['items']]
+        # (interior content of copied equipment keeps its place relative to the container's sheet)
+        top_items = [d for d in self.clipboard['items'] if d.get('sheet_of') is None]
+        positions = [QPointF(d['pos_x'], d['pos_y']) for d in top_items]
         sheet_rect = self.sceneRect()
         if positions and not all(sheet_rect.contains(p) for p in positions):
             left = min(p.x() for p in positions)
             top = min(p.y() for p in positions)
             target = self.mapToScene(self.viewport().rect().center())
             shift = CanvasProperties.snap_to_grid(target - QPointF(left, top))
-            for d in self.clipboard['items']:
+            for d in top_items:
                 d['pos_x'] += shift.x() - paste_offset
                 d['pos_y'] += shift.y() - paste_offset
             for d in self.clipboard['connections']:     # manual routes move with their items
-                d['route_bends'] = shift_bends(d.get('route_bends'), shift.x() - paste_offset,
-                                               shift.y() - paste_offset)
+                if self.clipboard['items'][d['source_index'][0]].get('sheet_of') is None:
+                    d['route_bends'] = shift_bends(d.get('route_bends'), shift.x() - paste_offset,
+                                                   shift.y() - paste_offset)
         compound_command = CompoundCommand("Paste Items")
         new_items_map = {}
         new_cps_map = {}
@@ -1296,7 +1336,7 @@ class Canvas(QGraphicsView):
                     try:
                         new_item = ConnectableItem(type_uri=item_data['type_uri'])
                     except KeyError:
-                        print(f"Paste Warning: SVG not found for {item_data['type_uri']}. Skipping item.")
+                        log.warning(f"Paste Warning: SVG not found for {item_data['type_uri']}. Skipping item.")
                         continue
 
                 new_item.setPos(item_data['pos_x'] + paste_offset, item_data['pos_y'] + paste_offset)
@@ -1311,13 +1351,14 @@ class Canvas(QGraphicsView):
                 new_item.setPos(item_data['pos_x'] + paste_offset, item_data['pos_y'] + paste_offset)
 
             else:
-                print(f"Paste Warning: Unknown item type '{item_type}' in clipboard.")
+                log.warning(f"Paste Warning: Unknown item type '{item_type}' in clipboard.")
                 continue
 
             new_item.label = item_data.get('label', '')
             new_item.comment = item_data.get('comment', '')
             if not isinstance(new_item, PhysicalSpace):
                 new_item.role = item_data.get('role', None)
+                new_item.extra_roles = list(item_data.get('extra_roles') or [])
 
             add_item_command = AddItemCommand(self.scene, new_item)
 
@@ -1325,7 +1366,18 @@ class Canvas(QGraphicsView):
                 compound_command.add_command(add_item_command)
                 new_items_map[original_item] = new_item
             else:
-                print(f"Error adding pasted item {new_item.label} to scene.")
+                log.error(f"Error adding pasted item {new_item.label} to scene.")
+
+        # interior content: same place on the copied container's sheet as on the original's
+        sheets = self.scene.sheets
+        sheet_shift = {}            # original container -> offset from its sheet to its copy's sheet
+        for item_data in self.clipboard['items']:
+            owner, new_item = item_data.get('sheet_of'), new_items_map.get(item_data['original'])
+            if owner is None or new_item is None or new_items_map.get(owner) is None:
+                continue
+            if owner not in sheet_shift:
+                sheet_shift[owner] = sheets.rect(new_items_map[owner]).topLeft() - sheets.rect(owner).topLeft()
+            new_item.setPos(item_data['pos_x'] + sheet_shift[owner].x(), item_data['pos_y'] + sheet_shift[owner].y())
 
         for i, item_data in enumerate(self.clipboard['items']):
             original_item = item_data['original']
@@ -1351,6 +1403,7 @@ class Canvas(QGraphicsView):
                     new_cp.label = cp_data.get('label', '')
                     new_cp.comment = cp_data.get('comment', '')
                     new_cp.role = cp_data.get('role')
+                    new_cp.extra_roles = list(cp_data.get('extra_roles') or [])
 
                     del default_cps_map[key]
                 else:
@@ -1367,9 +1420,10 @@ class Canvas(QGraphicsView):
                         new_cp.label = cp_data.get('label', '')
                         new_cp.comment = cp_data.get('comment', '')
                         new_cp.role = cp_data.get('role')
+                        new_cp.extra_roles = list(cp_data.get('extra_roles') or [])
                         compound_command.add_command(add_cp_cmd)
                     else:
-                        print(f"Error creating pasted CP for {new_item.label}")
+                        log.error(f"Error creating pasted CP for {new_item.label}")
 
                 if new_cp:
                     new_cps_map[original_cp] = new_cp
@@ -1384,7 +1438,7 @@ class Canvas(QGraphicsView):
                         if add_prop_cmd.execute():
                             compound_command.add_command(add_prop_cmd)
                         else:
-                            print(f"Error creating pasted property for CP {new_cp.inst_uri}")
+                            log.error(f"Error creating pasted property for CP {new_cp.inst_uri}")
 
             for prop_data in item_data.get('properties', []):
 
@@ -1396,7 +1450,7 @@ class Canvas(QGraphicsView):
                 if add_prop_cmd.execute():
                     compound_command.add_command(add_prop_cmd)
                 else:
-                    print(f"Error creating pasted property for {new_item.label}")
+                    log.error(f"Error creating pasted property for {new_item.label}")
 
         for conn_data in self.clipboard['connections']:
             if conn_data['type'] == 'Connection':
@@ -1414,8 +1468,7 @@ class Canvas(QGraphicsView):
                         'original']
                 except (IndexError, KeyError, TypeError) as e:
 
-                    print(
-                        f"Paste Error: Could not find original CP data object in clipboard structure for connection. Indices: src({source_item_idx},{source_cp_idx}), tgt({target_item_idx},{target_cp_idx}). Error: {e}")
+                    log.debug(f"Paste Error: Could not find original CP data object in clipboard structure for connection. Indices: src({source_item_idx},{source_cp_idx}), tgt({target_item_idx},{target_cp_idx}). Error: {e}")
                     continue
 
                 new_source_cp = new_cps_map.get(original_source_cp)
@@ -1439,9 +1492,12 @@ class Canvas(QGraphicsView):
                             new_conn.label = conn_data.get('label', '')
                             new_conn.comment = conn_data.get('comment', '')
                             new_conn.role = conn_data.get('role')
+                            new_conn.extra_roles = list(conn_data.get('extra_roles') or [])
                             new_conn.routing = conn_data.get('routing', Connection.ROUTING_ORTHOGONAL)
-                            new_conn.route_bends = shift_bends(conn_data.get('route_bends'),
-                                                               paste_offset, paste_offset)
+                            owner = self.clipboard['items'][source_item_idx].get('sheet_of')
+                            dx, dy = (sheet_shift[owner].x(), sheet_shift[owner].y()) if owner in sheet_shift \
+                                else (paste_offset, paste_offset)
+                            new_conn.route_bends = shift_bends(conn_data.get('route_bends'), dx, dy)
                             new_conn.update_path()
                             compound_command.add_command(add_conn_cmd)
                             new_props_map[conn_data.get('original')] = new_conn
@@ -1451,18 +1507,15 @@ class Canvas(QGraphicsView):
                                 if prop_cmd.execute():
                                     compound_command.add_command(prop_cmd)
                         else:
-                            print(
-                                f"Error creating pasted connection command between {new_source_cp.inst_uri} and {new_target_cp.inst_uri}")
+                            log.error(f"Error creating pasted connection command between {new_source_cp.inst_uri} and {new_target_cp.inst_uri}")
                     else:
-                        print(
-                            f"Skipping pasted connection: Points {new_source_cp.inst_uri} or {new_target_cp.inst_uri} already connected.")
+                        log.debug(f"Skipping pasted connection: Points {new_source_cp.inst_uri} or {new_target_cp.inst_uri} already connected.")
                 else:
 
                     missing = []
                     if not new_source_cp: missing.append(f"source (original: {original_source_cp})")
                     if not new_target_cp: missing.append(f"target (original: {original_target_cp})")
-                    print(
-                        f"Paste Error: Could not find new {' and '.join(missing)} CP(s) in new_cps_map. Skipping connection.")
+                    log.debug(f"Paste Error: Could not find new {' and '.join(missing)} CP(s) in new_cps_map. Skipping connection.")
 
         # sensor / actuator relations among the pasted elements (targets outside the copy are dropped)
         uri_map = {o.inst_uri: n.inst_uri for o, n in list(new_items_map.items()) + list(new_cps_map.items())
@@ -1476,10 +1529,11 @@ class Canvas(QGraphicsView):
                     and original_prop.internal_reference is not None:
                 new_prop.internal_reference = uri_map.get(original_prop.internal_reference,
                                                           original_prop.internal_reference)
+        inside_copy = self._paste_relations(compound_command, new_items_map, new_cps_map, uri_map)
 
         if self.sheet_owner is not None:
             for new_item in new_items_map.values():
-                if relations.is_equipment(new_item):
+                if relations.is_equipment(new_item) and new_item not in inside_copy:
                     command = relations.SetContainerCommand(new_item, self.sheet_owner, self.scene)
                     command.execute()
                     compound_command.add_command(command)
@@ -1493,11 +1547,52 @@ class Canvas(QGraphicsView):
                         if new_item.parentItem() == pasted_parent:
                             is_child_of_pasted = True;
                             break
-                if not is_child_of_pasted:
+                if not is_child_of_pasted and sheets.sheet_of(new_item) is self.sheet_owner:
                     new_item.setSelected(True)
             find_status_bar(self).showMessage(f"Pasted {len(new_items_map)} items.")
         else:
             find_status_bar(self).showMessage("Paste failed")
+
+    def _paste_relations(self, compound, new_items_map: dict, new_cps_map: dict, uri_map: dict) -> set:
+        """
+        Composition among the pasted copies: contains / encloses between copied elements, mapsTo and
+        pairedConnectionPoint between copied connection points; hasPhysicalLocation points to the copied
+        room, else stays on the original room. Relations to elements outside the copy are not duplicated
+        (a copy is not put into the original's container). Returns the copies that got a container.
+        """
+        from open223Builder.app.scene.commands import AddEnclosedSpaceCommand
+        inside_copy = set()
+        for item_data in self.clipboard['items']:
+            new_item = new_items_map.get(item_data['original'])
+            if new_item is None:
+                continue
+            location = item_data.get('location')
+            if location is not None and hasattr(new_item, 'physical_location_uri'):
+                new_item.physical_location_uri = uri_map.get(location, location)
+            for container in item_data.get('containers') or []:
+                new_container = new_items_map.get(container)
+                if new_container is None:
+                    continue
+                if isinstance(new_item, DomainSpace):
+                    command = AddEnclosedSpaceCommand(new_container, new_item)
+                elif relations.can_contain(new_container, new_item, self.scene)[0]:
+                    command = relations.SetContainerCommand(new_item, new_container, self.scene)
+                else:
+                    continue
+                if command.execute():
+                    compound.add_command(command)
+                    inside_copy.add(new_item)
+        for original_cp, new_cp in new_cps_map.items():
+            if original_cp.maps_to in new_cps_map:
+                new_cp.maps_to = new_cps_map[original_cp.maps_to]
+                bends = getattr(original_cp, 'maps_to_bends', None)
+                if bends is not None:   # manual mapsTo route: moved with the copy's interior sheet
+                    delta = self.scene.sheets.rect(new_cp.maps_to.connectable).topLeft() - \
+                        self.scene.sheets.rect(original_cp.maps_to.connectable).topLeft()
+                    new_cp.maps_to_bends = shift_bends(bends, delta.x(), delta.y())
+            if original_cp.paired_with in new_cps_map:
+                new_cp.paired_with = new_cps_map[original_cp.paired_with]
+        return inside_copy
 
     # --- pages (app/scene/pages.py) --------------------------------------------------------------
 

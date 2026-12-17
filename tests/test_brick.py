@@ -90,6 +90,20 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(point.kind, "Setpoint")
         self.assertTrue(point.deprecated)
 
+    def test_hierarchy_and_search(self):
+        cat = brick.load_brick_catalog()
+        self.assertEqual(set(cat.children("Point")),
+                         {"Sensor", "Setpoint", "Command", "Status", "Alarm", "Parameter"})
+        self.assertIn("Temperature_Sensor", cat.children("Sensor"))
+        self.assertIn("Air_Temperature_Sensor", cat.children("Temperature_Sensor"))
+        path = cat.ancestors("Air_Temperature_Sensor")
+        self.assertEqual(path[0], "Sensor")
+        self.assertEqual(path[-1], "Air_Temperature_Sensor")
+        hits = [p.name for p in cat.search("supply air temp sensor")]
+        self.assertIn("Supply_Air_Temperature_Sensor", hits)
+        self.assertTrue(all("Supply" in n and "Air" in n and "Sensor" in n for n in hits))
+        self.assertFalse(any(p.deprecated for p in cat.search("temperature")))
+
 
 class PointListTest(unittest.TestCase):
 

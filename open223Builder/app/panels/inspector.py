@@ -71,11 +71,11 @@ class PropertyPanel(QWidget):
         self.tabs.addTab(scrollable(self.system_widget), "s223.System")
         self.tabs.addTab(scrollable(self.physical_space_widget), "s223.PhysicalSpace")
         self.tabs.addTab(scrollable(self.domain_space_widget), "s223.DomainSpace")
-        self.tabs.addTab(scrollable(self.property_widget), "Datapoint")
+        self.tabs.addTab(scrollable(self.property_widget), "s223.Property")
 
         # all datapoints of the selected element as a list + editor (app/panels/datapoint_tab.py)
         self.datapoint_tab = datapoint_tab.DatapointTab()
-        self.DATAPOINT_TAB = self.tabs.addTab(self.datapoint_tab, "Datapoints")
+        self.DATAPOINT_TAB = self.tabs.addTab(self.datapoint_tab, "s223.hasProperty")
         self.tabs.setTabVisible(self.DATAPOINT_TAB, False)
 
         # IFC origin of the one selected element, read-only (app/panels/ifc_tab.py)
@@ -114,8 +114,8 @@ class PropertyPanel(QWidget):
     def _datapoint_title(self):
         owner = self.datapoint_tab.owner
         if owner is None or owner.scene() is None:
-            return "Datapoints"
-        return f"Datapoints ({datapoint_tab.count(owner)})"
+            return "s223.hasProperty"
+        return f"s223.hasProperty ({datapoint_tab.count(owner)})"
 
     def update_properties(self, selected_items: Selection):
         datapoints_current = self.tabs.currentIndex() == self.DATAPOINT_TAB

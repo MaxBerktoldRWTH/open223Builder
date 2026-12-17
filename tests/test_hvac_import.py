@@ -1,5 +1,5 @@
 """
-F4 of documentation/IFC_HVAC_IMPORT_SPEC.md: File → Import IFC… (app/dialogs/hvac_import.py).
+IFC import spec F4: File → Import IFC… (app/dialogs/hvac_import.py).
 
 Run from the project root:  python -m unittest tests.test_hvac_import -v
 """
@@ -204,8 +204,11 @@ class DialogTest(unittest.TestCase):
         self.assertFalse(dialog.separate_networks())
 
     def test_guess_ifc(self):
-        self.assertEqual(hvac_import.guess_ifc(os.path.join(ROOT, "tests", "data", "HG_223.ttl")),
-                         os.path.join(ROOT, "tests", "data", "HG.ifc"))
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            ifc = os.path.join(folder, "HG.ifc")
+            open(ifc, "w").close()
+            self.assertEqual(hvac_import.guess_ifc(os.path.join(folder, "HG_223.ttl")), ifc)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,9 @@ from open223Builder.core.library import NO_DOMAIN_STYLE, domain_styles, medium_l
 from open223Builder.core.media import media_compatible, more_specific_medium
 from open223Builder.core.namespaces import BLDG, short_uuid
 from open223Builder.app.scene.items.base import EdgeResizeMixin
+import logging
+
+log = logging.getLogger(__name__)
 
 
 _SVG_RENDERERS = {}
@@ -43,6 +46,8 @@ class ConnectableItem(QGraphicsSvgItem):
         self.label: str = ""
         self.comment: str = ""
         self.role: rdflib.URIRef | None = None
+        # further s223:hasRole values (223P allows several); `role` stays the primary one (colors, quick fixes)
+        self.extra_roles: list[rdflib.URIRef] = []
         self.contained_items: set['ConnectableItem'] = set()
         self.physical_location_uri: Optional[rdflib.URIRef] = None
         self.observation_location_uri: Optional[rdflib.URIRef] = None
@@ -181,7 +186,7 @@ class ConnectableItem(QGraphicsSvgItem):
                              split_camel_case(str(self.type_uri).split('#')[-1]))
 
     def load_default_connection_points(self):
-        print('Loading default connection points for', self.inst_uri)
+        log.debug("Loading default connection points for %s", self.inst_uri)
 
         ports_data = resolve_ports(self.type_uri)
 
@@ -194,7 +199,7 @@ class ConnectableItem(QGraphicsSvgItem):
                 ConnectionPoint(connectable=self, **port_config)
 
             except Exception as e:
-                print(f"Error creating connection point for {self.inst_uri}: {e} with config {port_config}")
+                log.error(f"Error creating connection point for {self.inst_uri}: {e} with config {port_config}")
 
     def add_property(self, property_item: Property):
         """Add a property to this component."""
@@ -262,7 +267,7 @@ class ConnectableItem(QGraphicsSvgItem):
     def add_item(self, item: 'ConnectableItem') -> bool:
         """s223:contains other equipment. Only the relation; see relations.MoveIntoCommand for the layout."""
         if not isinstance(item, ConnectableItem) or isinstance(item, (DomainSpace, PhysicalSpace)) or item is self:
-            print(f"Error: Equipment '{self.label}' cannot contain item of type {type(item)}.")
+            log.error(f"Error: Equipment '{self.label}' cannot contain item of type {type(item)}.")
             return False
         if item in self.contained_items:
             return False

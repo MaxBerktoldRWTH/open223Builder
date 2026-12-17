@@ -1,0 +1,505 @@
+@prefix bldg: <http://example.org/building#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix visu: <http://example.org/visualization#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bldg:BOjRhUwm a s223:System ;
+    rdfs:label "Supply Air System"^^xsd:string ;
+    s223:hasMember bldg:XsGVjHoq,
+        bldg:nIYWDEll,
+        bldg:xoUzaByc .
+
+bldg:IEoCXLeB a s223:PhysicalSpace ;
+    rdfs:label "Office Building"^^xsd:string ;
+    s223:contains bldg:xPumbnhd ;
+    visu:height "250"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "300"^^xsd:float .
+
+bldg:IHlzzfoh a s223:Zone ;
+    rdfs:label "Open-Plan HVAC Zone"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace bldg:ZuGEeYTm .
+
+bldg:VtBSQRqZ a s223:System ;
+    rdfs:label "Heating Water System"^^xsd:string ;
+    s223:hasMember bldg:hNFZdvmo,
+        bldg:mcswQZxb .
+
+bldg:eaNOCrGJ a s223:Zone ;
+    rdfs:label "Meeting Room HVAC Zone"^^xsd:string ;
+    s223:hasDomain s223:Domain-HVAC ;
+    s223:hasDomainSpace bldg:FLnxbnpk .
+
+bldg:AMRaHiOB a s223:DomainSpace ;
+    rdfs:label "Open-Plan Office West Lighting"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "125"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200"^^xsd:float .
+
+bldg:LEvJHuYi a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:mAeBxNbL ;
+    s223:mapsTo bldg:PDIrbghy ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:OyeciUMd a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:amtPGOzo ;
+    s223:mapsTo bldg:grsydviP ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:QmKOfuCb a s223:DomainSpace ;
+    rdfs:label "Meeting Room Lighting"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "125"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200"^^xsd:float .
+
+bldg:WULjmMoV a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:RQPULvYJ ;
+    s223:mapsTo bldg:dtLPHQOq ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:XMkwkrCh a s223:DomainSpace ;
+    rdfs:label "Open-Plan Office East Lighting"^^xsd:string ;
+    s223:hasDomain s223:Domain-Lighting ;
+    visu:height "125"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200"^^xsd:float .
+
+bldg:bXnxXVhF a s223:PhysicalSpace ;
+    rdfs:label "Meeting Room"^^xsd:string ;
+    s223:encloses bldg:FLnxbnpk,
+        bldg:QmKOfuCb ;
+    visu:height "325"^^xsd:float ;
+    visu:positionX "1900.0"^^xsd:float ;
+    visu:positionY "150.0"^^xsd:float ;
+    visu:width "300"^^xsd:float .
+
+bldg:dyVoLyFk a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:amtPGOzo ;
+    s223:mapsTo bldg:iRURqQxC ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:ffyKjAST a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:WwEjqbni ;
+    s223:mapsTo bldg:JvzVzcbA ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1"^^xsd:float .
+
+bldg:gXmByFCa a s223:PhysicalSpace ;
+    rdfs:label "Open-Plan Office West"^^xsd:string ;
+    s223:encloses bldg:AMRaHiOB,
+        bldg:ZuGEeYTm ;
+    visu:height "325"^^xsd:float ;
+    visu:positionX "1100.0"^^xsd:float ;
+    visu:positionY "150.0"^^xsd:float ;
+    visu:width "350"^^xsd:float .
+
+bldg:gZZYPeuB a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:RQPULvYJ ;
+    s223:mapsTo bldg:STRwBpNt ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:tdemuiIp a s223:PhysicalSpace ;
+    rdfs:label "Open-Plan Office East"^^xsd:string ;
+    s223:encloses bldg:XMkwkrCh,
+        bldg:ZuGEeYTm ;
+    visu:height "325"^^xsd:float ;
+    visu:positionX "1450.0"^^xsd:float ;
+    visu:positionY "150.0"^^xsd:float ;
+    visu:width "350"^^xsd:float .
+
+bldg:xEKtOpwG a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:WwEjqbni ;
+    s223:mapsTo bldg:IjkKxkAF ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1"^^xsd:float .
+
+bldg:xPumbnhd a s223:PhysicalSpace ;
+    rdfs:label "Ground Floor"^^xsd:string ;
+    s223:contains bldg:ImiWixcJ,
+        bldg:bXnxXVhF,
+        bldg:gXmByFCa,
+        bldg:ikqSTEoa,
+        bldg:tdemuiIp ;
+    visu:height "250"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "300"^^xsd:float .
+
+bldg:ycyTEmuD a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:wpgGPDoU ;
+    s223:mapsTo bldg:pEBIDQSr ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:ALRetVFC a s223:Pipe ;
+    s223:connectsAt bldg:AxBvXwOt,
+        bldg:IjkKxkAF ;
+    s223:hasMedium s223:Water-HotWater .
+
+bldg:AxBvXwOt a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:ALRetVFC ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:hNFZdvmo ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1"^^xsd:float .
+
+bldg:BSmREQnY a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:DWSgtHMf ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:FLnxbnpk ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:DWSgtHMf a s223:Duct ;
+    s223:connectsAt bldg:BSmREQnY,
+        bldg:dtLPHQOq ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:FvjHilEM a s223:Pipe ;
+    s223:connectsAt bldg:IlIdwpgd,
+        bldg:UQbGFaHQ ;
+    s223:hasMedium s223:Fluid-Water .
+
+bldg:GVoFwDHM a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:hEftDUqV ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:WwEjqbni ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:IlIdwpgd a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:FvjHilEM ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:hNFZdvmo ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1"^^xsd:float .
+
+bldg:OGpZurGu a s223:Duct ;
+    s223:connectsAt bldg:jMFCuiGc,
+        bldg:tpKoXPpE ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:PDIrbghy a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:xoUzaByc ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:SigSOceJ a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:bndzKvHO ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:bTArWzMC ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:UQbGFaHQ a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:FvjHilEM ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:mcswQZxb ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:UvdJcXOr a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:bpSOBxKR ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:bTArWzMC ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:bSKICXoJ a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:haAjNBTR ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:ZuGEeYTm ;
+    visu:relativeX "0.5"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:bndzKvHO a s223:Duct ;
+    s223:connectsAt bldg:STRwBpNt,
+        bldg:SigSOceJ ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:bpSOBxKR a s223:Duct ;
+    s223:connectsAt bldg:UvdJcXOr,
+        bldg:pEBIDQSr ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:cmTrVBZY a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:hEftDUqV ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:wpgGPDoU ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:crOgDrDj a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:xISjWoOD ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:mcswQZxb ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:gGPuXiaE a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:tiFdibgI ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:bTArWzMC ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:hEftDUqV a s223:Duct ;
+    s223:connectsAt bldg:GVoFwDHM,
+        bldg:cmTrVBZY ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:haAjNBTR a s223:Duct ;
+    s223:connectsAt bldg:bSKICXoJ,
+        bldg:iRURqQxC ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:jMFCuiGc a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:OGpZurGu ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:mAeBxNbL ;
+    visu:relativeX "1"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:tiFdibgI a s223:Duct ;
+    s223:connectsAt bldg:gGPuXiaE,
+        bldg:grsydviP ;
+    s223:hasMedium s223:Fluid-Air .
+
+bldg:tpKoXPpE a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:OGpZurGu ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:WwEjqbni ;
+    visu:relativeX "0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:xISjWoOD a s223:Pipe ;
+    s223:connectsAt bldg:JvzVzcbA,
+        bldg:crOgDrDj ;
+    s223:hasMedium s223:Fluid-Water .
+
+bldg:FLnxbnpk a s223:DomainSpace ;
+    rdfs:label "Meeting Room HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:BSmREQnY ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "150"^^xsd:float ;
+    visu:positionX "1950.0"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "200"^^xsd:float .
+
+bldg:IjkKxkAF a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:ALRetVFC ;
+    s223:hasMedium s223:Water-HotWater ;
+    s223:isConnectionPointOf bldg:xoUzaByc ;
+    visu:relativeX "0.3"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:JvzVzcbA a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:xISjWoOD ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:xoUzaByc ;
+    visu:relativeX "0.7"^^xsd:float ;
+    visu:relativeY "1.0"^^xsd:float .
+
+bldg:RQPULvYJ a s223:Damper ;
+    rdfs:label "VAV-2 Damper"^^xsd:string ;
+    s223:hasConnectionPoint bldg:WULjmMoV,
+        bldg:gZZYPeuB ;
+    visu:onSheet bldg:XsGVjHoq ;
+    visu:positionX "187.5"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:STRwBpNt a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:bndzKvHO ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XsGVjHoq ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:amtPGOzo a s223:Damper ;
+    rdfs:label "VAV-1 Damper"^^xsd:string ;
+    s223:hasConnectionPoint bldg:OyeciUMd,
+        bldg:dyVoLyFk ;
+    visu:onSheet bldg:nIYWDEll ;
+    visu:positionX "187.5"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:bTArWzMC a s223:Junction ;
+    rdfs:label "Supply Air Split"^^xsd:string ;
+    s223:hasConnectionPoint bldg:SigSOceJ,
+        bldg:UvdJcXOr,
+        bldg:gGPuXiaE ;
+    s223:hasMedium s223:Fluid-Air ;
+    visu:positionX "700.0"^^xsd:float ;
+    visu:positionY "725.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:dtLPHQOq a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:DWSgtHMf ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:XsGVjHoq ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:grsydviP a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:tiFdibgI ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:nIYWDEll ;
+    visu:relativeX "0.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:hNFZdvmo a s223:Boiler ;
+    rdfs:label "Boiler"^^xsd:string ;
+    s223:hasConnectionPoint bldg:AxBvXwOt,
+        bldg:IlIdwpgd ;
+    s223:hasPhysicalLocation bldg:ImiWixcJ ;
+    s223:hasRole s223:Role-Heating ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "1050.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:iRURqQxC a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:haAjNBTR ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:nIYWDEll ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:ikqSTEoa a s223:PhysicalSpace ;
+    rdfs:label "Corridor"^^xsd:string ;
+    visu:height "250"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "300"^^xsd:float .
+
+bldg:mAeBxNbL a s223:Filter ;
+    rdfs:label "Supply Air Filter"^^xsd:string ;
+    s223:hasConnectionPoint bldg:LEvJHuYi,
+        bldg:jMFCuiGc ;
+    visu:onSheet bldg:xoUzaByc ;
+    visu:positionX "200.0"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:mcswQZxb a s223:Pump ;
+    rdfs:label "Heating Pump"^^xsd:string ;
+    s223:hasConnectionPoint bldg:UQbGFaHQ,
+        bldg:crOgDrDj ;
+    s223:hasPhysicalLocation bldg:ImiWixcJ ;
+    visu:positionX "400.0"^^xsd:float ;
+    visu:positionY "1100.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:pEBIDQSr a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:bpSOBxKR ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:isConnectionPointOf bldg:xoUzaByc ;
+    visu:relativeX "1.0"^^xsd:float ;
+    visu:relativeY "0.5"^^xsd:float .
+
+bldg:wpgGPDoU a s223:Fan ;
+    rdfs:label "Supply Fan"^^xsd:string ;
+    s223:hasConnectionPoint bldg:cmTrVBZY,
+        bldg:ycyTEmuD ;
+    visu:onSheet bldg:xoUzaByc ;
+    visu:positionX "500.0"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:ImiWixcJ a s223:PhysicalSpace ;
+    rdfs:label "Plant Room"^^xsd:string ;
+    visu:height "250"^^xsd:float ;
+    visu:hidden true ;
+    visu:positionX "0.0"^^xsd:float ;
+    visu:positionY "0.0"^^xsd:float ;
+    visu:width "300"^^xsd:float .
+
+bldg:XsGVjHoq a s223:SingleDuctTerminal ;
+    rdfs:label "VAV-2 Meeting Room"^^xsd:string ;
+    s223:contains bldg:RQPULvYJ ;
+    s223:hasConnectionPoint bldg:STRwBpNt,
+        bldg:dtLPHQOq ;
+    s223:hasPhysicalLocation bldg:ikqSTEoa ;
+    visu:positionX "1950.0"^^xsd:float ;
+    visu:positionY "875.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:ZuGEeYTm a s223:DomainSpace ;
+    rdfs:label "Open-Plan HVAC"^^xsd:string ;
+    s223:hasConnectionPoint bldg:bSKICXoJ ;
+    s223:hasDomain s223:Domain-HVAC ;
+    visu:height "150"^^xsd:float ;
+    visu:positionX "1150.0"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 ;
+    visu:width "600"^^xsd:float .
+
+bldg:nIYWDEll a s223:SingleDuctTerminal ;
+    rdfs:label "VAV-1 Open Plan"^^xsd:string ;
+    s223:contains bldg:amtPGOzo ;
+    s223:hasConnectionPoint bldg:grsydviP,
+        bldg:iRURqQxC ;
+    s223:hasPhysicalLocation bldg:ikqSTEoa ;
+    visu:positionX "1300.0"^^xsd:float ;
+    visu:positionY "725.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:WwEjqbni a s223:HeatingCoil ;
+    rdfs:label "Heating Coil"^^xsd:string ;
+    s223:hasConnectionPoint bldg:GVoFwDHM,
+        bldg:ffyKjAST,
+        bldg:tpKoXPpE,
+        bldg:xEKtOpwG ;
+    s223:hasRole s223:Role-Heating ;
+    visu:onSheet bldg:xoUzaByc ;
+    visu:positionX "350.0"^^xsd:float ;
+    visu:positionY "250.0"^^xsd:float ;
+    visu:rotation 0.0 .
+
+bldg:xoUzaByc a s223:AirHandlingUnit ;
+    rdfs:label "AHU-1"^^xsd:string ;
+    s223:contains bldg:WwEjqbni,
+        bldg:mAeBxNbL,
+        bldg:wpgGPDoU ;
+    s223:hasConnectionPoint bldg:IjkKxkAF,
+        bldg:JvzVzcbA,
+        bldg:PDIrbghy,
+        bldg:pEBIDQSr ;
+    s223:hasPhysicalLocation bldg:ImiWixcJ ;
+    visu:positionX "150.0"^^xsd:float ;
+    visu:positionY "650.0"^^xsd:float ;
+    visu:rotation 0.0 .
+

@@ -68,8 +68,7 @@ bldg:RPpCWPIB a s223:Pipe ;
 bldg:XPLlIxPB a s223:Pipe ;
     s223:connectsAt bldg:lObGjeiO,
         bldg:qCqUxHHV ;
-    s223:hasMedium s223:Fluid-Water ;
-    visu:routeMid "650.0"^^xsd:float .
+    s223:hasMedium s223:Fluid-Water .
 
 bldg:YhwYyldT a s223:InletConnectionPoint ;
     s223:connectsThrough bldg:pSQInErW ;
@@ -81,8 +80,7 @@ bldg:YhwYyldT a s223:InletConnectionPoint ;
 bldg:cEVWfaqy a s223:Duct ;
     s223:connectsAt bldg:MkKIfjKM,
         bldg:temonQJg ;
-    s223:hasMedium s223:Fluid-Air ;
-    visu:routeMid "600.0"^^xsd:float .
+    s223:hasMedium s223:Fluid-Air .
 
 bldg:lObGjeiO a s223:OutletConnectionPoint ;
     s223:connectsThrough bldg:XPLlIxPB ;
@@ -101,8 +99,7 @@ bldg:msegaSPS a s223:OutletConnectionPoint ;
 bldg:pSQInErW a s223:Pipe ;
     s223:connectsAt bldg:YhwYyldT,
         bldg:qgUsrjTT ;
-    s223:hasMedium s223:Water-HotWater ;
-    visu:routeMid "550.0"^^xsd:float .
+    s223:hasMedium s223:Water-HotWater .
 
 bldg:qCqUxHHV a s223:InletConnectionPoint ;
     s223:connectsThrough bldg:XPLlIxPB ;

@@ -56,7 +56,8 @@ ANY = "__any__"       # combo value: no filter
 WITH = "__with__"
 WITHOUT = "__without__"
 
-COLUMNS = ["Datapoint", "Type", "Brick class", "Unit", "Quantity kind", "Medium", "BACnet"]
+COLUMNS = ["Datapoint", "rdf.type", "rdf.type (Brick)", "qudt.hasUnit", "qudt.hasQuantityKind", "s223.ofMedium",
+           "s223.hasExternalReference"]
 
 
 # --- model access (no widgets) -------------------------------------------------------------------

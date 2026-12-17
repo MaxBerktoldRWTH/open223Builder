@@ -1,5 +1,5 @@
 """
-F1 of documentation/IFC_HVAC_IMPORT_SPEC.md: open 223 models made by other tools (ifcPlus mapping)
+IFC import spec F1: open 223 models made by other tools (ifcPlus mapping)
 that have no layout. Checks, generically for any such file:
 
 * every 223 triple of the input survives open → save, except the derived relations that are

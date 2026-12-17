@@ -169,6 +169,31 @@ class AddDatapointDialogTest(unittest.TestCase):
         dialog.property_type.setCurrentIndex(index)
         self.assertEqual(dialog.brick_badge.state, "mismatch")
 
+    def test_type_tree_search(self):
+        from open223Builder.app.panels.brick_widgets import KEY_ROLE, find_item
+        scene, pump = make_scene()
+        dialog = AddDatapointDialog(pump)
+        dialog._apply_search("supply air temperature sensor")
+        hit = find_item(dialog.preset, "brick:Supply_Air_Temperature_Sensor")
+        self.assertFalse(hit.isHidden())
+        self.assertFalse(hit.parent().isHidden())              # ancestor kept as context
+        self.assertTrue(find_item(dialog.preset, "brick:Water_Flow_Sensor").isHidden())
+        dialog.preset.setCurrentItem(hit)                       # click = choose
+        self.assertEqual(dialog.get_property_data()['brick_class'], BRICK.Supply_Air_Temperature_Sensor)
+        dialog._apply_search("")
+        self.assertFalse(find_item(dialog.preset, "brick:Water_Flow_Sensor").isHidden())
+
+    def test_brick_class_dialog(self):
+        from open223Builder.app.panels.brick_widgets import BrickClassDialog
+        dialog = BrickClassDialog(BRICK.Water_Flow_Sensor, property_type=str(S223.QuantifiableObservableProperty))
+        self.assertEqual(dialog.selected(), BRICK.Water_Flow_Sensor)
+        self.assertTrue(dialog.browser.consistent_only.isChecked())
+        dialog.browser.search.setText("valve command")
+        dialog.browser._apply_filter()
+        self.assertEqual(dialog.browser.count.text(), "0 classes")   # commands do not fit an observable
+        dialog.browser.consistent_only.setChecked(False)
+        self.assertNotEqual(dialog.browser.count.text(), "0 classes")
+
     def test_port_medium_wins(self):
         scene, pump = make_scene()
         cp = ConnectionPoint(pump, S223["Water-HotWater"], S223.InletConnectionPoint, BLDG["cp1"])

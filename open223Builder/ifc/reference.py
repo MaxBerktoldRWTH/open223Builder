@@ -29,15 +29,7 @@ PREDEFINED_TYPE = IFCOWL["predefinedType"]
 
 
 class IfcImportError(Exception):
-    """File cannot be read (ifcopenshell missing, wrong schema, parse error)."""
-
-
-def ifcopenshell_available() -> bool:
-    try:
-        import ifcopenshell  # noqa: F401
-        return True
-    except ImportError:
-        return False
+    """File cannot be read (open223-ifc / ifcopenshell missing, wrong schema, parse error)."""
 
 
 def _text(value) -> str:

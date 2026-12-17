@@ -1,11 +1,7 @@
 """
 IFC -> 223P conversion for *File → Import IFC…*, delegated to the external package **open223-ifc**
-(`open223_ifc`, sibling repository `../open223-ifc`). No Qt.
-
-The package is found in this order:
-1. installed in the environment (`pip install -e ../open223-ifc`),
-2. `$OPEN223_IFC_SRC` (path to its `src` folder),
-3. the sibling checkout `<repo>/../open223-ifc/src`.
+(`open223_ifc`, from PyPI: `pip install open223Builder[ifc]` or `pip install open223-ifc`). No Qt.
+To develop both packages together, install the sibling checkout instead: `pip install -e ../open223-ifc`.
 
 `convert` returns the graph form the builder loads (IRIs `bldg:<GlobalId>[_suffix]`, IFC references,
 ifcOWL terms, no layout) and an `open223_ifc.ConversionReport` (`summary()`, `warnings`, `issues`).
@@ -13,7 +9,6 @@ ifcOWL terms, no layout) and an `open223_ifc.ConversionReport` (`summary()`, `wa
 Errors of the package are re-raised as `ontology.ifc.IfcImportError`.
 """
 import os
-import sys
 from typing import List, Optional, Sequence, Tuple
 
 from rdflib import Graph
@@ -21,27 +16,18 @@ from rdflib import Graph
 from open223Builder.ifc.reference import IfcImportError
 from open223Builder.core.namespaces import BLDG
 
-_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SIBLING_SRC = os.path.join(os.path.dirname(_REPO_ROOT), "open223-ifc", "src")
-
 
 def _package():
-    """Import `open223_ifc` (installed, `$OPEN223_IFC_SRC` or sibling checkout)."""
+    """Import the installed `open223_ifc` package."""
     try:
         import open223_ifc
         return open223_ifc
-    except ImportError:
-        pass
-    for src in (os.environ.get("OPEN223_IFC_SRC"), SIBLING_SRC):
-        if src and os.path.isdir(os.path.join(src, "open223_ifc")) and src not in sys.path:
-            sys.path.append(src)
-            try:
-                import open223_ifc
-                return open223_ifc
-            except ImportError as e:        # e.g. pyyaml missing
-                raise IfcImportError(f"open223-ifc found in {src} but could not be loaded: {e}") from e
-    raise IfcImportError("The IFC import needs the package 'open223-ifc' "
-                         "(pip install -e ../open223-ifc, or set OPEN223_IFC_SRC to its src folder).")
+    except ImportError as e:
+        missing = getattr(e, "name", None)
+        if missing and missing.split(".")[0] != "open223_ifc":     # installed, but a dependency is missing
+            raise IfcImportError(f"open223-ifc could not be loaded: {e}") from e
+        raise IfcImportError("The IFC import needs the package 'open223-ifc' "
+                             "(pip install open223-ifc, or pip install open223Builder[ifc]).") from e
 
 
 def available() -> bool:

@@ -28,7 +28,7 @@ from open223Builder.ifc import converter as ifc_converter  # noqa: E402
 from open223Builder.core.namespaces import BLDG  # noqa: E402
 
 SAMPLE = os.path.join(ROOT, "tests", "data", "hvac_mapping_sample.ttl")
-HG_IFC = os.path.join(ROOT, "tests", "data", "HG.ifc")
+HG_IFC = os.environ.get("OPEN223_TEST_IFC") or os.path.join(ROOT, "tests", "data", "HG.ifc")  # not published: building model of the E.ON ERC main building
 
 
 class FakeSettings:
@@ -108,7 +108,7 @@ class OptionsTest(unittest.TestCase):
                 ifc_options.load_layout_yaml(path)
 
 
-@unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed and no ../open223-ifc checkout")
+@unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed (pip install open223-ifc)")
 class AdapterTest(unittest.TestCase):
 
     def test_profiles_and_ontology_are_passed(self):
@@ -168,7 +168,7 @@ class AdapterTest(unittest.TestCase):
         self.assertNotIn("spacing", captured)                         # None = not given
 
 
-@unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed and no ../open223-ifc checkout")
+@unittest.skipUnless(ifc_converter.available(), "open223-ifc not installed (pip install open223-ifc)")
 class DialogTest(unittest.TestCase):
 
     def ifc_dialog(self, options=None):

@@ -1,34 +1,331 @@
 """
-Widgets for the Brick view of a property (used by widgets.PropertyProperties):
+Widgets for the Brick view of a property (used by widgets.PropertyProperties and AddDatapointDialog):
 
-- BrickClassPicker: searchable combo of Brick point classes, filtered by the 223P property
-  (class, aspect, quantity kind, medium; see ontology.brick.BrickCatalog.candidates).
+- Searchable class tree helpers (``add_brick_hierarchy``, ``filter_tree``): Brick point classes as
+  their rdfs:subClassOf hierarchy (Point → Sensor → Temperature_Sensor → …); a search field
+  filters by words in name/label and keeps the ancestors of every hit (grey) for context.
+- BrickClassBrowser: search field + hierarchy + description; optional "consistent with the 223P
+  fields" filter (core.brick.BrickCatalog.candidates). BrickClassDialog wraps it.
+- BrickClassPicker: button showing the current class; click opens BrickClassDialog (no dropdown).
 - BacnetReferenceEditor: structured BACnet external reference (object type + instance,
   object name, device instance) instead of a free-text field.
 
-Both only emit signals; the property panel turns them into undoable commands.
+All only emit signals; the property panel turns them into undoable commands.
 """
 import re
-from typing import Optional
+from typing import Callable, Optional
 
 import rdflib
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, Signal, QTimer
+from PySide6.QtGui import QBrush, QPalette
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QVBoxLayout, QComboBox, QCheckBox, QLabel, QLineEdit, QSpinBox, QCompleter,
-    QPushButton
+    QPushButton, QToolButton, QTreeWidget, QTreeWidgetItem, QDialog, QDialogButtonBox, QTreeWidgetItemIterator
 )
 
 from open223Builder.core.namespaces import to_label
 from open223Builder.core.brick import (
-    BRICK, BACNET_OBJECT_TYPES, ExternalReference, load_brick_catalog,
+    BRICK, BACNET_OBJECT_TYPES, ExternalReference, load_brick_catalog, search_words,
 )
 
 NO_CLASS = "— no Brick class —"
 MIXED = "(different values)"
 
+# --- searchable tree (shared by BrickClassBrowser and the Add Datapoint type chooser) -------------
+
+KEY_ROLE = Qt.UserRole            # str key of a selectable item ("brick:<Class>", preset id, …)
+SEARCH_ROLE = Qt.UserRole + 1     # lower-case text the search looks in
+MATCH_ROLE = Qt.UserRole + 2      # set by filter_tree: item itself matches (not only shown as context)
+
+
+def search_text(*parts) -> str:
+    return " ".join(str(p).replace("_", " ") for p in parts if p).lower()
+
+
+def brick_tooltip(point) -> str:
+    lines = [f"<b>brick:{point.name}</b>"]
+    if point.definition:
+        lines.append(point.definition)
+    facts = []
+    if point.kind:
+        facts.append(f"kind: {point.kind}")
+    if point.quantities:
+        facts.append("quantity: " + point.quantities[0].rsplit("/", 1)[-1])
+    if point.substances:
+        facts.append("substance: " + point.substances[0])
+    if len(point.parents) > 1:
+        facts.append("is a: " + ", ".join(point.parents))
+    if point.deprecated:
+        facts.append("deprecated" + (f", use {point.replaced_by}" if point.replaced_by else ""))
+    if facts:
+        lines.append("<span style='color:gray'>" + " · ".join(facts) + "</span>")
+    return "<br>".join(lines)
+
+
+def add_brick_hierarchy(parent, catalog=None, key_prefix="brick:") -> None:
+    """Add the Brick point class tree below ``parent`` (QTreeWidget or QTreeWidgetItem).
+    Classes with several superclasses appear under each one."""
+    catalog = catalog or load_brick_catalog()
+
+    def add(under, name, path):
+        for child in catalog.children(name):
+            if child in path:
+                continue
+            point = catalog.points[child]
+            item = QTreeWidgetItem(under, [child + ("  (deprecated)" if point.deprecated else "")])
+            item.setData(0, KEY_ROLE, key_prefix + child)
+            item.setData(0, SEARCH_ROLE, search_text(child, point.label))
+            item.setToolTip(0, brick_tooltip(point))
+            add(item, child, path | {child})
+
+    add(parent, "Point", frozenset())
+
+
+def filter_tree(tree: QTreeWidget, text: str, accept: Optional[Callable[[str], bool]] = None) -> int:
+    """
+    Show an item if it matches (every search word in its SEARCH_ROLE text and ``accept(key)``) or
+    one of its descendants does; ancestors shown only for context are greyed. With a search text,
+    branches with hits are expanded. Returns the number of matching selectable items.
+    """
+    words = search_words(text)
+    dim = QBrush(tree.palette().color(QPalette.Disabled, QPalette.Text))
+    normal = QBrush(tree.palette().color(QPalette.Active, QPalette.Text))
+    hits = set()
+
+    def visit(item) -> bool:
+        key = item.data(0, KEY_ROLE)
+        haystack = item.data(0, SEARCH_ROLE) or ""
+        own = key is not None and all(w in haystack for w in words) and (accept is None or accept(key))
+        child_hit = False
+        for i in range(item.childCount()):
+            child_hit = visit(item.child(i)) or child_hit
+        shown = own or child_hit
+        if key is None and not words and accept is None:
+            shown = True                        # empty headers stay without a filter
+        item.setHidden(not shown)
+        item.setForeground(0, normal if own or key is None else dim)
+        item.setData(0, MATCH_ROLE, own)
+        if words and child_hit:
+            item.setExpanded(True)
+        if own:
+            hits.add(key)
+        return shown
+
+    tree.setUpdatesEnabled(False)
+    for i in range(tree.topLevelItemCount()):
+        visit(tree.topLevelItem(i))
+    tree.setUpdatesEnabled(True)
+    return len(hits)
+
+
+def find_item(tree: QTreeWidget, key: str) -> Optional[QTreeWidgetItem]:
+    it = QTreeWidgetItemIterator(tree)
+    while it.value() is not None:
+        if it.value().data(0, KEY_ROLE) == key:
+            return it.value()
+        it += 1
+    return None
+
+
+def reveal(tree: QTreeWidget, item: QTreeWidgetItem) -> None:
+    """Expand the parents of ``item``, select it and scroll to it (without emitting twice)."""
+    parent = item.parent()
+    while parent is not None:
+        parent.setExpanded(True)
+        parent = parent.parent()
+    tree.setCurrentItem(item)
+    tree.scrollToItem(item, QTreeWidget.PositionAtCenter)
+
+
+class SearchField(QLineEdit):
+    """Line edit with clear button and a debounced ``searchChanged(text)`` signal.
+    Down arrow moves the focus into the attached tree."""
+
+    searchChanged = Signal(str)
+
+    def __init__(self, placeholder="", parent=None):
+        super().__init__(parent)
+        self.setPlaceholderText(placeholder)
+        self.setClearButtonEnabled(True)
+        self.tree: Optional[QTreeWidget] = None
+        self._timer = QTimer(self)
+        self._timer.setSingleShot(True)
+        self._timer.setInterval(150)
+        self._timer.timeout.connect(lambda: self.searchChanged.emit(self.text()))
+        self.textChanged.connect(lambda _: self._timer.start())
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Down and self.tree is not None:
+            self._timer.stop()
+            self.searchChanged.emit(self.text())
+            it = QTreeWidgetItemIterator(self.tree, QTreeWidgetItemIterator.NotHidden)
+            while it.value() is not None and not it.value().data(0, MATCH_ROLE):
+                it += 1        # first real hit, not a context ancestor
+            if it.value() is not None:
+                self.tree.setCurrentItem(it.value())
+            self.tree.setFocus()
+            return
+        super().keyPressEvent(event)
+
+
+class BrickClassBrowser(QWidget):
+    """
+    Search field + Brick point class hierarchy + description of the selected class.
+    ``set_filter(...)`` with 223P fields enables "Only consistent with the 223P fields".
+    Signals: classSelected(URIRef|None) on selection, classActivated(URIRef) on double-click/Enter.
+    """
+
+    classSelected = Signal(object)
+    classActivated = Signal(object)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.catalog = load_brick_catalog()
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        self.search = SearchField("Search Brick classes, e.g. supply air temp sensor")
+        self.search.searchChanged.connect(lambda _: self._apply_filter())
+        layout.addWidget(self.search)
+        row = QHBoxLayout()
+        self.consistent_only = QCheckBox("Only consistent with the 223P fields")
+        self.consistent_only.setToolTip("Hide classes whose kind, quantity kind or substance contradicts "
+                                        "the datapoint's 223P class, aspect, quantity kind and medium")
+        self.consistent_only.toggled.connect(lambda _: self._apply_filter())
+        self.show_deprecated = QCheckBox("Deprecated")
+        self.show_deprecated.setToolTip("Also show classes deprecated in Brick " + self.catalog.brick_version)
+        self.show_deprecated.toggled.connect(lambda _: self._apply_filter())
+        row.addWidget(self.consistent_only)
+        row.addWidget(self.show_deprecated)
+        row.addStretch(1)
+        self.count = QLabel()
+        self.count.setStyleSheet("color: gray;")
+        row.addWidget(self.count)
+        layout.addLayout(row)
+
+        self.tree = QTreeWidget()
+        self.tree.setHeaderHidden(True)
+        self.tree.setUniformRowHeights(True)
+        self.search.tree = self.tree
+        root = QTreeWidgetItem(self.tree, ["Point"])
+        root.setData(0, SEARCH_ROLE, "point")
+        add_brick_hierarchy(root, self.catalog)
+        root.setExpanded(True)
+        self.tree.currentItemChanged.connect(self._on_current)
+        self.tree.itemActivated.connect(self._on_activated)
+        layout.addWidget(self.tree, 1)
+
+        self.info = QLabel()
+        self.info.setWordWrap(True)
+        self.info.setTextFormat(Qt.RichText)
+        self.info.setMinimumHeight(60)
+        self.info.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        layout.addWidget(self.info)
+
+        self._allowed: Optional[set] = None
+        self.consistent_only.setEnabled(False)
+        self._apply_filter()
+
+    # --- public --------------------------------------------------------------------------
+    def set_filter(self, property_type=None, aspect=None, quantity_kind=None, medium=None, enabled=True):
+        f = dict(property_type=property_type, aspect=aspect, quantity_kind=quantity_kind, medium=medium)
+        f = {k: (rdflib.URIRef(v) if v else None) for k, v in f.items()}
+        self._allowed = {p.name for p in self.catalog.candidates(include_deprecated=True, **f)}
+        self.consistent_only.setEnabled(True)
+        self.consistent_only.setChecked(enabled and any(f.values()))
+        self._apply_filter()
+
+    def set_current(self, uri) -> None:
+        if uri is None:
+            self.tree.setCurrentItem(None)
+            return
+        name = str(uri).split("#")[-1]
+        item = find_item(self.tree, "brick:" + name)
+        if item is not None and item.isHidden():
+            self.consistent_only.setChecked(False)
+            if self.catalog.points.get(name) and self.catalog.points[name].deprecated:
+                self.show_deprecated.setChecked(True)
+        if item is not None:
+            reveal(self.tree, item)
+
+    def current(self) -> Optional[rdflib.URIRef]:
+        item = self.tree.currentItem()
+        key = item.data(0, KEY_ROLE) if item is not None else None
+        return BRICK[key[len("brick:"):]] if key else None
+
+    # --- internals -----------------------------------------------------------------------
+    def _accept(self, key: str) -> bool:
+        name = key[len("brick:"):]
+        point = self.catalog.points.get(name)
+        if point is None:
+            return False
+        if point.deprecated and not self.show_deprecated.isChecked():
+            return False
+        if self.consistent_only.isChecked() and self._allowed is not None and name not in self._allowed:
+            return False
+        return True
+
+    def _apply_filter(self):
+        n = filter_tree(self.tree, self.search.text(), self._accept)
+        self.count.setText(f"{n} classes")
+        item = self.tree.currentItem()
+        if item is not None and not item.isHidden():
+            self.tree.scrollToItem(item)
+
+    def _on_current(self, item, _previous=None):
+        key = item.data(0, KEY_ROLE) if item is not None else None
+        point = self.catalog.points.get(key[len("brick:"):]) if key else None
+        if point is None:
+            self.info.setText("<span style='color:gray'>Select a class – hover for its definition.</span>")
+        else:
+            path = " › ".join(self.catalog.ancestors(point.name))
+            self.info.setText(f"<span style='color:gray'>{path}</span><br>" + brick_tooltip(point))
+        self.classSelected.emit(point.uri if point else None)
+
+    def _on_activated(self, item, _column=0):
+        if item is not None and item.data(0, KEY_ROLE):
+            self.classActivated.emit(self.current())
+
+
+class BrickClassDialog(QDialog):
+    """Pick a Brick point class from the hierarchy (with search). ``choose()`` = convenience."""
+
+    def __init__(self, current=None, parent=None, **fields):
+        super().__init__(parent)
+        self.setWindowTitle("Choose Brick point class")
+        self.resize(560, 640)
+        layout = QVBoxLayout(self)
+        self.browser = BrickClassBrowser()
+        self.browser.set_filter(**fields)
+        self.browser.set_current(current)
+        self.browser.classActivated.connect(lambda _: self.accept())
+        layout.addWidget(self.browser, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        self.none_button = buttons.addButton("No Brick class", QDialogButtonBox.ResetRole)
+        self.none_button.clicked.connect(self._choose_none)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self._none = False
+        self.browser.search.setFocus()
+
+    def _choose_none(self):
+        self._none = True
+        self.accept()
+
+    def selected(self) -> Optional[rdflib.URIRef]:
+        return None if self._none else self.browser.current()
+
+    @staticmethod
+    def choose(parent=None, current=None, **fields):
+        """(accepted, URIRef|None)."""
+        dialog = BrickClassDialog(current, parent, **fields)
+        ok = dialog.exec() == QDialog.Accepted
+        return ok, dialog.selected() if ok else current
+
 
 class BrickClassPicker(QWidget):
-    """Combo (type to search) + 'all' checkbox. Emits classChosen(URIRef or None)."""
+    """Button showing the current Brick class; click → BrickClassDialog (hierarchy, search,
+    "only consistent with the 223P fields", deprecated). Emits classChosen(URIRef or None)."""
 
     classChosen = Signal(object)
 
@@ -36,25 +333,11 @@ class BrickClassPicker(QWidget):
         super().__init__(parent)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        row = QHBoxLayout()
-        self.combo = QComboBox()
-        self.combo.setEditable(True)
-        self.combo.setInsertPolicy(QComboBox.NoInsert)
-        self.combo.setMaxVisibleItems(20)
-        self.combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
-        self.combo.setMinimumContentsLength(18)
-        completer = self.combo.completer()
-        completer.setFilterMode(Qt.MatchContains)
-        completer.setCompletionMode(QCompleter.PopupCompletion)
-        completer.setCaseSensitivity(Qt.CaseInsensitive)
-        self.combo.activated.connect(self._on_activated)
-        row.addWidget(self.combo, 1)
-        self.show_all = QCheckBox("all")
-        self.show_all.setToolTip("Show all Brick point classes, not only those consistent with "
-                                 "the property class, aspect, quantity kind and medium")
-        self.show_all.toggled.connect(lambda _: self._fill())
-        row.addWidget(self.show_all)
-        layout.addLayout(row)
+        self.button = QPushButton()
+        self.button.setStyleSheet("text-align: left; padding: 3px 6px;")
+        self.button.setToolTip("Choose the Brick point class (hierarchy with search)")
+        self.button.clicked.connect(self._browse)
+        layout.addWidget(self.button)
         self.info = QLabel()
         self.info.setWordWrap(True)
         self.info.setStyleSheet("color: gray;")
@@ -72,64 +355,41 @@ class BrickClassPicker(QWidget):
         self._mixed = mixed
         self._filter = dict(property_type=property_type, aspect=aspect,
                             quantity_kind=quantity_kind, medium=medium)
-        self._fill()
+        self._update()
+
+    def current(self):
+        return None if self._mixed else self._current
 
     # --- internals -----------------------------------------------------------------------
 
-    def _fill(self):
-        catalog = load_brick_catalog()
-        f = {k: (rdflib.URIRef(v) if v else None) for k, v in self._filter.items()}
-        if self.show_all.isChecked():
-            points = sorted(catalog.points.values(), key=lambda p: p.name)
-        else:
-            points = catalog.candidates(**f)
-        self.combo.blockSignals(True)
-        self.combo.clear()
-        self.combo.addItem(NO_CLASS, None)
-        names = set()
-        for p in points:
-            text = p.name + ("  (deprecated)" if p.deprecated else "")
-            self.combo.addItem(text, str(p.uri))
-            self.combo.setItemData(self.combo.count() - 1, p.definition or p.label, Qt.ToolTipRole)
-            names.add(str(p.uri))
-        index = 0
-        if self._mixed:
-            self.combo.insertItem(0, MIXED, "mixed")
-        elif self._current is not None:
-            if str(self._current) not in names:   # keep a current class outside the filter
-                point = catalog.get(self._current)
-                text = str(self._current).split("#")[-1] + "  (not matching)"
-                if point is None:
-                    text = str(self._current).split("#")[-1] + "  (unknown in Brick 1.4)"
-                self.combo.insertItem(1, text, str(self._current))
-            index = self.combo.findData(str(self._current))
-        self.combo.setCurrentIndex(max(index, 0))
-        self.combo.blockSignals(False)
-        self._update_info()
-
-    def _update_info(self):
+    def _update(self):
         catalog = load_brick_catalog()
         point = catalog.get(self._current) if self._current is not None and not self._mixed else None
-        text = f"{self.combo.count() - 1} matching classes (Brick {catalog.brick_version})"
+        if self._mixed:
+            text = MIXED
+        elif self._current is None:
+            text = NO_CLASS
+        else:
+            text = str(self._current).split("#")[-1]
+        self.button.setText(text + "  …")
+        self.button.setToolTip((point.definition or point.label) if point is not None and
+                               (point.definition or point.label) else
+                               "Choose the Brick point class (hierarchy with search)")
+        info = ""
         if point is not None and point.deprecated:
-            text = f"<span style='color:#b36b00'>Deprecated in Brick 1.4" + \
+            info = f"<span style='color:#b36b00'>Deprecated in Brick {catalog.brick_version}" + \
                    (f", use {point.replaced_by}" if point.replaced_by else "") + "</span>"
         elif self._current is not None and not self._mixed and point is None:
-            text = "<span style='color:#b36b00'>Class not found in Brick 1.4</span>"
-        self.info.setText(text)
+            info = f"<span style='color:#b36b00'>Class not found in Brick {catalog.brick_version}</span>"
+        self.info.setText(info)
+        self.info.setVisible(bool(info))
 
-    def _on_activated(self, index):
-        data = self.combo.itemData(index)
-        if data == "mixed":
-            return
-        value = rdflib.URIRef(data) if data else None
-        # typed text that matches no entry: ignore
-        if index < 0:
-            return
-        if value == self._current and not self._mixed:
+    def _browse(self):
+        ok, value = BrickClassDialog.choose(self, None if self._mixed else self._current, **self._filter)
+        if not ok or (value == self._current and not self._mixed):
             return
         self._current, self._mixed = value, False
-        self._update_info()
+        self._update()
         self.classChosen.emit(value)
 
 

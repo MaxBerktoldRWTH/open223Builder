@@ -1,5 +1,5 @@
 """
-IFC references on equipment and connections (spec F3 of documentation/IFC_HVAC_IMPORT_SPEC.md):
+IFC references on equipment and connections (IFC import spec F3):
 
 * save/load of ConnectableItem/Connection.ifc_reference, dcterms:identifier → reference;
 * `app/ifc_link.items_by_global_id` (used by *Edit → Find Element…*).

@@ -337,7 +337,9 @@ class SensorActuatorTest(PickerTestBase):
         self.assertIsNone(self.speed.internal_reference)
 
     def test_actuated_by_on_plain_equipment_is_saved(self):
-        self.history.push(rp.add_target_command([self.fan], "actuated_by", self.onoff))
+        # adding an actuatable datapoint to equipment already links it (AddPropertyCommand)
+        self.assertIn(self.onoff.inst_uri, self.fan.actuated_by_uris)
+        self.assertIsNone(rp.add_target_command([self.fan], "actuated_by", self.onoff))     # no duplicate
         g = quiet(scene_to_graph, self.scene)
         self.assertIn((self.fan.inst_uri, S223.actuatedByProperty, self.onoff.inst_uri), g)
 
@@ -356,7 +358,7 @@ class SensorActuatorTest(PickerTestBase):
         self.assertEqual(len(self.actuator.actuated_by_uris), 2)
         lines = rp.relation_lines(self.scene, ("actuates", "actuated_by"))
         self.assertEqual({l.kind for l in lines}, {"actuates", "actuated_by"})
-        self.assertEqual(len(lines), 3)
+        self.assertEqual(len(lines), 5)       # actuator: actuates + 2 commanded by; fan: its 2 datapoints
 
     def _relate_all(self):
         for kind, target in (("observes", self.temp), ("reference", self.coil), ("actuates", self.fan)):

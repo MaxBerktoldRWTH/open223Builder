@@ -15,6 +15,9 @@ from open223Builder.app.scene.commands import OutlineCommand, S223
 from open223Builder.core import polygon as polygon_util
 from open223Builder.core.namespaces import BLDG, short_uuid, to_label
 from open223Builder.app.scene.items.base import EdgeResizeMixin
+import logging
+
+log = logging.getLogger(__name__)
 
 
 class SpaceQuantity:
@@ -109,7 +112,7 @@ class PhysicalSpace(EdgeResizeMixin, QGraphicsItem):
     def add_item(self, item: 'PhysicalSpace') -> bool:
         """s223:contains another PhysicalSpace. Only the relation; both stay independent on the canvas."""
         if not isinstance(item, PhysicalSpace) or item is self:
-            print(f"Error: PhysicalSpace '{self.label}' cannot contain item of type {type(item)}.")
+            log.error(f"Error: PhysicalSpace '{self.label}' cannot contain item of type {type(item)}.")
             return False
         if item in self.contained_items:
             return False

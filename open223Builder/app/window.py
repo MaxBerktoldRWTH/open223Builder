@@ -27,6 +27,7 @@ from open223Builder.app.live_validation import LiveValidator
 from open223Builder.app.panels import bactwin_ui, view_options
 from open223Builder.app.panels.datapoints import DatapointBrowser
 from open223Builder.app.panels.entity_browser import EntityBrowser
+from open223Builder.app.autosave import Autosaver
 from open223Builder.app.panels.inspector import PropertyPanel
 from open223Builder.app.panels.points import PointListBrowser, attach_point
 from open223Builder.app.panels.query_panel import QueryPanel
@@ -37,18 +38,22 @@ from open223Builder.app.panels.validation_panel import ValidationPanel, find_ite
 from open223Builder.app.persistence import load_from_turtle, save_to_turtle, scene_to_graph
 from open223Builder.app.scene import canvas_settings, ifc_link, layers, pages as pagesmod, relations
 from open223Builder.app.scene.canvas import Canvas
-from open223Builder.app.scene.commands import ChangeAttributeCommand, CompoundCommand, InsertItemsCommand
+from open223Builder.app.scene.commands import ChangeAttributeCommand, CompoundCommand, InsertItemsCommand, layout_only
 from open223Builder.app.scene.items import (
     CanvasProperties, ConnectableItem, Connection, ConnectionPoint, DomainSpace, PhysicalSpace, Selection,
     SystemItem, shift_bends
 )
 from open223Builder.app.scene.proxies import is_proxy, model_item
 from open223Builder.core.namespaces import to_label
-from open223Builder.core.validation import INSTANCE, MAIN_LABEL, S223Validator, ShapesSource
+from open223Builder.core import pipeline
+from open223Builder.core.validation import MAIN_LABEL, S223Validator
 
 # re-exported for scripts and tests that import them from here (old location)
 from open223Builder.app.scene.diagram_scene import DiagramScene  # noqa: F401,E402
 from open223Builder.app.util import find_status_bar, popup, push_command_to_scene  # noqa: F401,E402
+import logging
+
+log = logging.getLogger(__name__)
 
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -79,12 +84,14 @@ class DiagramApplication(QMainWindow):
         self._load_canvas_defaults()
         CanvasProperties.show_grid = self.settings.value("canvas/show_grid", True, type=bool)
         CanvasProperties.enable_grid = self.settings.value("canvas/snap", True, type=bool)
-        self.validator = S223Validator()
-        # 223P + conventions (F7) + REQ rules offered once; ontologies app-wide, instances per project
-        sources = knowledge_ui.offer_req_shapes(self.settings, shapes_ui.load_sources(self.settings))
-        shapes_ui.save_sources(self.settings, sources)
-        self.validator.set_sources(sources)
-        self.validator.set_ontologies(knowledge_ui.load_ontologies(self.settings))
+        # validation pipeline (core/pipeline.py): app rows from the settings, project rows from the model file
+        # (scene.project_pipeline), session rows (<model>.shapes.ttl); combined by _sync_pipeline
+        self.app_files = knowledge_ui.load_pipeline(self.settings)
+        self.app_passes = knowledge_ui.load_passes(self.settings)      # pass names, on / off
+        self._session_files = []
+        pipeline.MTIME_TTL = 5.0    # reuse file dates for a few seconds per run; F5 / Reload look again
+        self.validator = S223Validator(files=self.app_files, passes=self.app_passes,
+                                       skipped_checks=self.settings.value("validation/skipped_checks", [], type=list) or [])
 
         self.current_file: Optional[str] = None
         self._saved_state = None
@@ -96,8 +103,9 @@ class DiagramApplication(QMainWindow):
         self._setup_live_validation()
         self.canvas.command_history.listeners.append(self._on_history_changed)
         self._update_title()
+        self.autosaver = Autosaver(self)          # app/autosave.py; recovery offered by __main__
 
-        # size when restored from maximized: 80 % of the screen, centered (main.py shows it maximized)
+        # size when restored from maximized: 80 % of the screen, centered (__main__.py shows it maximized)
         screen = QApplication.primaryScreen()
         if screen is not None:
             area = screen.availableGeometry()
@@ -164,7 +172,7 @@ class DiagramApplication(QMainWindow):
             try:
                 self.point_browser.load(last)
             except Exception as e:
-                print(f"Could not reload point list {last}: {e}")
+                log.error(f"Could not reload point list {last}: {e}")
 
     def _load_point_list_dialog(self):
         path, _ = QFileDialog.getOpenFileName(self, "Load Brick/BACnet point list", self._last_dir(),
@@ -595,7 +603,7 @@ class DiagramApplication(QMainWindow):
 
     def _setup_toolbar(self):
         """Main toolbar, grouped left to right: file · history · import · view · model · validation
-        (documentation/UI_LAYOUT_PROPOSAL.md, section 4)."""
+        """
         toolbar = self.addToolBar("Main Toolbar")
         toolbar.setObjectName("tools_toolbar")
         toolbar.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
@@ -728,7 +736,7 @@ class DiagramApplication(QMainWindow):
 
     def _setup_menu_bar(self):
         """Menu bar: File · Edit · View · Model · Arrange · Datapoints · Validate · Help
-        (documentation/UI_LAYOUT_PROPOSAL.md, section 3). Every action of the context menus and panel
+        Every action of the context menus and panel
         buttons is reachable here as well, with its shortcut."""
         menu_bar = self.menuBar()
         act = self._action
@@ -895,10 +903,14 @@ class DiagramApplication(QMainWindow):
         validation_menu.addAction(live_menu_action)
         validation_menu.addSeparator()
         validation_menu.addAction(act("Show Findings", lambda: self._raise_dock(self.validation_dock)))
+        validation_menu.addAction(act("Save Validation Report…", lambda: self.validation_panel.save_report(
+            model_path=self.current_file or ""), tip="Save the findings of the last run (.ttl, .csv, .md)"))
+        validation_menu.addAction(act("Copy Findings to Clipboard", lambda: self.validation_panel.copy_to_clipboard(),
+                                      tip="Selected findings (none selected: all shown) as tab-separated text"))
         validation_menu.addAction(act("Query Reasoned Graph…", self._show_query_panel))
         validation_menu.addSeparator()
         self.knowledge_graphs_action = act("Knowledge Graphs…", self._knowledge_graphs_dialog, "Ctrl+Shift+F5",
-                                           "Shapes files, ontologies and instance data (e.g. a room book)")
+                                           "Validation pipeline: knowledge files, the pass each runs in and the passes it is data for")
         validation_menu.addAction(self.knowledge_graphs_action)
         self.validation_settings_action = act("Validation Settings…", self._validation_settings_dialog, "Ctrl+F5",
                                               "Live validation, canvas markers, shown severities")
@@ -955,7 +967,7 @@ class DiagramApplication(QMainWindow):
 
     # --- panel layout (dock state) ---------------------------------------------------------
 
-    DOCK_STATE_VERSION = 1      # bump when docks are added, renamed or regrouped
+    DOCK_STATE_VERSION = 3      # bump when docks are added, renamed or regrouped (3: Automation dock removed)
 
     def _restore_panel_layout(self):
         """Called once the window has its size: remember the default arrangement (Reset Panel Layout),
@@ -1042,7 +1054,7 @@ class DiagramApplication(QMainWindow):
 
     def _open_cheat_sheet(self):
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                            "ASHRAE-223-Cheat-Sheet.md")
+                            "documentation", "ASHRAE-223-Cheat-Sheet.md")
         if not os.path.isfile(path) or not QDesktopServices.openUrl(QUrl.fromLocalFile(path)):
             QMessageBox.information(self, "223P Cheat Sheet", f"Cheat sheet not found:\n{path}")
 
@@ -1084,7 +1096,7 @@ class DiagramApplication(QMainWindow):
 
     def _setup_status_bar(self):
         """Right side of the status bar: page · zoom · element count, validation badge (click → findings),
-        live validation toggle (documentation/UI_LAYOUT_PROPOSAL.md, section 9)."""
+        live validation toggle."""
         bar = self.statusBar()
         self.view_info = QLabel()
         self.view_info.setToolTip("Current page, zoom and number of elements in the model")
@@ -1136,24 +1148,37 @@ class DiagramApplication(QMainWindow):
         self.live_validator.results.connect(self._on_validation_results)
         self.live_validator.reasoned.connect(self.query_panel.set_graph)
         self.live_validator.error.connect(self._on_validation_error)
+        for box in (self.validation_panel.show_violation, self.validation_panel.show_warning):
+            box.toggled.connect(self._on_severity_filter_changed)
         self.live_validator.enabled = self.live_validation_action.isChecked()
         self.live_validator.warm_up()
         if not self.live_validator.enabled:
             self.validation_status.setText("223P: live validation off")
 
     def _quiet_scene_graph(self):
-        self._sync_instances()
+        self._sync_pipeline()
         with contextlib.redirect_stdout(io.StringIO()):
             return scene_to_graph(self.canvas.scene)
 
-    def _sync_instances(self):
-        """Instance files of the project (scene.instance_files) -> validator (read by the worker per run)."""
-        paths = list(getattr(self.canvas.scene, 'instance_files', []) or [])
-        if [s.path for s in self.validator.instances] != paths:
-            self.validator.set_instances([ShapesSource(p, kind=INSTANCE) for p in paths])
+    def _effective_files(self):
+        """App rows + project rows of the model (or only those when it overrides) + session rows."""
+        return pipeline.effective_pipeline(self.app_files, getattr(self.canvas.scene, 'project_pipeline', None),
+                                           self._session_files)
+
+    def _effective_passes(self):
+        return pipeline.effective_passes(self.app_passes, getattr(self.canvas.scene, 'project_pipeline', None))
+
+    def _sync_pipeline(self):
+        """Pipeline of the current model -> validator (read by the worker per run)."""
+        files, passes = self._effective_files(), self._effective_passes()
+        key = lambda fs, ps: pipeline.encode_files(fs) + [f.path for f in fs if f.session_only] + \
+            pipeline.encode_passes(ps)
+        if key(files, passes) != key(self.validator.files, self.validator.passes):
+            self.validator.set_files(files, passes)
 
     def _validate_model(self):
         self.validation_dock.show()
+        pipeline.forget_mtimes()    # a manual run always sees edited knowledge files
         self.live_validator.run_now()
 
     def _show_query_panel(self):
@@ -1166,6 +1191,7 @@ class DiagramApplication(QMainWindow):
         self.settings.setValue("validation/live", enabled)
         self.live_validator.set_enabled(enabled)
         if not enabled:
+            self._markers_live = False      # severity filter toggles must not bring stale badges back
             self.canvas.scene.set_validation_markers({})
             self.validation_status.setText("223P: live validation off")
 
@@ -1175,17 +1201,46 @@ class DiagramApplication(QMainWindow):
         self.canvas.scene.update()
 
     def _source_colors(self) -> dict:
-        """label -> colour of every further shapes file (default violet)."""
-        return {s.label: (s.color or knowledge_ui.DEFAULT_COLOR) for s in self.validator.sources[1:]}
+        """label -> colour of every row that runs as shapes (default violet; 223P keeps red / orange)."""
+        colors = self.validator.source_colors()
+        return {label: colors.get(label, knowledge_ui.DEFAULT_COLOR)
+                for label in self.validator.running_labels if label != MAIN_LABEL}
 
     def _on_validation_results(self, findings, elapsed):
         self._findings = findings
+        self._markers_live = True
+        self._refresh_validation_markers()
+
+        counts = self.validation_panel.show_findings(findings, elapsed)
+        colors = self._source_colors()
+        main = [f for f in findings if f.source == MAIN_LABEL]
+        violations = sum(f.severity == "Violation" for f in main)
+        warnings = sum(f.severity == "Warning" for f in main)
+        color = "#c82828" if violations else ("#c88200" if warnings else "#2a8a2a")
+        text = f"<span style='color:{color}'>223P: {violations} violation(s), {warnings} warning(s)</span>"
+        for label in self.validator.running_labels:
+            if label == MAIN_LABEL:
+                continue
+            n = sum(f.source == label and f.severity in ("Violation", "Warning") for f in findings)
+            text += f" | <span style='color:{colors.get(label, knowledge_ui.DEFAULT_COLOR)}'>{label}: {n}</span>"
+        self.validation_status.setText(text)
+
+    def _on_severity_filter_changed(self, _checked=False):
+        """Panel *Show violations / warnings* also hides/shows the canvas badges and item tooltips."""
+        if getattr(self, '_markers_live', False):
+            self._refresh_validation_markers()
+
+    def _refresh_validation_markers(self):
+        """Canvas badges + item tooltips from `self._findings`, limited to the severities shown in the panel."""
+        findings = self._findings
+        panel = self.validation_panel
+        shown = {"Violation": panel.show_violation.isChecked(), "Warning": panel.show_warning.isChecked()}
         # badge: worst 223P finding (red/orange); only findings of further shapes -> badge in that file's colour
         colors = self._source_colors()
         markers, messages = {}, {}
         rank = lambda key: {"Violation": 0, "Warning": 1}.get(key, 2)
         for finding in findings:
-            if finding.severity not in ("Violation", "Warning") or finding.focus_node is None:
+            if not shown.get(finding.severity, False) or finding.focus_node is None:
                 continue
             uri = finding.focus_node
             if finding.source == MAIN_LABEL:
@@ -1214,19 +1269,6 @@ class DiagramApplication(QMainWindow):
             elif item.toolTip():
                 item.setToolTip("")
 
-        counts = self.validation_panel.show_findings(findings, elapsed)
-        main = [f for f in findings if f.source == MAIN_LABEL]
-        violations = sum(f.severity == "Violation" for f in main)
-        warnings = sum(f.severity == "Warning" for f in main)
-        color = "#c82828" if violations else ("#c88200" if warnings else "#2a8a2a")
-        text = f"<span style='color:{color}'>223P: {violations} violation(s), {warnings} warning(s)</span>"
-        for source in self.validator.sources[1:]:
-            if not source.enabled:
-                continue
-            n = sum(f.source == source.label and f.severity in ("Violation", "Warning") for f in findings)
-            text += f" | <span style='color:{colors.get(source.label, knowledge_ui.DEFAULT_COLOR)}'>{source.label}: {n}</span>"
-        self.validation_status.setText(text)
-
     def _on_validation_error(self, message):
         self.validation_panel.show_error(message)
         self.validation_status.setText("<span style='color:#c82828'>223P: validation error</span>")
@@ -1248,13 +1290,20 @@ class DiagramApplication(QMainWindow):
         """One window for live validation, markers, shown severities and the shapes files."""
         panel = self.validation_panel
         dialog = shapes_ui.ValidationSettingsDialog(
-            self.validator.sources, live=self.live_validation_action.isChecked(),
+            self.validator.running_labels, live=self.live_validation_action.isChecked(),
             markers=self.markers_action.isChecked(), show_info=panel.show_info.isChecked(),
             show_violation=panel.show_violation.isChecked(), show_warning=panel.show_warning.isChecked(),
-            parent=self, knowledge_callback=self._knowledge_graphs_dialog)
+            parent=self, knowledge_callback=self._knowledge_graphs_dialog,
+            skipped_checks=self.validator.skipped_checks)
         if dialog.exec() != QDialog.Accepted:
             return
         v = dialog.values()
+        if set(v['skipped_checks']) != set(self.validator.skipped_checks):
+            self.settings.setValue("validation/skipped_checks", list(v['skipped_checks']))
+            self.validator.set_skipped_checks(v['skipped_checks'])
+            self.live_validator.warm_up()
+            if not v['validate_now'] and self.live_validation_action.isChecked():
+                self.live_validator.schedule()
         self.markers_action.setChecked(v['markers'])
         panel.show_violation.setChecked(v['show_violation'])
         panel.show_warning.setChecked(v['show_warning'])
@@ -1264,35 +1313,41 @@ class DiagramApplication(QMainWindow):
             self._validate_model()
 
     def _knowledge_graphs_dialog(self):
-        """*Validate → Knowledge Graphs…*: shapes (app), ontologies (app), instance files (project, undoable)."""
+        """*Validate → Knowledge Graphs…*: the pipeline table; app rows -> settings, project rows -> model (undoable)."""
         scene = self.canvas.scene
+        project = getattr(scene, 'project_pipeline', None) or pipeline.ProjectPipeline()
         dialog = knowledge_ui.KnowledgeGraphsDialog(
-            self.validator.sources, self.validator.ontologies,
-            [ShapesSource(p, kind=INSTANCE) for p in scene.instance_files],
-            model_path=self.current_file or "", parent=self)
+            self._effective_files(), model_path=self.current_file or "", parent=self,
+            last_passes=self.validator.last_passes, project_override=project.override,
+            passes=self._effective_passes())
         if dialog.exec() != QDialog.Accepted:
             return
         v = dialog.values()
-        key = lambda sources: [(s.path, s.enabled, s.label, s.color) for s in sources]
+        files = [f for f in v['files'] if not f.session_only]
+        self._session_files = [f for f in v['files'] if f.session_only]
         changed = False
-        if key(v['shapes']) != key(self.validator.sources):
-            self.validator.set_sources(v['shapes'])
-            shapes_ui.save_sources(self.settings, self.validator.sources)
+        app_files = [f for f in files if not f.project]
+        if not v['project_override'] and pipeline.encode_files(app_files) != pipeline.encode_files(self.app_files):
+            self.app_files = app_files
+            knowledge_ui.save_pipeline(self.settings, self.app_files)
             changed = True
-        if key(v['ontologies']) != key(self.validator.ontologies):
-            self.validator.set_ontologies(v['ontologies'])
-            knowledge_ui.save_ontologies(self.settings, self.validator.ontologies)
+        if not v['project_override'] and pipeline.encode_passes(v['passes']) != pipeline.encode_passes(self.app_passes):
+            self.app_passes = list(v['passes'])
+            knowledge_ui.save_passes(self.settings, self.app_passes)
             changed = True
-        instance_paths = [s.path for s in v['instances']]
-        if instance_paths != list(scene.instance_files):
+        new_project = pipeline.ProjectPipeline(tuple(f for f in files if f.project), bool(v['project_override']),
+                                               tuple(v['passes']) if v['project_override'] else ())
+        if pipeline.encode_files(new_project.files) != pipeline.encode_files(project.files) or \
+                new_project.override != project.override or \
+                pipeline.encode_passes(new_project.passes) != pipeline.encode_passes(project.passes):
             # project data: one undo step, marks the model modified, triggers live validation
-            self.canvas.command_history.push(ChangeAttributeCommand([scene], 'instance_files', instance_paths))
+            self.canvas.command_history.push(ChangeAttributeCommand([scene], 'project_pipeline', new_project))
             changed = True
+        self._sync_pipeline()
         self.validation_panel.source_colors = self._source_colors()
         if changed:
             self.live_validator.warm_up()
-            enabled = [s.label for s in self.validator.sources if s.enabled]
-            self._output_to_status_bar(f"Validating against: {', '.join(enabled)}")
+            self._output_to_status_bar(f"Validating with: {', '.join(self.validator.running_labels)}")
         if v['validate_now']:
             self._validate_model()
         elif changed and self.live_validation_action.isChecked():
@@ -1300,13 +1355,10 @@ class DiagramApplication(QMainWindow):
 
     def _use_model_shapes(self, model_path):
         """<model>.shapes.ttl next to the opened model is validated as well (session only)."""
-        sources = [s for s in self.validator.sources if not getattr(s, 'session_only', False)]
-        extra = shapes_ui.model_shapes_for(model_path)
-        if extra is not None:
-            sources.append(extra)
-        if [s.path for s in sources] != [s.path for s in self.validator.sources]:
-            self.validator.set_sources(sources)
-            self.live_validator.warm_up()
+        extra = knowledge_ui.model_shapes_for(model_path)
+        self._session_files = [extra] if extra is not None else []
+        self._sync_pipeline()
+        self.live_validator.warm_up()
 
     # --- Document state -------------------------------------------------------------
 
@@ -1316,6 +1368,22 @@ class DiagramApplication(QMainWindow):
     def _mark_saved(self):
         self._saved_state = self.canvas.command_history.state()
         self._update_title()
+        if getattr(self, 'autosaver', None) is not None:
+            self.autosaver.discard()
+
+    def recover_autosave(self, path: str, original: Optional[str]) -> bool:
+        """Open an autosave of a crashed session as an unsaved model that remembers its original file."""
+        last_dir = self.settings.value("files/last_dir", "", type=str)
+        if not self.open_file(path, ask_to_save=False):
+            return False
+        self._remove_recent_file(os.path.abspath(path))
+        if last_dir:
+            self.settings.setValue("files/last_dir", last_dir)
+        self.current_file = original if original and os.path.isdir(os.path.dirname(original)) else None
+        self._saved_state = object()      # sentinel: counts as modified until saved
+        self._update_title()
+        self._output_to_status_bar("Recovered unsaved changes – save to keep them")
+        return True
 
     def _update_title(self):
         name = os.path.basename(self.current_file) if self.current_file else "Untitled"
@@ -1325,6 +1393,9 @@ class DiagramApplication(QMainWindow):
     def _on_history_changed(self):
         # keep connections attached after undo/redo of moves, resizes and re-parenting
         scene = self.canvas.scene
+        if layout_only(self.canvas.command_history.last_command):
+            self._on_layout_changed()
+            return
         relations.refresh_z_order(scene)
         scene.pages.refresh()       # proxies, where connections are drawn, page references (also re-routes)
         self._sync_page_tabs()
@@ -1344,6 +1415,17 @@ class DiagramApplication(QMainWindow):
         self.query_panel.set_model_token(self._model_revision)
         self.live_validator.schedule()
 
+    def _on_layout_changed(self):
+        """Cheap path of _on_history_changed for layout-only commands (moves, rotation, resize, routes,
+        port and tag positions): the 223P model is unchanged, so trees, datapoint lists, element count
+        and validation are not refreshed."""
+        scene = self.canvas.scene
+        scene.pages.refresh()       # proxies and connection routes follow the moved elements
+        self._refresh_canvas_tabs()   # interior sheets grow to their content
+        scene.sync_maps_to_links()
+        canvas_settings.grow_to_content(scene)
+        scene.update()
+        self._update_title()
     def _open_inside_selected(self):
         equipment = [model_item(i) for i in self.canvas.scene.selectedItems()
                      if relations.is_equipment(model_item(i))]
@@ -1366,6 +1448,7 @@ class DiagramApplication(QMainWindow):
     def closeEvent(self, event):
         if self._maybe_save():
             self._save_panel_layout()
+            self.autosaver.shutdown()
             self.live_validator.shutdown()
             self.query_panel.shutdown()
             event.accept()
@@ -1390,7 +1473,7 @@ class DiagramApplication(QMainWindow):
         self.canvas.scene.canvas_width = CanvasProperties.width
         self.canvas.scene.canvas_height = CanvasProperties.height
         self.canvas._draw_grid()
-        self.canvas.scene.instance_files = []     # project data (knowledge_ui) belongs to the cleared model
+        self.canvas.scene.project_pipeline = pipeline.ProjectPipeline()   # project rows belong to the cleared model
         self._findings = []
 
     # --- File actions -----------------------------------------------------------------
@@ -1433,6 +1516,10 @@ class DiagramApplication(QMainWindow):
             QApplication.restoreOverrideCursor()
 
         if not success:
+            # the canvas was already cleared (possibly half-loaded): never let Save write it over the previous file
+            self.current_file = None
+            self._saved_state = object()      # sentinel: never equal to a history state -> counts as modified
+            self._update_title()
             QMessageBox.warning(self, "Open", f"Could not load the diagram from:\n{filepath}")
             return False
 
@@ -1442,8 +1529,9 @@ class DiagramApplication(QMainWindow):
                                      loaded.get('height', self.canvas.scene.canvas_height),
                                      loaded.get('grid_size'))
         canvas_settings.grow_to_content(self.canvas.scene)
-        self.canvas.scene.instance_files = list(self.canvas.scene.loaded_instance_files or [])
-        missing = [p for p in self.canvas.scene.instance_files if not os.path.isfile(p)]
+        self.canvas.scene.project_pipeline = self.canvas.scene.loaded_project_pipeline or pipeline.ProjectPipeline()
+        project_files = self.canvas.scene.project_pipeline.files
+        missing = [f.path for f in project_files if not os.path.exists(f.path)]
         self.current_file = filepath
         self._use_model_shapes(filepath)
         self.canvas.command_history.clear()       # also creates the page tabs (_on_history_changed)
@@ -1462,8 +1550,8 @@ class DiagramApplication(QMainWindow):
             notes.append(f"{report['unplaced']} item(s) without layout")
         if report.get('not_drawn'):
             notes.append(f"{report['not_drawn']} element(s) not drawn, kept unchanged in the file")
-        if self.canvas.scene.instance_files:
-            notes.append(f"{len(self.canvas.scene.instance_files)} instance file(s)"
+        if project_files:
+            notes.append(f"{len(project_files)} project knowledge file(s)"
                          + (f", {len(missing)} missing" if missing else ""))
         self._output_to_status_bar(f"Opened {os.path.basename(filepath)}" + (f" – {'; '.join(notes)}" if notes else ""))
         return True
@@ -1554,9 +1642,7 @@ class DiagramApplication(QMainWindow):
         """Own validator for exports (the live one runs in another thread); prepared shapes are kept."""
         if getattr(self, '_export_validator_instance', None) is None:
             self._export_validator_instance = S223Validator()
-        self._export_validator_instance.set_sources(self.validator.sources)
-        self._export_validator_instance.set_ontologies(self.validator.ontologies)
-        self._export_validator_instance.set_instances(self.validator.instances)
+        self._export_validator_instance.set_files(self._effective_files())
         return self._export_validator_instance
 
     def _export_rdf(self):
@@ -1568,7 +1654,7 @@ class DiagramApplication(QMainWindow):
         selected = [i for i in selected if getattr(i, 'inst_uri', None) is not None]
         with contextlib.redirect_stdout(io.StringIO()):
             graph = scene_to_graph(scene)
-        labels = ", ".join(s.label for s in self.validator.sources if s.enabled)
+        labels = ", ".join(self.validator.running_labels)
         dialog = rdf_export_dialog.RdfExportDialog(
             rdf_export_dialog.load_options(self.settings), rdf_export.used_namespaces(graph),
             report_sources=labels, has_selection=bool(selected), parent=self)
@@ -1748,7 +1834,8 @@ class DiagramApplication(QMainWindow):
     def _preferences_dialog(self):
         """Edit → Preferences… (app/dialogs/preferences.py)."""
         from open223Builder.app.dialogs.preferences import PreferencesDialog
-        PreferencesDialog(self).exec()
+        if PreferencesDialog(self).exec() == QDialog.Accepted:
+            self.autosaver.apply_settings()
 
     def _canvas_settings_dialog(self):
         scene = self.canvas.scene

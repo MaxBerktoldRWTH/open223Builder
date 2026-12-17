@@ -3,13 +3,13 @@ Save / load: canvas items <-> RDF graph (223P model + `visu:` layout).
 
 `scene_to_graph`, `load_from_turtle`, `save_to_turtle` (DEVELOPER_GUIDE section 6).
 """
-import traceback
 
 import rdflib
 from PySide6.QtCore import QPointF
 from PySide6.QtWidgets import QGraphicsScene
 from rdflib import Literal
 
+from open223Builder.core import pipeline
 from open223Builder.app.dialogs import knowledge_ui
 from open223Builder.app.scene import relation_picker, relations
 from open223Builder.app.scene.items import CanvasProperties, ConnectableItem, Connection, ConnectionPoint, DomainSpace, PhysicalSpace, Property, SpaceQuantity, SystemItem, ZoneItem, bends_from_text, bends_to_text, shift_bends
@@ -17,22 +17,31 @@ from open223Builder.core.library import svg_library
 from open223Builder.core import bactwin, brick as brickmod, model_io, polygon as polygon_util
 from open223Builder.core.catalog import load_catalog
 from open223Builder.core.media import media_compatible
-from open223Builder.core.namespaces import BLDG, QUDT, RDF, RDFS, S223, VISU, bind_namespaces, short_uuid
+from open223Builder.core.namespaces import BLDG, QUDT, RDF, RDFS, REF, S223, VISU, bind_namespaces, short_uuid
 from open223Builder.ifc import reference as ifcmod
+import logging
+
+log = logging.getLogger(__name__)
 
 
 def save_to_turtle(scene: QGraphicsScene, filepath: str) -> bool:
     """Serialize the scene to a Turtle file. Returns True on success."""
     g = scene_to_graph(scene)
-    for path in getattr(scene, 'instance_files', None) or []:     # knowledge_ui: instance data of the project
-        g.add((VISU.canvas, VISU.instanceFile, Literal(knowledge_ui.relative_instance_path(path, filepath))))
+    project = getattr(scene, 'project_pipeline', None)        # project rows of the validation pipeline
+    if project is not None:
+        for value in pipeline.encode_files(project.files, base=filepath):
+            g.add((VISU.canvas, VISU.knowledgeFile, Literal(value)))
+        if project.override:
+            g.add((VISU.canvas, VISU.pipelineOverride, Literal(True)))
+            for value in pipeline.encode_passes(project.passes):
+                g.add((VISU.canvas, VISU.pipelinePass, Literal(value)))
     try:
         g.serialize(destination=filepath, format="turtle")
-        print(f"Canvas saved successfully to {filepath} with {len(g)} triples.")
+        log.debug(f"Canvas saved successfully to {filepath} with {len(g)} triples.")
         return True
     except Exception as e:
-        print(f"Error saving canvas to {filepath}: {e}")
-        traceback.print_exc()
+        log.error(f"Error saving canvas to {filepath}: {e}")
+        log.debug("traceback", exc_info=True)
         return False
 
 
@@ -71,6 +80,34 @@ def _loadable_pair(a, b) -> bool:
     return media_compatible(a.medium, b.medium)
 
 
+# Roles that decide the supply/return colors (library.role_color): preferred as primary `role` on load
+_COLOR_ROLES = (S223['Role-Supply'], S223['Role-Return'])
+
+
+def item_roles(item) -> list:
+    """All s223:hasRole values of an item: the primary `role` first, then `extra_roles` (no duplicates)."""
+    roles = []
+    for role in [getattr(item, 'role', None)] + list(getattr(item, 'extra_roles', None) or []):
+        if role is not None and role not in roles:
+            roles.append(role)
+    return roles
+
+
+def split_roles(roles) -> tuple:
+    """(primary, extra roles) for the s223:hasRole values read from a file. RDF keeps no order, so the
+    primary is chosen deterministically: Role-Supply / Role-Return first (they color pipes and ports),
+    else the alphabetically first role; the rest stay in `extra_roles` (sorted)."""
+    roles = sorted({r for r in roles if isinstance(r, rdflib.URIRef)}, key=str)
+    if not roles:
+        return None, []
+    primary = next((r for r in roles if r in _COLOR_ROLES), roles[0])
+    return primary, [r for r in roles if r != primary]
+
+
+def _read_roles(g, subject) -> tuple:
+    return split_roles(g.objects(subject, S223.hasRole))
+
+
 def _value_node(prop):
     """
     RDF node for s223:hasValue. The value read from a file (any datatype, or an IRI such as an
@@ -89,27 +126,6 @@ def _value_node(prop):
     if text.lower() in ('true', 'false'):
         return Literal(text.lower() == 'true')
     return Literal(text)
-
-
-def _internal_reference(g: rdflib.Graph, value):
-    """s223:hasInternalReference value from a file -> Property IRI, None, or the free text (str) of a
-    literal written by older versions that names no property of the file."""
-    if value is None or isinstance(value, rdflib.URIRef):
-        return value
-    text = str(value).strip()
-    if not text:
-        return None
-    candidates = [text]
-    if ":" in text and "://" not in text:
-        try:
-            candidates.append(str(g.namespace_manager.expand_curie(text)))
-        except (ValueError, TypeError):
-            pass
-    for candidate in candidates:
-        uri = rdflib.URIRef(candidate)
-        if any(t in Property.allowed_types for t in g.objects(uri, RDF.type)):
-            return uri
-    return text
 
 
 def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
@@ -178,8 +194,9 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
             g.add((item_uri, RDFS.label, Literal(item.label, datatype=rdflib.XSD.string)))
         if hasattr(item, "comment") and item.comment:
             g.add((item_uri, RDFS.comment, Literal(item.comment, datatype=rdflib.XSD.string)))
-        if getattr(item, "role", None) and getattr(item, "supports_role", True):
-            g.add((item_uri, S223.hasRole, item.role))
+        if getattr(item, "supports_role", True):
+            for role in item_roles(item):       # primary role + extra_roles
+                g.add((item_uri, S223.hasRole, role))
         # Add type triple here as well for consistency
         if hasattr(item, "type_uri") and item.type_uri:
             g.add((item_uri, RDF.type, item.type_uri))
@@ -207,6 +224,8 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
 
         if prop.aspect:
             g.add((prop_uri, S223.hasAspect, prop.aspect))
+        for aspect in getattr(prop, 'extra_aspects', ()):
+            g.add((prop_uri, S223.hasAspect, aspect))       # 223P allows several aspects (e.g. Delta + Setpoint)
         if getattr(prop, 'enumeration_kind', None):
             g.add((prop_uri, S223.hasEnumerationKind, prop.enumeration_kind))
             for triple in bactwin.enumeration_kind_triples(prop.enumeration_kind):
@@ -254,6 +273,12 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
         target = getattr(cp, 'maps_to', None)
         if target is not None and target.scene() is not None and target.connectable in exported:
             g.add((cp_uri, S223.mapsTo, target.inst_uri))
+            bends = getattr(cp, 'maps_to_bends', None)
+            if bends is not None and sheets is not None:   # manual mapsTo route, sheet-relative
+                origin = sheets.rect(target.connectable).topLeft()
+                g.add((cp_uri, VISU.mapsToRouteBends,
+                       Literal(bends_to_text(shift_bends(bends, -origin.x(), -origin.y())),
+                               datatype=rdflib.XSD.string)))
 
         paired = getattr(cp, 'paired_with', None)
         if paired is not None and paired.scene() is not None and paired.connectable in exported:
@@ -275,11 +300,11 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
     # --- Main Saving Logic ---
 
     # Pass 1: Process ConnectableItems (Equipment and DomainSpaces)
-    print("Saving: Processing ConnectableItems...")
+    log.debug("Saving: Processing ConnectableItems...")
     for item in all_items:
         if isinstance(item, ConnectableItem) and item.inst_uri not in processed_uris:
             item_uri = item.inst_uri
-            print(f"  Saving ConnectableItem: {item_uri}")
+            log.debug(f"  Saving ConnectableItem: {item_uri}")
             add_common_properties(item_uri, item)  # Adds RDF.type, label, comment, role
 
             # Add visual properties
@@ -340,23 +365,23 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
                             break
                 if target_exists:
                     g.add((item_uri, S223.hasObservationLocation, item.observation_location_uri))
-                    print(f"    Added s223:hasObservationLocation: {item_uri} -> {item.observation_location_uri}")
+                    log.debug(f"    Added s223:hasObservationLocation: {item_uri} -> {item.observation_location_uri}")
                 else:
-                    print(f"    Warning: Observation location target {item.observation_location_uri} for {item_uri} not found in scene. Relationship not saved.")
+                    log.debug(f"    Warning: Observation location target {item.observation_location_uri} for {item_uri} not found in scene. Relationship not saved.")
 
             # sensor / actuator relations (only to targets that are exported as well)
             for predicate, uri in relation_picker.saved_relations(item):
                 if uri in exported_uris:
                     g.add((item_uri, predicate, uri))
                 else:
-                    print(f"    Warning: {predicate} target {uri} of {item_uri} not exported. Relationship not saved.")
+                    log.debug(f"    Warning: {predicate} target {uri} of {item_uri} not exported. Relationship not saved.")
 
     # Pass 2: Process PhysicalSpaces
-    print("Saving: Processing PhysicalSpaces...")
+    log.debug("Saving: Processing PhysicalSpaces...")
     for item in all_items:
         if isinstance(item, PhysicalSpace) and item.inst_uri not in processed_uris:
             item_uri = item.inst_uri
-            print(f"  Saving PhysicalSpace: {item_uri}")
+            log.debug(f"  Saving PhysicalSpace: {item_uri}")
             add_common_properties(item_uri, item)  # Adds RDF.type, label, comment, role
 
             # Add visual properties
@@ -398,11 +423,11 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
             processed_uris.add(item_uri)  # Mark PhysicalSpace as processed
 
     # Pass 3: Process Connections
-    print("Saving: Processing Connections...")
+    log.debug("Saving: Processing Connections...")
     for item in all_items:
         if isinstance(item, Connection) and item.inst_uri not in processed_uris:
             conn_uri = item.inst_uri
-            print(f"  Saving Connection: {conn_uri}")
+            log.debug(f"  Saving Connection: {conn_uri}")
             add_common_properties(conn_uri, item)  # Adds RDF.type, label, comment, role
             if item.source and item.source.medium:
                 g.add((conn_uri, S223.hasMedium, item.source.medium))
@@ -417,10 +442,10 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
                 g.add((item.source.inst_uri, S223.connectsThrough, conn_uri))
                 g.add((item.target.inst_uri, S223.connectsThrough, conn_uri))
                 # drawn orientation: the loader would otherwise derive source/target from the CP
-                # types or URI order, which flips routeMid and the property anchors
+                # types or URI order, which flips the route bends and the property anchors
                 g.add((conn_uri, VISU.routeSource, item.source.inst_uri))
             else:
-                print(f"Warning: Connection {conn_uri} is missing source or target. Links not saved.")
+                log.warning(f"Warning: Connection {conn_uri} is missing source or target. Links not saved.")
 
             if getattr(item, 'routing', Connection.ROUTING_ORTHOGONAL) != Connection.ROUTING_ORTHOGONAL:
                 g.add((conn_uri, VISU.routing, Literal(item.routing, datatype=rdflib.XSD.string)))
@@ -461,32 +486,34 @@ def scene_to_graph(scene: QGraphicsScene, only_items=None) -> rdflib.Graph:
             if item.domain:
                 g.add((zone_uri, S223.hasDomain, item.domain))
             for member in item.members:
-                g.add((zone_uri, S223.hasDomainSpace, member.inst_uri))
+                if member in exported:          # relations only to exported items (selection export)
+                    g.add((zone_uri, S223.hasDomainSpace, member.inst_uri))
             processed_uris.add(zone_uri)
 
     # Pass 4: Process Systems
-    print("Saving: Processing Systems...")
+    log.debug("Saving: Processing Systems...")
     for item in all_items:
         if isinstance(item, SystemItem) and not isinstance(item, ZoneItem) and item.inst_uri not in processed_uris:
             sys_uri = item.inst_uri
-            print(f"  Saving System: {sys_uri}")
+            log.debug(f"  Saving System: {sys_uri}")
             add_common_properties(sys_uri, item)  # Adds RDF.type, label, comment, role
 
             # Add links to members
             if hasattr(item, "members"):
                 for member in item.members:
+                    if member not in exported:  # relations only to exported items (selection export)
+                        continue
                     # Ensure member is a valid type before linking
                     if isinstance(member, ConnectableItem) and not isinstance(member, (DomainSpace, PhysicalSpace)):
                         g.add((sys_uri, S223.hasMember, member.inst_uri))
                     else:
-                        print(
-                            f"Warning: System {sys_uri} contains invalid member type {type(member)} ({member.inst_uri}). Link not saved.")
+                        log.warning(f"Warning: System {sys_uri} contains invalid member type {type(member)} ({member.inst_uri}). Link not saved.")
 
             processed_uris.add(sys_uri)  # Mark System as processed
 
     # Final check: Ensure all CPs and Properties were processed (e.g., if orphaned)
     # This shouldn't be necessary with the current logic but can be a safety check.
-    print("Saving: Final check for orphaned CPs/Properties...")
+    log.debug("Saving: Final check for orphaned CPs/Properties...")
     for item in all_items:
         if isinstance(item, ConnectionPoint):
             save_connection_point_details(item)  # Will do nothing if already processed
@@ -531,7 +558,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
         new_graph = rdflib.Graph()
         uri_map = {}
 
-        print(f"Replacing URIs in namespace: {namespace_uri}")
+        log.debug(f"Replacing URIs in namespace: {namespace_uri}")
 
         # First pass: build mapping dictionary
         for s, p, o in graph:
@@ -539,9 +566,15 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 if isinstance(node, rdflib.URIRef) and str(node).startswith(namespace_uri):
                     if node not in uri_map:
                         uri_map[node] = rdflib.URIRef(f"{namespace_uri}{short_uuid()}")
-                        print(f"Mapping: {node} -> {uri_map[node]}")
+                        log.debug(f"Mapping: {node} -> {uri_map[node]}")
+        # reference nodes (BACnet points, IFC references) belong to one datapoint / element each:
+        # an inserted copy gets its own node even if the IRI is outside bldg: (e.g. from a point list)
+        for predicate in (S223.hasExternalReference, REF.hasExternalReference):
+            for node in graph.objects(None, predicate):
+                if isinstance(node, rdflib.URIRef) and node not in uri_map:
+                    uri_map[node] = rdflib.URIRef(f"{namespace_uri}{short_uuid()}")
 
-        print(f"Found {len(uri_map)} URIs to replace")
+        log.debug(f"Found {len(uri_map)} URIs to replace")
 
         # Second pass: construct new graph with replaced URIs
         for s, p, o in graph:
@@ -549,16 +582,16 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
 
         # Print all replacements
         for k, v in uri_map.items():
-            print(f"Replaced {k} with {v}")
+            log.debug(f"Replaced {k} with {v}")
 
         return new_graph
 
     g = rdflib.Graph()
 
     try:
-        print("Parsing Turtle file...")
+        log.debug("Parsing Turtle file...")
         g.parse(filepath, format="turtle")
-        print(f"Parsed graph with {len(g)} triples")
+        log.debug(f"Parsed graph with {len(g)} triples")
 
         # Canvas settings (applied by DiagramApplication.open_file, not on import/templates)
         canvas = {}
@@ -570,9 +603,16 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 except ValueError:
                     pass
         scene.loaded_canvas = canvas or None
-        # instance data files of the project (applied by open_file, like the canvas settings)
-        scene.loaded_instance_files = [knowledge_ui.resolve_instance_path(str(o), filepath)
-                                       for o in sorted(g.objects(VISU.canvas, VISU.instanceFile), key=str)]
+        # project rows of the validation pipeline (applied by open_file, like the canvas settings); older files:
+        # visu:instanceFile = data in passes 1–2
+        files = pipeline.decode_files([str(o) for o in g.objects(VISU.canvas, VISU.knowledgeFile)], base=filepath,
+                                      project=True)
+        files += [pipeline.KnowledgeFile(knowledge_ui.resolve_instance_path(str(o), filepath),
+                                         uses=pipeline.uses_all(pipeline.DATA), project=True)
+                  for o in sorted(g.objects(VISU.canvas, VISU.instanceFile), key=str)]
+        override = any(str(o).lower() == "true" for o in g.objects(VISU.canvas, VISU.pipelineOverride))
+        passes = pipeline.decode_passes([str(o) for o in g.objects(VISU.canvas, VISU.pipelinePass)])
+        scene.loaded_project_pipeline = pipeline.ProjectPipeline(tuple(files), override, tuple(passes))
 
         # Replace URIs in the specified namespace
         if remap_uris:
@@ -592,7 +632,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
         connection_points = {}  # Stores URI -> ConnectionPoint instance mapping
         domain_spaces = {}  # Stores URI -> DomainSpace instance mapping (subset of created_items)
 
-        print("First pass: Creating PhysicalSpace and ConnectableItems...")
+        log.debug("First pass: Creating PhysicalSpace and ConnectableItems...")
         components_created = 0
 
         # --- Pass 1: Create Physical Spaces ---
@@ -600,7 +640,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
             S223[name] for name in load_catalog().classes if load_catalog().is_a(S223[name], 'PhysicalSpace')}
         physical_space_triples = [t for t in g.triples((None, RDF.type, None)) if t[2] in physical_space_types]
         for subject, p, o in physical_space_triples:
-            print(f"Creating PhysicalSpace: {subject}")
+            log.debug(f"Creating PhysicalSpace: {subject}")
             physical_space = PhysicalSpace(inst_uri=subject, type_uri=o)
             x = g.value(subject, VISU.positionX)
             y = g.value(subject, VISU.positionY)
@@ -620,7 +660,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
             if label: physical_space.label = str(label)
             if comment: physical_space.comment = str(comment)
             if g.value(subject, S223.hasRole) is not None:
-                print(f"Warning: dropped s223:hasRole of PhysicalSpace {subject} (not defined in 223P)")
+                log.warning(f"Warning: dropped s223:hasRole of PhysicalSpace {subject} (not defined in 223P)")
             physical_space.ifc_reference = ifcmod.read_ifc_reference(g, subject)
             if g.value(subject, VISU.hidden) is not None and bool(g.value(subject, VISU.hidden).toPython()):
                 physical_space.setVisible(False)
@@ -642,7 +682,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 continue
 
             if item_type == S223.DomainSpace:
-                print(f"Creating DomainSpace: {subject}")
+                log.debug(f"Creating DomainSpace: {subject}")
                 connectable = DomainSpace(inst_uri=subject)
                 domain_spaces[subject] = connectable  # Keep track specifically
                 width = g.value(subject, VISU.width)
@@ -656,7 +696,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
 
             elif item_type in svg_library or load_catalog().is_a(item_type, 'Equipment') \
                     or load_catalog().is_a(item_type, 'Junction'):  # Equipment (symbol or generic box)
-                print(f"Creating ConnectableItem (Equipment): {subject} of type {item_type}")
+                log.debug(f"Creating ConnectableItem (Equipment): {subject} of type {item_type}")
                 connectable = ConnectableItem(type_uri=item_type, inst_uri=subject)
                 # Load default CPs first, then remove them before adding saved ones
                 default_cps = connectable.connection_points.copy()
@@ -665,7 +705,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                     connectable.connection_points.remove(cp)
                     # We don't add default CPs to the scene initially when loading
             else:
-                print(f"Skipping unknown item type: {item_type} for subject {subject}")
+                log.debug(f"Skipping unknown item type: {item_type} for subject {subject}")
                 continue  # Skip to next triple if type is not recognized
 
             # --- Common setup for created ConnectableItem ---
@@ -674,7 +714,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 obs_loc_uri = g.value(subject, S223.hasObservationLocation)
                 if obs_loc_uri and isinstance(obs_loc_uri, rdflib.URIRef):
                     connectable.observation_location_uri = obs_loc_uri
-                    print(f"  Found observation location link: {subject} -> {obs_loc_uri}")
+                    log.debug(f"  Found observation location link: {subject} -> {obs_loc_uri}")
                 relation_picker.load_relations(g, subject, connectable)   # observes, reference, actuators
 
                 connectable.ifc_reference = ifcmod.read_ifc_reference(g, subject) \
@@ -683,7 +723,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 location_uri = g.value(subject, S223.hasPhysicalLocation)
                 if location_uri and isinstance(location_uri, rdflib.URIRef):
                     connectable.physical_location_uri = location_uri
-                    print(f"  Found physical location link: {subject} -> {location_uri}")
+                    log.debug(f"  Found physical location link: {subject} -> {location_uri}")
 
                 x = g.value(subject, VISU.positionX)
                 y = g.value(subject, VISU.positionY)
@@ -700,15 +740,16 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
 
                 label = g.value(subject, RDFS.label)
                 comment = g.value(subject, RDFS.comment)
-                role = g.value(subject, S223.hasRole)
+                role, extra_roles = _read_roles(g, subject)
                 if label:
                     connectable.label = str(label)
                 if comment:
                     connectable.comment = str(comment)
                 if role and not connectable.supports_role:
-                    print(f"Warning: dropped s223:hasRole of Junction {subject} (not defined in 223P)")
+                    log.warning(f"Warning: dropped s223:hasRole of Junction {subject} (not defined in 223P)")
                 elif role:
                     connectable.role = role
+                    connectable.extra_roles = extra_roles
                 if g.value(subject, VISU.hidden) is not None and bool(g.value(subject, VISU.hidden).toPython()):
                     connectable.setVisible(False)
 
@@ -716,9 +757,9 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 created_items[subject] = connectable
                 components_created += 1
 
-        print(f"Created {components_created} component items (PhysicalSpace, ConnectableItem, DomainSpace)")
+        log.debug(f"Created {components_created} component items (PhysicalSpace, ConnectableItem, DomainSpace)")
 
-        print("Second pass: Processing container relationships (contains, encloses)...")
+        log.debug("Second pass: Processing container relationships (contains, encloses)...")
         relationships_processed = 0
         # --- Pass 2: Process 'contains' (Physical->Physical, Equipment->Equipment) ---
         for subject, p, o in g.triples((None, S223.contains, None)):
@@ -737,16 +778,15 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
 
                 if valid_containment and container in relations.descendants(contained, scene):
                     # a cycle (A contains B contains A) would hide both from the trees
-                    print(f"Warning: dropped 'contains' {subject} -> {o}: it would create a cycle")
+                    log.warning(f"Warning: dropped 'contains' {subject} -> {o}: it would create a cycle")
                 elif valid_containment:
                     if container.add_item(contained):
                         relationships_processed += 1
                 else:
-                    print(
-                        f"Warning: Invalid 'contains' relationship between {type(container)} ({subject}) and {type(contained)} ({o})")
+                    log.warning(f"Warning: Invalid 'contains' relationship between {type(container)} ({subject}) and {type(contained)} ({o})")
             else:
                 missing = [str(i) for i in (subject, o) if i not in created_items]
-                print(f"Warning: Items not found for 'contains': {missing}")
+                log.warning(f"Warning: Items not found for 'contains': {missing}")
 
         # --- Pass 2b: Process 'encloses' (Physical -> Domain) ---
         for subject, p, o in g.triples((None, S223.encloses, None)):
@@ -756,17 +796,17 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 if isinstance(container, PhysicalSpace):
                     # Use the item's method if it exists, otherwise update the set directly
                     container.encloses_domain_space(domain_space)
-                    print(f"Creating 'encloses' relationship: {container.inst_uri} encloses {domain_space.inst_uri}")
+                    log.debug(f"Creating 'encloses' relationship: {container.inst_uri} encloses {domain_space.inst_uri}")
                     container.update()  # Update visual if needed
                     relationships_processed += 1
                 else:
-                    print(f"Warning: 'encloses' subject {container.inst_uri} is not a PhysicalSpace")
+                    log.warning(f"Warning: 'encloses' subject {container.inst_uri} is not a PhysicalSpace")
             else:
                 missing = []
                 if subject not in created_items: missing.append(f"container {subject}")
                 if o not in domain_spaces: missing.append(f"domain space {o}")
-                print(f"Warning: Items not found for 'encloses': {missing}")
-        print(f"Processed {relationships_processed} container relationships")
+                log.warning(f"Warning: Items not found for 'encloses': {missing}")
+        log.debug(f"Processed {relationships_processed} container relationships")
 
         # --- Pass 2c: layout on interior sheets (positions are relative to the sheet) ---
         sheets = getattr(scene, 'sheets', None)
@@ -785,7 +825,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
             relations.place_contained_on_sheets(
                 scene, [i for i in created_items.values() if relations.is_equipment(i)])
 
-        print("Third pass: Processing connection points...")
+        log.debug("Third pass: Processing connection points...")
         connection_points_processed = 0
         cp_data = {}  # Temporarily store CP data before creating objects
         # Gather all CP data first
@@ -803,10 +843,10 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                         'side': g.value(subject, VISU.portSide),     # hint, only used without rel_x/y
                         'label': g.value(subject, RDFS.label),
                         'comment': g.value(subject, RDFS.comment),
-                        'role': g.value(subject, S223.hasRole)  # Added role
+                        'roles': _read_roles(g, subject),    # (primary, extra roles)
                     }
                 else:
-                    print(f"Warning: Connection point {subject} is missing 's223:isConnectionPointOf' parent link.")
+                    log.warning(f"Warning: Connection point {subject} is missing 's223:isConnectionPointOf' parent link.")
 
         # Now create the CP objects
         ports_without_layout = {}   # parent -> CPs without visu:relativeX/Y (other tools, IFC import)
@@ -821,7 +861,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                     rel_x = float(data['rel_x']) if data['rel_x'] is not None else 0.5
                     rel_y = float(data['rel_y']) if data['rel_y'] is not None else 0.5
 
-                    print(f"Creating connection point {cp_uri} for {parent_uri} at ({rel_x}, {rel_y})")
+                    log.debug(f"Creating connection point {cp_uri} for {parent_uri} at ({rel_x}, {rel_y})")
                     try:
                         cp = ConnectionPoint(
                             connectable=parent,  # Parent is the ConnectableItem instance
@@ -833,9 +873,10 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                         # Set attributes from loaded data
                         if data['label']: cp.label = str(data['label'])
                         if data['comment']: cp.comment = str(data['comment'])
-                        if data['role']: cp.role = data['role']  # Assuming role is stored directly
+                        if data['roles'][0] is not None:
+                            cp.role, cp.extra_roles = data['roles']
 
-                        print(f"Adding connection point {cp_uri} to parent {parent_uri}")
+                        log.debug(f"Adding connection point {cp_uri} to parent {parent_uri}")
 
                         if not cp.scene():
                             scene.addItem(cp)
@@ -849,15 +890,13 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                                 cp.side_hint = str(data['side'])     # port_layout; not saved
                             ports_without_layout.setdefault(parent, []).append(cp)
                     except Exception as e:
-                        print(f"Error creating ConnectionPoint {cp_uri}: {e}")
-                        traceback.print_exc()
+                        log.error(f"Error creating ConnectionPoint {cp_uri}: {e}")
+                        log.debug("traceback", exc_info=True)
                 else:
-                    print(
-                        f"Parent component {parent_uri} for CP {cp_uri} is not a ConnectableItem (it's a {type(parent)}). Skipping CP.")
+                    log.debug(f"Parent component {parent_uri} for CP {cp_uri} is not a ConnectableItem (it's a {type(parent)}). Skipping CP.")
             else:
-                print(
-                    f"Parent component {parent_uri} not found in created_items for connection point {cp_uri}. Skipping CP.")
-        print(f"Processed {connection_points_processed} connection points")
+                log.debug(f"Parent component {parent_uri} not found in created_items for connection point {cp_uri}. Skipping CP.")
+        log.debug(f"Processed {connection_points_processed} connection points")
         from open223Builder.app.layout import port_layout
         for parent, ports in ports_without_layout.items():
             port_layout.place_loaded_ports(parent, ports)   # on the border instead of the middle
@@ -865,7 +904,12 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
         # s223:mapsTo (inner connection point -> connection point of the containing equipment)
         for inner_uri, _, outer_uri in g.triples((None, S223.mapsTo, None)):
             if inner_uri in connection_points and outer_uri in connection_points:
-                connection_points[inner_uri].maps_to = connection_points[outer_uri]
+                inner, outer = connection_points[inner_uri], connection_points[outer_uri]
+                inner.maps_to = outer
+                bends = bends_from_text(g.value(inner_uri, VISU.mapsToRouteBends) or "")
+                if bends is not None and sheets is not None:
+                    origin = sheets.rect(outer.connectable).topLeft()
+                    inner.maps_to_bends = shift_bends(bends, origin.x(), origin.y())
 
         # s223:pairedConnectionPoint (symmetric: one direction in the file is enough)
         for a_uri, _, b_uri in g.triples((None, S223.pairedConnectionPoint, None)):
@@ -873,7 +917,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 connection_points[a_uri].paired_with = connection_points[b_uri]
                 connection_points[b_uri].paired_with = connection_points[a_uri]
 
-        print("Fourth pass: Creating connections...")
+        log.debug("Fourth pass: Creating connections...")
         connections_created = 0
         # Iterate through connection types
         for subject, p, o in g.triples((None, RDF.type, None)):
@@ -895,17 +939,18 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                             # Check if connection is possible (optional, but good practice)
                             if source_cp._connection_is_possible(target_cp) or _loadable_pair(source_cp, target_cp):
                                 try:
-                                    print(f"Creating connection {subject} between {cp_uri1} and {cp_uri2}")
+                                    log.debug(f"Creating connection {subject} between {cp_uri1} and {cp_uri2}")
                                     connection = Connection(source=source_cp, target=target_cp, type_uri=o,
                                                             inst_uri=subject)
 
                                     # Load common properties
                                     label = g.value(subject, RDFS.label)
                                     comment = g.value(subject, RDFS.comment)
-                                    role = g.value(subject, S223.hasRole)  # Added role
+                                    role, extra_roles = _read_roles(g, subject)
                                     if label: connection.label = str(label)
                                     if comment: connection.comment = str(comment)
-                                    if role: connection.role = role  # Assuming role is stored
+                                    if role:
+                                        connection.role, connection.extra_roles = role, extra_roles
                                     connection.ifc_reference = ifcmod.read_ifc_reference(g, subject) \
                                         or ifcmod.reference_from_identifier(g, subject)
                                     routing = g.value(subject, VISU.routing)
@@ -913,11 +958,6 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                                         connection.routing = str(routing)
                                     origin = sheet_origin.get(subject)
                                     bends = bends_from_text(g.value(subject, VISU.routeBends) or "")
-                                    route_mid = g.value(subject, VISU.routeMid)   # older files: one bend
-                                    if bends is None and route_mid is not None:
-                                        if origin is not None:
-                                            connection.update_path()  # automatic orientation in place
-                                        bends = (connection._mid_vertical, (float(route_mid),))
                                     if bends is not None and origin is not None:
                                         bends = shift_bends(bends, origin.x(), origin.y())
                                     connection.route_bends = bends
@@ -927,29 +967,25 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                                     connections[subject] = connection
                                     connections_created += 1
                                 except ValueError as ve:
-                                    print(
-                                        f"Error creating connection {subject}: Invalid connection type or setup - {ve}")
+                                    log.error(f"Error creating connection {subject}: Invalid connection type or setup - {ve}")
                                 except Exception as e:
-                                    print(f"Error creating connection {subject}: {e}")
-                                    traceback.print_exc()
+                                    log.error(f"Error creating connection {subject}: {e}")
+                                    log.debug("traceback", exc_info=True)
                             else:
-                                print(
-                                    f"Warning: Skipping connection {subject}. Connection between {cp_uri1} ({source_cp.type_uri}, {source_cp.medium}) and {cp_uri2} ({target_cp.type_uri}, {target_cp.medium}) is not allowed.")
+                                log.warning(f"Warning: Skipping connection {subject}. Connection between {cp_uri1} ({source_cp.type_uri}, {source_cp.medium}) and {cp_uri2} ({target_cp.type_uri}, {target_cp.medium}) is not allowed.")
                         else:
                             connected_uris = []
                             if source_cp.connected_to: connected_uris.append(str(cp_uri1))
                             if target_cp.connected_to: connected_uris.append(str(cp_uri2))
-                            print(
-                                f"Warning: Cannot create connection {subject} - one or both points ({', '.join(connected_uris)}) already connected.")
+                            log.warning(f"Warning: Cannot create connection {subject} - one or both points ({', '.join(connected_uris)}) already connected.")
                     else:
                         missing_cps = [str(cp) for cp in [cp_uri1, cp_uri2] if cp not in connection_points]
-                        print(
-                            f"Warning: Skipping connection {subject}. Required connection points not found: {missing_cps}")
+                        log.warning(f"Warning: Skipping connection {subject}. Required connection points not found: {missing_cps}")
                 else:
-                    print(f"Warning: Connection {subject} has fewer than two 's223:connectsAt' points.")
-        print(f"Created {connections_created} connections")
+                    log.warning(f"Warning: Connection {subject} has fewer than two 's223:connectsAt' points.")
+        log.debug(f"Created {connections_created} connections")
 
-        print("Fifth pass: Mapping all properties and their parent relationships...")
+        log.debug("Fifth pass: Mapping all properties and their parent relationships...")
         property_map = {}  # Stores URI -> property data dict
         property_parent_map = {}  # Stores prop_uri -> parent_uri
 
@@ -966,22 +1002,21 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 qudt_unit = g.value(prop_uri, QUDT.hasUnit)
                 brick_unit = g.value(prop_uri, brickmod.BRICK.hasUnit)
                 if qudt_unit is not None and brick_unit is not None and qudt_unit != brick_unit:
-                    print(f"Error: unit mismatch on {prop_uri}: qudt:hasUnit {qudt_unit} != brick:hasUnit {brick_unit}")
+                    log.error(f"Error: unit mismatch on {prop_uri}: qudt:hasUnit {qudt_unit} != brick:hasUnit {brick_unit}")
                 property_map[prop_uri] = {
                     'uri': prop_uri,
                     'type': prop_type,
                     'label': g.value(prop_uri, RDFS.label),
                     'comment': g.value(prop_uri, RDFS.comment),
-                    'role': g.value(prop_uri, S223.hasRole),  # Added role
-                    'aspect': g.value(prop_uri, S223.hasAspect),
+                    'roles': _read_roles(g, prop_uri),   # not 223P for properties; carried along
+                    'aspect': sorted(g.objects(prop_uri, S223.hasAspect)),   # first = Inspector aspect, rest kept
                     'enumeration_kind': g.value(prop_uri, S223.hasEnumerationKind),
                     'external_reference': brickmod.read_reference(g, prop_uri),
                     'brick_class': brick_classes[0] if brick_classes else None,
                     'internal_reference': g.value(prop_uri, S223.hasInternalReference),
                     'delta_quantity': str(g.value(prop_uri, QUDT.isDeltaQuantity)).lower() in ("true", "1"),
                     'value': g.value(prop_uri, S223.hasValue),
-                    # 223P: s223:ofMedium; older builder files used s223:hasMedium
-                    'medium': g.value(prop_uri, S223.ofMedium) or g.value(prop_uri, S223.hasMedium),
+                    'medium': g.value(prop_uri, S223.ofMedium),
                     'unit': qudt_unit if qudt_unit is not None else brick_unit,
                     'quantity_kind': g.value(prop_uri, QUDT.hasQuantityKind),
                     'position_x': g.value(prop_uri, VISU.positionX),
@@ -1006,16 +1041,15 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 property_map[prop_uri]['parent_uri'] = parent_uri
                 property_map[prop_uri]['parent_found'] = True
 
-        print(
-            f"Found {len(property_map)} potential properties, {len(property_parent_map)} with direct s223:hasProperty links.")
+        log.debug(f"Found {len(property_map)} potential properties, {len(property_parent_map)} with direct s223:hasProperty links.")
 
-        print("Sixth pass: Creating Property instances...")
+        log.debug("Sixth pass: Creating Property instances...")
         properties_created = 0
 
         # Create Property objects and attach them
         for prop_uri, prop_data in property_map.items():
             if not prop_data['parent_found']:
-                print(f"Warning: Property {prop_uri} has no parent with s223:hasProperty relationship. Skipping.")
+                log.warning(f"Warning: Property {prop_uri} has no parent with s223:hasProperty relationship. Skipping.")
                 continue
 
             parent_uri = prop_data['parent_uri']
@@ -1032,7 +1066,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                     try:
                         value = float(prop_data['value'])
                     except (TypeError, ValueError):
-                        print(f"Warning: non-numeric value on {prop_uri}, skipped.")
+                        log.warning(f"Warning: non-numeric value on {prop_uri}, skipped.")
                         continue
                     potential_parent.quantities.append(SpaceQuantity(
                         str(prop_data['label']) if prop_data['label'] else "", value,
@@ -1048,14 +1082,12 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 parent_object = connections[parent_uri]
 
             if not parent_object:
-                print(
-                    f"Error: Parent object instance for URI {parent_uri} not found for property {prop_uri}. Skipping.")
+                log.error(f"Error: Parent object instance for URI {parent_uri} not found for property {prop_uri}. Skipping.")
                 continue
 
             # Parent object must be ConnectableItem, ConnectionPoint or Connection
             if not isinstance(parent_object, (ConnectableItem, ConnectionPoint, Connection)):
-                print(
-                    f"Error: Parent {parent_uri} (type: {type(parent_object)}) is not a valid type (ConnectableItem or ConnectionPoint) for property {prop_uri}. Skipping.")
+                log.error(f"Error: Parent {parent_uri} (type: {type(parent_object)}) is not a valid type (ConnectableItem or ConnectionPoint) for property {prop_uri}. Skipping.")
                 continue
 
             try:
@@ -1085,29 +1117,22 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 # Set other attributes from loaded data
                 if prop_data['label']: prop.label = str(prop_data['label'])
                 if prop_data['comment']: prop.comment = str(prop_data['comment'])
-                if prop_data['role']: prop.role = prop_data['role']  # Assuming role stored directly
+                if prop_data['roles'][0] is not None:
+                    prop.role, prop.extra_roles = prop_data['roles']
                 if prop_data['aspect']:
-                    aspect = prop_data['aspect']
                     # Files saved by older versions used the invalid URI s223:s223.Aspect-X
-                    if str(aspect).startswith(str(S223) + 's223.'):
-                        aspect = rdflib.URIRef(str(aspect).replace(str(S223) + 's223.', str(S223)))
-                    prop.aspect = aspect
+                    aspects = [rdflib.URIRef(str(a).replace(str(S223) + 's223.', str(S223)))
+                               if str(a).startswith(str(S223) + 's223.') else a for a in prop_data['aspect']]
+                    prop.aspect, prop.extra_aspects = aspects[0], aspects[1:]
                 if prop_data['enumeration_kind']: prop.enumeration_kind = prop_data['enumeration_kind']
                 if prop_data.get('template_ref'): prop.template_ref = str(prop_data['template_ref'])
                 ref = prop_data['external_reference']
                 if ref is not None and ref.protocol == "legacy":
-                    print(f"Converted plain-string external reference of {prop_uri} to a BACnet reference")
+                    log.debug(f"Converted plain-string external reference of {prop_uri} to a BACnet reference")
                     ref = brickmod.legacy_to_bacnet(ref)
                 prop.external_reference = ref
                 prop.brick_class = prop_data['brick_class']
-                internal = _internal_reference(g, prop_data['internal_reference'])
-                if isinstance(internal, str) and not isinstance(internal, rdflib.URIRef):
-                    # free text written by older versions: 223P needs a Property IRI -> keep it in the comment
-                    print(f"Moved free-text s223:hasInternalReference of {prop_uri} into rdfs:comment")
-                    note = f"Internal reference (free text): {internal}"
-                    prop.comment = f"{prop.comment}\n{note}" if prop.comment else note
-                    internal = None
-                prop.internal_reference = internal
+                prop.internal_reference = prop_data['internal_reference']   # literals are dropped
                 prop.delta_quantity = prop_data.get('delta_quantity', False)
                 if prop_data['value'] is not None:
                     prop.value = str(prop_data['value'])
@@ -1137,31 +1162,31 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                 properties_created += 1
 
             except Exception as e:
-                print(f"Error creating Property instance {prop_uri}: {e}")
-                traceback.print_exc()
+                log.error(f"Error creating Property instance {prop_uri}: {e}")
+                log.debug("traceback", exc_info=True)
 
-        print(f"Created {properties_created} properties")
+        log.debug(f"Created {properties_created} properties")
 
         # --- Pass 7: Create System Items ---
-        print("Seventh pass: Creating System items...")
+        log.debug("Seventh pass: Creating System items...")
         systems_created = 0
         for subject, p, o in g.triples((None, RDF.type, S223.System)):
             if subject in created_items:  # Should not happen if logic is correct, but check anyway
-                print(
-                    f"Warning: System {subject} seems to be already created as another type ({type(created_items[subject])}). Skipping.")
+                log.warning(f"Warning: System {subject} seems to be already created as another type ({type(created_items[subject])}). Skipping.")
                 continue
 
-            print(f"Creating System: {subject}")
+            log.debug(f"Creating System: {subject}")
             # Create SystemItem instance, initially with no members
             system_item = SystemItem(members=[], inst_uri=subject)
 
             # Load common properties
             label = g.value(subject, RDFS.label)
             comment = g.value(subject, RDFS.comment)
-            role = g.value(subject, S223.hasRole)
+            role, extra_roles = _read_roles(g, subject)
             if label: system_item.label = str(label)
             if comment: system_item.comment = str(comment)
-            if role: system_item.role = role
+            if role:
+                system_item.role, system_item.extra_roles = role, extra_roles
 
             # Find and add members
             members_added_count = 0
@@ -1175,15 +1200,13 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
                             # print(f"  Added member {member_uri} to system {subject}")
                             members_added_count += 1
                         else:
-                            print(f"Warning: Failed to add member {member_uri} to system {subject} (already member?).")
+                            log.warning(f"Warning: Failed to add member {member_uri} to system {subject} (already member?).")
                     else:
-                        print(
-                            f"Warning: Member {member_uri} for system {subject} is not a valid ConnectableItem type (it's {type(member_item)}). Skipping member.")
+                        log.warning(f"Warning: Member {member_uri} for system {subject} is not a valid ConnectableItem type (it's {type(member_item)}). Skipping member.")
                 else:
-                    print(
-                        f"Warning: Member item {member_uri} not found in created_items for system {subject}. Skipping member.")
+                    log.warning(f"Warning: Member item {member_uri} not found in created_items for system {subject}. Skipping member.")
 
-            print(f"  Added {members_added_count} members to system {subject}")
+            log.debug(f"  Added {members_added_count} members to system {subject}")
 
             # Add the system item to the scene
             scene.addItem(system_item)
@@ -1194,7 +1217,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
 
             systems_created += 1
 
-        print(f"Created {systems_created} systems")
+        log.debug(f"Created {systems_created} systems")
 
         # --- Zones ---
         for subject in set(g.subjects(RDF.type, S223.Zone)):
@@ -1216,7 +1239,7 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
         if pages is not None and not remap_uris:
             pages.load(g, created_items, connections)
 
-        print("Performing final updates...")
+        log.debug("Performing final updates...")
         # Final updates for items that might depend on others being fully loaded
         for item_uri, item in created_items.items():
             if isinstance(item, ConnectableItem):
@@ -1249,15 +1272,15 @@ def load_from_turtle(scene: QGraphicsScene, filepath: str, remap_uris: bool = Tr
             'derived_dropped': model_io.count_derived(g),
         }
         if orphans:
-            print(f"Warning: {len(orphans)} subject(s) could not be drawn and are kept unchanged "
+            log.warning(f"Warning: {len(orphans)} subject(s) could not be drawn and are kept unchanged "
                   f"in the file, e.g. {scene.load_report['not_drawn_examples'][:5]}")
 
-        print(f"Loading completed successfully")
+        log.debug(f"Loading completed successfully")
         return True
 
     except Exception as e:
-        print(f"Error loading diagram from {filepath}: {e}")
-        traceback.print_exc()  # Print detailed traceback
+        log.error(f"Error loading diagram from {filepath}: {e}")
+        log.debug("traceback", exc_info=True)  # Print detailed traceback
         # Optionally clear the scene again on error to avoid partial loads
         # scene.clear()
         # if view and hasattr(view, '_draw_grid'):
