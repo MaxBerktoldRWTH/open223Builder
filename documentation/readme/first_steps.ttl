@@ -1,0 +1,57 @@
+@prefix bldg: <http://example.org/building#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bldg:ksBrVlFr a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:YjkDIMui .
+
+bldg:sTzwOOFq a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:eXZLigee .
+
+bldg:OheBlChG a s223:EnumeratedActuatableProperty,
+        brick:Start_Stop_Command ;
+    rdfs:label "On/off command"^^xsd:string ;
+    s223:hasEnumerationKind s223:Binary-OnOff .
+
+bldg:PISdItqT a s223:Pipe ;
+    s223:connectsAt bldg:poJfnlLw,
+        bldg:vhToWXgd ;
+    s223:hasMedium s223:Fluid-Water .
+
+bldg:YjkDIMui a s223:TwoWayValve ;
+    rdfs:label "Valve"^^xsd:string ;
+    s223:actuatedByProperty bldg:jSuwipWq ;
+    s223:hasConnectionPoint bldg:ksBrVlFr,
+        bldg:vhToWXgd ;
+    s223:hasProperty bldg:jSuwipWq .
+
+bldg:eXZLigee a s223:Pump ;
+    rdfs:label "Pump"^^xsd:string ;
+    s223:actuatedByProperty bldg:OheBlChG ;
+    s223:hasConnectionPoint bldg:poJfnlLw,
+        bldg:sTzwOOFq ;
+    s223:hasProperty bldg:OheBlChG .
+
+bldg:jSuwipWq a s223:QuantifiableActuatableProperty,
+        brick:Valve_Position_Command ;
+    rdfs:label "Valve position command"^^xsd:string ;
+    qudt:hasQuantityKind qudtqk:Dimensionless ;
+    qudt:hasUnit <http://qudt.org/vocab/unit/PERCENT> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/PERCENT> .
+
+bldg:poJfnlLw a s223:InletConnectionPoint ;
+    s223:connectsThrough bldg:PISdItqT ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:eXZLigee .
+
+bldg:vhToWXgd a s223:OutletConnectionPoint ;
+    s223:connectsThrough bldg:PISdItqT ;
+    s223:hasMedium s223:Fluid-Water ;
+    s223:isConnectionPointOf bldg:YjkDIMui .
+
