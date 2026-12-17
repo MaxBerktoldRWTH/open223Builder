@@ -759,6 +759,8 @@ class DiagramApplication(QMainWindow):
         file_menu.addAction(self.open_action)
         self.recent_menu = file_menu.addMenu("Open Recent")
         self.recent_menu.aboutToShow.connect(self._populate_recent_menu)
+        file_menu.addAction(act("Start Window…", self._start_window, None,
+                                "New project, recent files and examples with previews"))
         file_menu.addSeparator()
         file_menu.addAction(self.save_action)
         file_menu.addAction(act("Save As…", self._save_as, "Ctrl+Shift+S"))
@@ -1382,8 +1384,32 @@ class DiagramApplication(QMainWindow):
         self.current_file = original if original and os.path.isdir(os.path.dirname(original)) else None
         self._saved_state = object()      # sentinel: counts as modified until saved
         self._update_title()
+        # offer_recovery deletes the orphan next: write this session's autosave now, else a second crash
+        # before the first edit would lose the recovered work (history state None == autosaver's None)
+        if getattr(self, 'autosaver', None) is not None:
+            self.autosaver._saved_state = object()
+            self.autosaver.autosave()
         self._output_to_status_bar("Recovered unsaved changes – save to keep them")
         return True
+
+    def open_example(self, path: str) -> bool:
+        """Open a bundled example as an untitled copy: Save asks for a new file, the example stays untouched and
+        stays out of the recent files / last folder."""
+        last_dir = self.settings.value("files/last_dir", "", type=str)
+        if not self.open_file(path):
+            return False
+        self._remove_recent_file(os.path.abspath(path))
+        if last_dir:
+            self.settings.setValue("files/last_dir", last_dir)
+        self.current_file = None
+        self._update_title()
+        self._output_to_status_bar(f"Opened example {os.path.basename(path)} – Save As to keep a copy")
+        return True
+
+    def _start_window(self):
+        """File → Start Window… (app/dialogs/start_dialog.py)."""
+        from open223Builder.app.dialogs.start_dialog import show_start_dialog
+        show_start_dialog(self)
 
     def _update_title(self):
         name = os.path.basename(self.current_file) if self.current_file else "Untitled"

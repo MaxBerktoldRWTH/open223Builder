@@ -3,7 +3,9 @@
 
 * **Rows** – one per knowledge file (.ttl or folder), nothing special-cased: checkbox = enabled, name = label of its
   findings (editable), *Saved in* (App / Project / Session), colour (canvas badges; findings labelled 223P use red /
-  orange), status (shapes / rules / classes / triples), path.
+  orange), status (shapes / rules / classes / triples), path. *Change Path…* (button, row menu, double-click on
+  the path) points a row at another file / folder, keeping its uses; *Show in Explorer* opens the nearest existing
+  folder when the file is missing. Only the name is edited inline.
 * **Pass columns** – each cell = what the file does in that pass: – · *Checks* (only files with shapes; greyed out
   otherwise) · *Knowledge: used terms / hierarchy / everything* · *Data*. The header shows that pass's last run
   (time · inferred triples · findings; tooltip: `format_pass` + knowledge counts); a cell's tooltip what the last run
@@ -35,8 +37,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QBrush, QColor, QIcon, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QColorDialog, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
-    QGroupBox, QHBoxLayout, QHeaderView, QInputDialog, QLabel, QMenu, QPushButton, QTreeWidget, QTreeWidgetItem,
-    QVBoxLayout
+    QGroupBox, QHBoxLayout, QHeaderView, QInputDialog, QLabel, QMenu, QPushButton, QStyledItemDelegate, QTreeWidget,
+    QTreeWidgetItem, QVBoxLayout
 )
 
 from open223Builder.core import pipeline, validation
@@ -165,10 +167,28 @@ def color_icon(color: str) -> QIcon:
     return QIcon(pixmap)
 
 
+SHOW_IN_FOLDER = ("Show in Explorer" if sys.platform.startswith("win") else
+                  "Show in Finder" if sys.platform == "darwin" else "Show in Folder")
+
+
+def existing_folder(path: str) -> str:
+    """Nearest existing folder of a path (the path itself if it is a folder); "" if none."""
+    folder = os.path.abspath(path) if path else ""
+    if os.path.isfile(folder):
+        folder = os.path.dirname(folder)
+    while folder and not os.path.isdir(folder):
+        parent = os.path.dirname(folder)
+        folder = "" if parent == folder else parent
+    return folder
+
+
 def show_in_folder(path: str):
-    folder = os.path.dirname(path) if os.path.isfile(path) else path
-    if not os.path.isdir(folder):
+    """Open the file manager at the file (selected) or folder; a missing path opens its nearest existing folder."""
+    folder = existing_folder(path)
+    if not folder:
         return
+    if not os.path.exists(path):
+        path = folder
     if sys.platform.startswith("win"):
         subprocess.Popen(["explorer", "/select,", os.path.normpath(path)] if os.path.isfile(path) else
                          ["explorer", os.path.normpath(folder)])
@@ -205,6 +225,13 @@ USE_TIPS = {
 KNOWLEDGE_BG, DATA_BG = "#ececec", "#dbe9f7"
 
 
+class _NameOnlyDelegate(QStyledItemDelegate):
+    """Inline editing only in the name column (the path is changed via *Change Path…*)."""
+
+    def createEditor(self, parent, option, index):
+        return super().createEditor(parent, option, index) if index.column() == 0 else None
+
+
 class _Matrix(QGroupBox):
     """Files × passes: one row per knowledge file, one column per pass; each cell = what the file does there."""
 
@@ -226,6 +253,7 @@ class _Matrix(QGroupBox):
         self.tree = QTreeWidget()
         self.tree.setRootIsDecorated(False)
         self.tree.setSelectionMode(QAbstractItemView.ExtendedSelection)
+        self.tree.setItemDelegate(_NameOnlyDelegate(self.tree))
         self.tree.setContextMenuPolicy(Qt.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(self._context_menu)
         self.tree.itemChanged.connect(lambda *_: self._changed())
@@ -248,7 +276,8 @@ class _Matrix(QGroupBox):
         self._button(buttons, "Colour…", self._pick_color)
         self._button(buttons, "+ Pass", self.add_pass)
         self._button(buttons, "Reset to Default", self.reset)
-        self._button(buttons, "Show in Folder", self._show_in_folder)
+        self._button(buttons, "Change Path…", lambda: self.change_path())
+        self._button(buttons, SHOW_IN_FOLDER, self._show_in_folder)
         buttons.addStretch(1)
         layout.addLayout(buttons)
         self.set_files(files)
@@ -625,6 +654,37 @@ class _Matrix(QGroupBox):
     def _double_clicked(self, row, column):
         if column == self.COL_COLOR:
             self._pick_color(row)
+        elif column == self.tree.columnCount() - 1:         # Path column
+            self.change_path(row)
+
+    def change_path(self, row=None, new_path=None):
+        """Point a row at another file / folder (dialog unless `new_path` is given). Uses, colour and enabled state
+        are kept; a label that was the default of the old path follows the new one. Session rows are derived from
+        the model file and cannot be changed."""
+        row = row or self.tree.currentItem()
+        if row is None:
+            return
+        f = row.data(0, Qt.UserRole)
+        if f.session_only:
+            return
+        if new_path is None:
+            start = existing_folder(f.path) or self._start_dir()
+            if os.path.isdir(f.path) or (not os.path.exists(f.path) and not os.path.splitext(f.path)[1]):
+                new_path = QFileDialog.getExistingDirectory(self, f"New folder for {f.label}", start)
+            else:
+                new_path, _ = QFileDialog.getOpenFileName(self, f"New file for {f.label}", start, TURTLE_FILTER)
+            if not new_path:
+                return
+        new_path = os.path.normpath(new_path)
+        index = self.tree.indexOfTopLevelItem(row)
+        files = self.files()
+        if any(i != index and pipeline._norm(g.path) == pipeline._norm(new_path) for i, g in enumerate(files)):
+            return                                          # already listed in another row
+        old = files[index]
+        if old.label == pipeline.label_for(old.path):
+            old.label = pipeline.label_for(new_path)
+        old.path = new_path
+        self.set_files(files, count=self._count, current=index)
 
     def _show_in_folder(self):
         row = self.tree.currentItem()
@@ -647,7 +707,8 @@ class _Matrix(QGroupBox):
         if not row.isSelected():
             self.tree.setCurrentItem(row)
         n = self.pass_of(self.tree.columnAt(pos.x()))
-        path = row.data(0, Qt.UserRole).path
+        f = row.data(0, Qt.UserRole)
+        path = f.path
         exists = os.path.exists(path)
         menu = QMenu(self.tree)
         if n:
@@ -655,9 +716,13 @@ class _Matrix(QGroupBox):
             menu.addSeparator()
         menu.addAction("Open Folder" if os.path.isdir(path) else "Open File",
                        lambda: open_path(path)).setEnabled(exists)
-        menu.addAction("Show in Folder", lambda: show_in_folder(path)).setEnabled(exists)
+        menu.addAction(SHOW_IN_FOLDER, lambda: show_in_folder(path)).setEnabled(bool(existing_folder(path)))
         count = len(self.selected_paths())
         menu.addAction("Copy Paths" if count > 1 else "Copy Path", self._copy_paths)
+        change = menu.addAction("Change Path…", lambda: self.change_path(row))
+        change.setEnabled(not f.session_only and count <= 1)
+        if f.session_only:
+            change.setToolTip("Derived from the model file name")
         menu.addSeparator()
         menu.addAction("Colour…", lambda: self._pick_color(row))
         menu.addAction("Remove", self._remove)

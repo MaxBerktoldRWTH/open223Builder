@@ -71,7 +71,7 @@ def _is_a(item, class_name: str) -> bool:
         catalog = load_catalog()
         if type_uri in catalog:
             return catalog.is_a(type_uri, class_name)
-    except Exception:       # no catalog (scripts without 223p.ttl): fall back to the class name
+    except Exception:       # no catalog (scripts without 223.ttl): fall back to the class name
         pass
     return str(type_uri).split('#')[-1].endswith(class_name)
 

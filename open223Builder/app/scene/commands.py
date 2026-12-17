@@ -1,3 +1,4 @@
+import itertools
 from typing import Union
 
 from open223Builder.core.namespaces import S223
@@ -741,6 +742,10 @@ class InsertItemsCommand(Command):
                 self.scene.removeItem(item)
 
 
+# unique per pushed command for the whole session (CommandHistory.state)
+_HISTORY_SERIALS = itertools.count(1)
+
+
 class CommandHistory:
     def __init__(self, max_history=100):
         self.undo_stack = []
@@ -760,11 +765,15 @@ class CommandHistory:
                 log.error(f"CommandHistory listener failed: {e}")
 
     def state(self):
-        """Identifies the current position in the history (used to detect unsaved changes)."""
-        return id(self.undo_stack[-1]) if self.undo_stack else None
+        """Identifies the current position in the history (used to detect unsaved changes).
+
+        A serial number given on push, never `id()`: CPython reuses the address of a freed command,
+        so a new command could look like the saved one and unsaved changes would count as saved."""
+        return self.undo_stack[-1]._history_serial if self.undo_stack else None
 
     def push(self, command):
         if command.execute():
+            command._history_serial = next(_HISTORY_SERIALS)
             self.undo_stack.append(command)
             self.redo_stack.clear()
 

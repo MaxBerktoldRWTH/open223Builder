@@ -32,13 +32,13 @@ from rdflib import OWL, RDF, RDFS, BNode, Literal, URIRef
 from open223Builder.core import qudt as qudtmod
 from open223Builder.core.namespaces import BLDG, BRICK, DCTERMS, IFCOWL, REF, S223, VISU
 
-ONTOLOGY_DIR = data_path()  # bundled 223p.ttl, Brick.ttl, qudt/
+ONTOLOGY_DIR = data_path()  # bundled 223.ttl, Brick.ttl, qudt/
 VISU_NS, BRICK_NS, IFC_NS = str(VISU), str(BRICK), str(IFCOWL)
 
 # key -> (label, owl:imports IRIs, files to inline; None = used QUDT subset)
 ONTOLOGIES = {
     "223p": ("ASHRAE 223P", ["http://data.ashrae.org/standard223/1.0/model/all"],
-             [os.path.join(ONTOLOGY_DIR, "223p.ttl")]),
+             [os.path.join(ONTOLOGY_DIR, "223.ttl")]),
     "qudt": ("QUDT", ["http://qudt.org/schema/shacl/qudt", "http://qudt.org/vocab/unit",
                       "http://qudt.org/vocab/quantitykind"], None),
     "brick": ("Brick 1.4", ["https://brickschema.org/schema/1.4/Brick"],

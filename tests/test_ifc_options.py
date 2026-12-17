@@ -47,13 +47,13 @@ class OptionsTest(unittest.TestCase):
     def test_defaults_and_json_round_trip(self):
         o = IfcImportOptions()
         self.assertEqual(o.profile_list(["naming-de-en"]), ["naming-de-en"])     # None = package default
-        o = IfcImportOptions(profiles=[], rules_files=["/x/my.yaml"], ontology="/x/223p.ttl",
+        o = IfcImportOptions(profiles=[], rules_files=["/x/my.yaml"], ontology="/x/223.ttl",
                              layout={"snap": False, "spacing": 5, "on_no_spot": "park"},
                              separate_networks=True, route_runs=False)
         back = IfcImportOptions.from_json(o.to_json())
         self.assertEqual(back.to_dict(), o.to_dict())
         self.assertEqual(back.profile_list(["naming-de-en"]), ["/x/my.yaml"])    # [] = base rules only
-        self.assertEqual(back.convert_args(), {"profiles": ["/x/my.yaml"], "ontology": "/x/223p.ttl"})
+        self.assertEqual(back.convert_args(), {"profiles": ["/x/my.yaml"], "ontology": "/x/223.ttl"})
         self.assertEqual(back.layout["spacing"], 5.0)
 
     def test_broken_settings_fall_back_to_defaults(self):

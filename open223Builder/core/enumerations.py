@@ -72,7 +72,7 @@ aspects: List[URIRef] = [
 
 # s223:hasEnumerationKind values for an EnumerableProperty (Inspector 'Enumeration kind'). 223P: exactly
 # one EnumerationKind; s223:hasValue must be an instance of it. Kinds used by data/datapoint_presets.json
-# first, then the further value sets of 223p.ttl that make sense for datapoints (Role/Domain/Aspect/
+# first, then the further value sets of 223.ttl that make sense for datapoints (Role/Domain/Aspect/
 # Substance kinds are used by other relations). Other kinds (e.g. BACtwin multi-state) are shown as found.
 enumeration_kinds: List[URIRef] = [
     S223['Binary-OnOff'],

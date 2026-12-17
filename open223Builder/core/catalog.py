@@ -2,7 +2,7 @@
 Class catalog of the 223P ontology.
 
 Reads the class hierarchy, descriptions and the connection-point requirements (SHACL shapes)
-of every s223 class from 223p.ttl. Parsing the ontology takes a few seconds, so the result is
+of every s223 class from 223.ttl. Parsing the ontology takes a few seconds, so the result is
 cached as JSON in ~/.open223builder/cache and rebuilt automatically when the .ttl file changes.
 
 The catalog drives the Entities tree (all equipment classes of the standard, not only the ones
@@ -23,7 +23,7 @@ import logging
 
 log = logging.getLogger(__name__)
 
-DEFAULT_ONTOLOGY_PATH = data_path("223p.ttl")
+DEFAULT_ONTOLOGY_PATH = data_path("223.ttl")
 CACHE_DIR = os.path.join(os.path.expanduser("~"), ".open223builder", "cache")
 CACHE_FORMAT_VERSION = 2
 

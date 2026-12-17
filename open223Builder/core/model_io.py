@@ -52,7 +52,7 @@ def is_extension_class(cls) -> bool:
     e.g. g36:VAVWithReheat); they are passed through next to the item's 223P class."""
     if not isinstance(cls, URIRef) or is_ifc_owl(cls):
         return False
-    if str(cls).startswith(str(S223)):  # s223 class missing from the bundled 223p.ttl (e.g. s223:DifferentialSensor)
+    if str(cls).startswith(str(S223)):  # s223 class missing from the bundled 223.ttl (e.g. s223:DifferentialSensor)
         # all 223P terms, not only the palette catalog (Equipment/Junction/spaces): types of ports, connections,
         # properties, systems and zones are written by the builder and must not be passed through
         from open223Builder.core.catalog import load_catalog

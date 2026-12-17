@@ -51,7 +51,7 @@ class PresetDataTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.s223 = _text("223p.ttl")
+        cls.s223 = _text("223.ttl")
         cls.units = _text("qudt", "qudt-unit.ttl")
         cls.qks = _text("qudt", "qudt-quantitykind.ttl")
         cls.presets = dp.load_presets()

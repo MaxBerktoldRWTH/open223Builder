@@ -277,7 +277,7 @@ ex:NoHierarchy a sh:NodeShape ; sh:targetNode s223:Pump ;
     def test_moved_bundled_files_are_relocated(self):
         """Settings saved before the move ontology/ -> data/ still point at the bundled files."""
         old = os.path.join(pipeline.paths.PACKAGE_DIR, "ontology")
-        values = encode_files([KnowledgeFile(os.path.join(old, "223p.ttl"), uses={1: CHECKS}),
+        values = encode_files([KnowledgeFile(os.path.join(old, "223.ttl"), uses={1: CHECKS}),
                                KnowledgeFile(os.path.join(old, "shapes", "conventions_223.ttl"), uses={2: CHECKS})])
         decoded = decode_files(values)
         self.assertEqual([(f.path, f.label) for f in decoded],

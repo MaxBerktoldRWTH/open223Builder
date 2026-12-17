@@ -1103,6 +1103,12 @@ class Canvas(QGraphicsView):
                 return
         links = [i for i in selected_items if isinstance(i, MapsToLink)]
         selected_items = [i for i in selected_items if not isinstance(i, MapsToLink)]
+        # deleting a container deletes what is drawn inside it, too (also when mapsTo lines are selected)
+        extra = []
+        for item in selected_items:
+            if relations.is_equipment(item):
+                extra += [i for i in relations.interior_items(item, self.scene) if i not in selected_items]
+        selected_items = list(selected_items) + list(dict.fromkeys(extra))
         if links:
             # a mapsTo line is a relation, not an element: deleting it clears cp.maps_to
             unmap = ChangeAttributeCommand([l.cp for l in links], 'maps_to', None,
@@ -1117,12 +1123,6 @@ class Canvas(QGraphicsView):
             self.command_history.push(compound)
             self.update()
             return
-        # deleting a container deletes what is drawn inside it, too
-        extra = []
-        for item in selected_items:
-            if relations.is_equipment(item):
-                extra += [i for i in relations.interior_items(item, self.scene) if i not in selected_items]
-        selected_items = list(selected_items) + list(dict.fromkeys(extra))
 
         command = RemoveItemCommand(self.scene, Selection(selected_items))
         self.command_history.push(command)
@@ -1174,6 +1174,7 @@ class Canvas(QGraphicsView):
                 if isinstance(item, DomainSpace):
                     item_data['width'] = item.width
                     item_data['height'] = item.height
+                    item_data['domain'] = getattr(item, 'domain', None)
 
                 for j, cp in enumerate(item.connection_points):
                     cp_data = {
@@ -1212,7 +1213,7 @@ class Canvas(QGraphicsView):
                 current_item_clipboard_idx = clipboard_item_index
 
                 item_data = {
-                    'type': 'PhysicalSpace',
+                    'type': 'PhysicalSpace', 'type_uri': item.type_uri,
                     'pos_x': item.x(), 'pos_y': item.y(),
                     'width': item.width, 'height': item.height,
                     'outline': list(item.outline) if item.outline else None,
@@ -1331,6 +1332,8 @@ class Canvas(QGraphicsView):
                     new_item = DomainSpace(type_uri=item_data['type_uri'])
                     new_item.width = item_data.get('width', 150)
                     new_item.height = item_data.get('height', 100)
+                    if item_data.get('domain') is not None:
+                        new_item.domain = item_data['domain']
                 else:
 
                     try:
@@ -1343,7 +1346,7 @@ class Canvas(QGraphicsView):
                 new_item.setRotation(item_data['rotation'])
 
             elif item_type == 'PhysicalSpace':
-                new_item = PhysicalSpace()
+                new_item = PhysicalSpace(type_uri=item_data.get('type_uri'))   # keeps e.g. OutdoorPhysicalSpace
                 new_item.width = item_data.get('width', 200)
                 new_item.height = item_data.get('height', 150)
                 new_item.outline = item_data.get('outline')

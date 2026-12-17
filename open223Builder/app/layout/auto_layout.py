@@ -750,8 +750,8 @@ def arrange_command(scene, mode: str = "unplaced"):
     """One undoable command that applies the auto layout, or None if there is nothing to place."""
     from PySide6.QtCore import QPointF
     from open223Builder.app.scene.items import CanvasProperties, DomainSpace, PhysicalSpace
-    from open223Builder.app.scene.commands import (CompoundCommand, GeometryCommand, MoveItemsCommand,
-                                             SetVisibleCommand)
+    from open223Builder.app.scene.commands import (ChangeAttributeCommand, CompoundCommand, GeometryCommand,
+                                             MoveItemsCommand, SetVisibleCommand)
 
     targets = targets_for(scene, mode)
     if not targets:
@@ -787,6 +787,13 @@ def arrange_command(scene, mode: str = "unplaced"):
         command.add_command(SetVisibleCommand(hide, False))
     if not command.commands:
         return None
+    # hand-drawn routes (scene coordinates) of moved / resized items would point to the old place: back to automatic
+    relocated = moved + list(result.sizes)
+    routed = [cp.connected_to for item in relocated for cp in getattr(item, 'connection_points', [])
+              if cp.connected_to is not None and cp.connected_to.route_bends is not None]
+    if routed:
+        command.add_command(ChangeAttributeCommand(list(dict.fromkeys(routed)), 'route_bends', None,
+                                                   update_func=lambda c: c.update_path()))
     command.add_command(_OrientPorts(list(result.positions)))
     command.add_command(_RefreshFrames(scene))
     command.placed = list(result.positions)

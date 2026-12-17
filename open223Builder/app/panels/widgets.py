@@ -211,6 +211,8 @@ class RelationListRow(_PickButtonMixin, QWidget):
         while self.entries.count():
             widget = self.entries.takeAt(0).widget()
             if widget is not None:
+                widget.hide()               # else the old line stays painted over the new ones until deleted
+                widget.setParent(None)
                 widget.deleteLater()
         self.rows = []
         targets = relation_picker.current_targets(items, self.kind) if items else []
@@ -234,6 +236,7 @@ class RelationListRow(_PickButtonMixin, QWidget):
             row.addWidget(remove)
             self.entries.addWidget(line)
             self.rows.append((uri, label, remove))
+        self.updateGeometry()               # the form row grows / shrinks with the number of lines
         self._sync_pick_button(items)
 
 
@@ -1450,13 +1453,18 @@ class ConnectionProperties(BasePropertyPanel):
     def update_single_connection(self, connection: Connection):
         self.instance_uri.setText(to_label(connection.inst_uri))
 
+        # refreshing the form must not fire on_medium_changed / on_type_uri_changed (would push commands)
         medium_index = self.medium.findData(str(connection.source.medium))
         if medium_index != -1:
+            self.medium.blockSignals(True)
             self.medium.setCurrentIndex(medium_index)
+            self.medium.blockSignals(False)
 
         type_uri_index = self.type_uri.findData(str(connection.type_uri))
         if type_uri_index != -1:
+            self.type_uri.blockSignals(True)
             self.type_uri.setCurrentIndex(type_uri_index)
+            self.type_uri.blockSignals(False)
 
         self.source_uri.setText(to_label(connection.source.inst_uri))
         self.target_uri.setText(to_label(connection.target.inst_uri))

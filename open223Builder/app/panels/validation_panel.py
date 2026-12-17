@@ -59,7 +59,7 @@ def quick_fixes_for(finding, item, scene) -> list:
     if match and hasattr(item, 'role'):
         for role_name in re.findall(r"`(Role-[\w-]+)`", match.group(1)):
             fixes.append((f"Set role {role_name}",
-                          lambda r=S223[role_name]: push_command_to_scene(
+                          lambda _=False, r=S223[role_name]: push_command_to_scene(
                               scene, ChangeAttributeCommand([item], 'role', r))))
 
     match = _CP_RE.search(message)
@@ -74,7 +74,7 @@ def quick_fixes_for(finding, item, scene) -> list:
         for cp in getattr(container, 'connection_points', []):
             if item.can_map_to(cp) and cp.scene() is scene:
                 fixes.append((f"Map to port '{port_text(cp)}' of {relations.display_name(container)}",
-                              lambda c=cp: item.map_to(c)))
+                              lambda _=False, c=cp: item.map_to(c)))
 
     if "actuatedByProperty" in message and isinstance(item, Property):
         from open223Builder.app.scene import relation_picker
@@ -87,7 +87,7 @@ def quick_fixes_for(finding, item, scene) -> list:
     if "EnumerationKind-Domain" in message and isinstance(item, DomainSpace):
         for domain in enums.domains:
             fixes.append((f"Set domain {to_label(domain).split('.', 1)[-1]}",
-                          lambda d=domain: push_command_to_scene(
+                          lambda _=False, d=domain: push_command_to_scene(
                               scene, ChangeAttributeCommand([item], 'domain', d))))
     return fixes
 

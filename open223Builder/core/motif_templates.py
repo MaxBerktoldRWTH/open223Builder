@@ -35,7 +35,7 @@ from rdflib import RDF, RDFS, XSD, Literal, URIRef
 from open223Builder.core.namespaces import BLDG, QUDT, QUDTQK, QUDTU, S223
 
 PARAM = rdflib.Namespace("urn:___param___#")
-DEFAULT_ONTOLOGY_PATH = data_path("223p.ttl")
+DEFAULT_ONTOLOGY_PATH = data_path("223.ttl")
 
 
 class TemplateError(Exception):

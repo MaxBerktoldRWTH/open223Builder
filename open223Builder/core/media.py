@@ -1,5 +1,5 @@
 """
-Medium (s223:Substance-Medium) class hierarchy, generated from 223p.ttl.
+Medium (s223:Substance-Medium) class hierarchy, generated from 223.ttl.
 
 Maps each medium (local name in the s223 namespace) to its direct parent media.
 Used to decide whether two connection points carry compatible media,

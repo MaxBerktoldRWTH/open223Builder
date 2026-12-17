@@ -238,7 +238,7 @@ class WindowTest(unittest.TestCase):
         table.tree.topLevelItem(3).setText(0, "Room book")
         values = dialog.values()
         self.assertEqual([os.path.basename(f.path) for f in values['files']],
-                         ["223p.ttl", "rows_checks.ttl", "rows_vocab.ttl", "rows.ttl", "rows_link.ttl"])
+                         ["223.ttl", "rows_checks.ttl", "rows_vocab.ttl", "rows.ttl", "rows_link.ttl"])
         link = values['files'][4]
         self.assertEqual(link.uses, {2: pipeline.CHECKS})                # shapes file -> checks in the last pass
         self.assertTrue(link.color and link.color != "#123456")        # new file gets a palette colour

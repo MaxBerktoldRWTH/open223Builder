@@ -68,7 +68,15 @@ def main() -> int:
     window.showMaximized()        # not show(): a later show() would undo the maximized state
     from PySide6.QtCore import QTimer
     from open223Builder.app.autosave import offer_recovery
-    QTimer.singleShot(0, lambda: offer_recovery(window))   # autosaves of crashed sessions
+    from open223Builder.app.dialogs.start_dialog import show_at_startup, show_start_dialog
+
+    def startup():
+        if offer_recovery(window):                          # autosaves of crashed sessions come first
+            return
+        if show_at_startup(window.settings):                # new / recent / examples (File → Start Window…)
+            show_start_dialog(window)
+
+    QTimer.singleShot(0, startup)
     return app.exec()
 
 

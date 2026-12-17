@@ -279,6 +279,12 @@ def plan_command(scene, items, plan: PlanModel, scale: Optional[float] = None,
     if moves:
         command.add_command(MoveItemsCommand([m[0] for m in moves], [m[0].pos() for m in moves],
                                              [m[1] for m in moves]))
+        # hand-drawn routes of moved items would point to the old place: back to automatic
+        routed = [cp.connected_to for item, _ in moves for cp in getattr(item, 'connection_points', [])
+                  if cp.connected_to is not None and cp.connected_to.route_bends is not None]
+        if routed:
+            command.add_command(ChangeAttributeCommand(list(dict.fromkeys(routed)), 'route_bends', None,
+                                                       update_func=lambda c: c.update_path()))
     if show:
         command.add_command(SetVisibleCommand(show, True))
     if hide:

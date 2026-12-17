@@ -42,7 +42,7 @@ from rdflib.namespace import RDF, RDFS, SH
 from open223Builder.core import paths
 from open223Builder.core.paths import data_path
 
-DEFAULT_SHAPES_PATH = data_path("223p.ttl")
+DEFAULT_SHAPES_PATH = data_path("223.ttl")
 BRICK_PATH = data_path("Brick.ttl")
 QUDT_PATH = data_path("qudt")
 SHAPES_DIR = data_path("shapes")
@@ -163,12 +163,17 @@ def running_labels(files: Iterable[KnowledgeFile]) -> List[str]:
     return list(dict.fromkeys(label for _n, label in sorted(rows, key=lambda r: r[0])))
 
 
+# bundled files renamed since: old file name -> current one (223p.ttl -> 223.ttl, 2026-12-17: standard published)
+RENAMED_BUNDLED = {"223p.ttl": "223.ttl"}
+
+
 def relocate_bundled(path: str) -> str:
-    """A missing path whose file name is a bundled data file (e.g. 223p.ttl saved before the 2026-12 move from
-    open223Builder/ontology/ to open223Builder/data/) -> the bundled file; else unchanged."""
+    """A missing path whose file name is a bundled data file (e.g. 223.ttl saved before the 2026-12 move from
+    open223Builder/ontology/ to open223Builder/data/, or the former 223p.ttl) -> the bundled file; else unchanged."""
     if not path or os.path.exists(path):
         return path
     name = os.path.basename(path.replace("\\", "/").rstrip("/"))
+    name = RENAMED_BUNDLED.get(name.lower(), name)
     for candidate in (data_path(name), os.path.join(SHAPES_DIR, name)):
         if os.path.exists(candidate):
             return candidate
@@ -249,11 +254,15 @@ def decode_files(values: Iterable[str], base: str = "", project: bool = False) -
             highest += [int(n) for key in ("known", "data") for n in re.findall(r"\d+", str(e.get(key, "")))]
             highest.append(int(e.get("run", 0) or 0))
     count = max(highest)
-    out = []
+    out, seen = [], set()
     for e in entries:
         path = e["path"]
         if base and not os.path.isabs(path):
             path = os.path.join(os.path.dirname(os.path.abspath(base)), path)
+        key = _norm(relocate_bundled(os.path.normpath(path)))
+        if key in seen:             # e.g. old 223p.ttl row + the 223.ttl default re-added after the rename
+            continue
+        seen.add(key)
         if isinstance(e.get("uses"), dict):
             uses = {}
             for n, u in e["uses"].items():
